@@ -1,0 +1,10 @@
+page,area,title,source
+1,Estrutura solar,O mesmo raio e luminosidade exigem a mesma mistura?,"Capelo, §§1.1 e 2.3 · Grevesse e Sauval (1998) · Asplund et al. (2009) · inlist e history.data de M1 e M2"
+2,Estrutura solar,Os dois sóis consumiram o mesmo hidrogénio?,"Capelo e Lopes (2020) · MESA, colunas center_h1, log_cntr_T e log_cntr_Rho · solar.profile"
+3,Estrutura solar,Que composição descreve melhor a velocidade do som?,"Basu et al. (2009) · Capelo, §2.3.5, eq. 1 · som_base.csv"
+4,Estrutura solar,O envelope solar confirma a escolha de M1?,"Vinyoles et al. (2017), tabela 4 · B16_estrutura.csv, coluna solar · modelos_base.csv"
+5,Estrutura solar,Quanto pesa o último 1\% do raio solar?,"Aerts et al. (2010), §3.4, eqs. 3.216–3.217 · solar.mesa e modelos_base.csv"
+6,GOLF · 183 dias,Qual das quatro séries escolher?,"GOLF, documentação da série e Gabriel et al. (1997) · audit.csv e days.csv"
+7,GOLF · 183 dias,Os dois detetores perderam o mesmo sinal?,"García et al. (2005), §§2.1 e 2.4 · common.csv, canais alinhados em UTC"
+8,GOLF · 183 dias,A anomalia alterou as frequências solares?,C1–PM2 · mascaras.csv e catalog.csv · a máscara não comprime o tempo
+9,GOLF · 183 dias,A repetição mais forte dá a separação radial?,"Capelo, §3.2 · Aerts et al. (2010), §3.4 · picos_acf.csv, intervalos em µHz"

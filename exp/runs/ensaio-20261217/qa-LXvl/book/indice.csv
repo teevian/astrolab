@@ -1,0 +1,5 @@
+page,area,title,source
+6,GOLF · 183 dias,Qual das quatro séries escolher?,"GOLF, documentação da série e Gabriel et al. (1997) · audit.csv e days.csv"
+7,GOLF · 183 dias,Os dois detetores perderam o mesmo sinal?,"García et al. (2005), §§2.1 e 2.4 · common.csv, canais alinhados em UTC"
+8,GOLF · 183 dias,A anomalia alterou as frequências solares?,C1–PM2 · mascaras.csv e catalog.csv · a máscara não comprime o tempo
+9,GOLF · 183 dias,A repetição mais forte dá a separação radial?,"Capelo, §3.2 · Aerts et al. (2010), §3.4 · picos_acf.csv, intervalos em µHz"

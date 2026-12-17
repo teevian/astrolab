@@ -1,0 +1,27 @@
+model_number
+num_zones
+star_age
+log_dt
+star_mass
+log_L
+log_R
+log_Teff
+log_Lnuc
+log_LH
+log_cntr_T
+log_cntr_Rho
+center h1
+center he3
+center he4
+surface h1
+surface he3
+surface he4
+surface li7
+cz_bot_radius
+rel_E_err
+log_rel_run_E_err
+num_retries
+surf_avg_omega
+surf_avg_v_rot
+center_omega
+total_angular_momentum

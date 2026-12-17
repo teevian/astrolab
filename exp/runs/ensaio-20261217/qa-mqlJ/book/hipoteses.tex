@@ -1,0 +1,76 @@
+% Compilar com XeLaTeX (duas passagens) ou Tectonic, nesta pasta.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=19mm,bottom=19mm,headsep=6mm,footskip=9.5mm,columnsep=7.5mm]{geometry}
+\usepackage[portuges]{babel}
+\usepackage{lmodern,amsmath,graphicx,booktabs,xcolor,hyperref}
+\DeclareFontFamily{TU}{stix}{}
+\DeclareFontShape{TU}{stix}{m}{n}{<-> "[STIXGeneral.ttf]"}{}
+\DeclareFontShape{TU}{stix}{b}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{bx}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{m}{it}{<-> "[STIXGeneralItalic.ttf]"}{}
+\renewcommand\familydefault{stix}
+\renewcommand\rmdefault{stix}
+\DeclareMathSizes{10.95}{10}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\DeclareMathSizes{9}{9}{7}{5}
+\definecolor{ink}{HTML}{182F44}
+\definecolor{sea}{HTML}{006F63}
+\definecolor{dim}{HTML}{435B6B}
+\definecolor{rulegray}{HTML}{B4C5CF}
+
+\definecolor{clay}{HTML}{AD4929}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{F0F4F7}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Telmo Viana Vaz},pdftitle={Heliossismologia solar | Caderno de hipóteses}}
+\pagestyle{empty}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{3pt}
+\setlength\emergencystretch{1.7em}
+\setlength\abovedisplayskip{4pt}
+\setlength\belowdisplayskip{4pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{3pt}
+\newcommand{\uHz}{\ensuremath{\mu\mathrm{Hz}}}
+\newcommand{\dn}{\ensuremath{\Delta\nu}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sect}[1]{\par\addvspace{6pt}{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{06  Qual das quatro séries escolher?}{p06}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 06}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{20}{22}\selectfont\bfseries Qual das quatro séries escolher?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{11.7}{14}\selectfont Se as calibrações retirarem igualmente bem as variações lentas, o fundo relativo ao sinal acústico deverá ser semelhante nos quatro ficheiros.}}\endgroup\par
+\sect{Fundamento físico}O GOLF infere uma velocidade integrada no disco a partir das riscas do sódio. Duas calibrações transformam as intensidades de dois fotomultiplicadores em quatro séries. A granulação e as variações instrumentais lentas podem contribuir para a potência perto da origem. Retirar a média elimina apenas a componente constante.\par\sect{Como testámos}Lemos 790\,560 pontos por série, espaçados de 20 s, de 11 de abril a 10 de outubro de 1996. Para cada série completa subtraímos a média e calculámos o espectro de potência unilateral. Verificámos a igualdade de Parseval e dividimos a potência média entre 0 e 500~\uHz{} pela média entre 2500 e 3500~\uHz{}. O uso de médias evita confundir largura da banda com nível de potência.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h06.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Indicador & C1–PM1 & C1–PM2 & C2–PM1 & C2–PM2\\\midrule Fundo / sinal & 0,534 & 0,523 & 23,732 & 31,816\\
+Sinal / 6–8 mHz & 28,83 & 29,13 & 30,18 & 30,58\\
+Amostras nulas & 109 & 109 & 0 & 0\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A menor razão de fundo corresponde a C1–PM2, que adotámos para o estudo. A vantagem sobre C1–PM1 é pequena. Se o critério fosse o contraste com a banda acima de 6 mHz, a ordenação seria diferente. As quatro séries partilham a realização do Sol e não quadruplicam a duração da observação.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}GOLF, documentação da série e Gabriel et al. (1997) · audit.csv e days.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{06}\par}
+\clearpage
+\pdfbookmark[1]{07  Os dois detetores perderam o mesmo sinal?}{p07}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 07}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{20}{22}\selectfont\bfseries Os dois detetores perderam o mesmo sinal?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{11.7}{14}\selectfont Uma perda de amplitude comum pode deixar os sinais bem correlacionados. A perda de correlação distingue uma perturbação mais complexa.}}\endgroup\par
+\sect{Fundamento físico}Se um detetor medir sempre o dobro do outro, a correlação continua a ser um. A potência, pelo contrário, multiplica-se por quatro. Estes diagnósticos distinguem alterações no ganho de alterações na parte do sinal que os detetores têm em comum.\par\sect{Como testámos}Dividimos cada série em dias UTC de 4320 amostras. Entre 2,5 e 3,5 mHz, usámos os coeficientes complexos $u,v$ dos dois detetores. Medimos $\rho_p=\mathrm{Re}(u^\dagger v)/(\|u\|\|v\|)$ e a média das duas potências. A referência de cada calibração é a mediana diária fora de 11–14 de setembro, intervalo sombreado.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h07.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Calibração & $\rho_p$ habitual & 12 set. & 13 set. & Potência em 12–13 set.\\\midrule C1 & 0,986 & 0,066 & −0,068 & 6,3\%\\
+C2 & 0,986 & 0,982 & 0,974 & 19,1\%\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A primeira calibração perde quase toda a correlação nos dias 12 e 13. A segunda preserva uma componente comum, embora a potência também caia. Uma correlação elevada pode resultar de processamento comum. A série distribuída não permite reconstruir de forma única o que foi medido ou preenchido durante o incidente.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}García et al. (2005), §§2.1 e 2.4 · common.csv, canais alinhados em UTC\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{07}\par}
+\clearpage
+\pdfbookmark[1]{08  A anomalia alterou as frequências solares?}{p08}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 08}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{20}{22}\selectfont\bfseries A anomalia alterou as frequências solares?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{11.7}{14}\selectfont Se os quatro dias perturbados enviesarem fortemente o ajuste, a deslocação dos centros ao retirá-los deverá exceder a de cortes correntes.}}\endgroup\par
+\sect{Fundamento físico}Uma máscara temporal convolui o espectro com a sua própria janela. Criar uma lacuna pode deslocar a estimativa de um pico mesmo que a frequência física seja constante. É preciso medir o efeito normal de retirar dados antes de atribuir um desvio ao instrumento.\par\sect{Como testámos}Ajustámos 36 centros em C1–PM2 com e sem máscara de 11–14 de setembro. Mantivemos os instantes e subtraímos a média das amostras retidas. Repetimos o teste com 43 blocos de quatro dias fora da perturbação. Nos controlos usámos uma partida do otimizador, contra três nas duas séries principais.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h08.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Exclusão & RMS dos centros (nHz) & $\overline{\Delta\nu}_0$ (\uHz{}) & Desdobr. (nHz)\\\midrule Nenhuma & 0,00 & 134,30494 & 395,01\\
+12–13 set. & 4,20 & 134,30440 & 395,42\\
+11–14 set. & 10,89 & 134,30488 & 395,36\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}O deslocamento de 10,89 nHz é inferior ao mínimo de 14,10 nHz dos controlos, cuja mediana é 21,09 nHz. A anomalia diária é clara, mas não observámos um desvio invulgar destes estimadores. Os cortes partilham amostras. Esta comparação não fornece um valor de significância formal.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}C1–PM2 · mascaras.csv e catalog.csv · a máscara não comprime o tempo\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{08}\par}

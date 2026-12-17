@@ -1,0 +1,57 @@
+note: using only cached resource files
+note: Running TeX ...
+error: hipoteses.tex:43: Font OMX/lmex/m/n/7=cmex7 at 7.0pt not loadable: Metric (TFM) file or installed font not found
+note: Writing `hipoteses.log` (15.5078125 KiB)
+error: something bad happened inside XeTeX; its output follows:
+
+===============================================================================
+(hipoteses.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(size11.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (babel.sty
+(xebabel.def (txtbabel.def)) (portuges.ldf)) (lmodern.sty) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (graphicx.sty
+(graphics.sty (trig.sty) (graphics.cfg) (xetex.def))) (booktabs.sty)
+(xcolor.sty (color.cfg)) (hyperref.sty (ltxcmds.sty) (pdftexcmds.sty
+(infwarerr.sty)) (kvsetkeys.sty) (kvdefinekeys.sty) (pdfescape.sty)
+(hycolor.sty) (letltxmacro.sty) (auxhook.sty) (kvoptions.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (url.sty) (bitset.sty (bigintcalc.sty)
+) (atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (l3backend-xetex.def)
+No file hipoteses.aux.
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+
+LaTeX Font Warning: Font shape `OT1/lmr/m/n' undefined
+(Font)              using `OT1/cmr/m/n' instead on input line 43.
+
+
+LaTeX Font Warning: Font shape `OML/lmm/m/it' undefined
+(Font)              using `OML/cmm/m/it' instead on input line 43.
+
+
+LaTeX Font Warning: Font shape `OMS/lmsy/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead on input line 43.
+
+
+LaTeX Font Warning: Font shape `OMX/lmex/m/n' undefined
+(Font)              using `OMX/cmex/m/n' instead on input line 43.
+
+! Font OMX/lmex/m/n/7=cmex7 at 7.0pt not loadable: Metric (TFM) file or install
+ed font not found.
+<to be read again> 
+                   relax 
+l.43 ...não deve, por si só, decidir entre elas.}}
+                                                  \endgroup\par
+No pages of output.
+Transcript written on hipoteses.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified

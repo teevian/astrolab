@@ -1,0 +1,153 @@
+% Compilar com XeLaTeX (duas passagens) ou Tectonic, nesta pasta.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=19mm,top=19mm,bottom=19mm,headsep=6mm,footskip=9.5mm,columnsep=7.5mm]{geometry}
+\usepackage[portuges]{babel}
+\usepackage{lmodern,amsmath,graphicx,booktabs,xcolor,hyperref}
+\DeclareFontFamily{TU}{stix}{}
+\DeclareFontShape{TU}{stix}{m}{n}{<-> "[STIXGeneral.ttf]"}{}
+\DeclareFontShape{TU}{stix}{b}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{bx}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{m}{it}{<-> "[STIXGeneralItalic.ttf]"}{}
+\renewcommand\familydefault{stix}
+\renewcommand\rmdefault{stix}
+\DeclareMathSizes{10.95}{10}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\DeclareMathSizes{9}{9}{7}{5}
+\definecolor{ink}{HTML}{182F44}
+\definecolor{sea}{HTML}{006F63}
+\definecolor{dim}{HTML}{435B6B}
+\definecolor{rulegray}{HTML}{B4C5CF}
+
+\DeclareFontFamily{OMX}{lmex}{}
+\DeclareFontShape{OMX}{lmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{9}{10}{7}{5}
+\definecolor{clay}{HTML}{AD4929}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{F0F4F7}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Telmo Viana Vaz},pdftitle={Heliossismologia solar | Caderno de hipóteses}}
+\pagestyle{empty}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{3pt}
+\setlength\emergencystretch{1.7em}
+\setlength\abovedisplayskip{4pt}
+\setlength\belowdisplayskip{4pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{3pt}
+\newcommand{\uHz}{\ensuremath{\mu\mathrm{Hz}}}
+\newcommand{\dn}{\ensuremath{\Delta\nu}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sect}[1]{\par\addvspace{6pt}{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\nobreak}
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{01  O mesmo raio e luminosidade exigem a mesma mistura?}{p01}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 01}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O mesmo raio e luminosidade exigem a mesma mistura?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont É possível reproduzir o raio e a luminosidade do Sol atual com duas composições químicas distintas. Uma trajetória no diagrama HR não deve, por si só, decidir entre elas.}}\endgroup\par
+\sect{Fundamento físico}O hélio inicial $Y_0$ modifica o peso molecular médio. A fração inicial de metais $Z_0$ e a sua repartição alteram a opacidade. O parâmetro $\alpha$ da convecção regula a eficiência do transporte de calor e afeta o raio. Estes efeitos permitem compensações.\par\sect{Como testámos}Voltámos a evoluir no MESA uma massa solar desde a pré-sequência principal até 4,57 mil milhões de anos, com difusão e atmosfera de Eddington. Usámos os parâmetros previamente calibrados por Broyden para M1 (GS98) e M2 (AGSS09 fotossférica). Os alvos de $Z/X$ superficial são 0,0231 e 0,0181. A fronteira numérica foi $|\ln(q/q_*)|<1{,}5\times10^{-4}$ para cada alvo $q_*$.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h01.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & $Y_0$ & $Z_0$ & $\alpha$ & $L/L_\odot$ & $R/R_\odot$\\\midrule M1 & 0,269881 & 0,018768 & 2,15460 & 0,999970 & 0,999975\\
+M2 & 0,261011 & 0,015129 & 2,11091 & 0,999999 & 1,000000\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Ambas as misturas satisfazem as três tolerâncias. O ponto final no diagrama HR era uma condição imposta. Para escolher entre modelos precisamos de previsões que ficaram de fora da calibração. Usaremos o perfil sísmico do som antes de confrontar os picos do GOLF.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Capelo, §§1.1 e 2.3 · Grevesse e Sauval (1998) · Asplund et al. (2009) · inlist e history.data de M1 e M2\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{01}\par}
+\clearpage
+\pdfbookmark[1]{02  Os dois sóis consumiram o mesmo hidrogénio?}{p02}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 02}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Os dois sóis consumiram o mesmo hidrogénio?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Fixar a idade e a luminosidade atual não fixa o teor de hidrogénio no centro. A história da fusão e as abundâncias iniciais podem diferir.}}\endgroup\par
+\sect{Fundamento físico}A fusão transforma hidrogénio em hélio. Ao longo da evolução, a composição central influencia a temperatura necessária para sustentar a estrela. A luminosidade à superfície hoje não determina a energia libertada em cada camada nos últimos milhares de milhões de anos.\par\sect{Como testámos}Lemos $X_c$, $T_c$ e $\rho_c$ na última linha de cada histórico. Para cada modelo calculámos $X_0=1-Y_0-Z_0$ e a variação local $X_0-X_c$. Verificámos ainda os perfis radiais na mesma idade. As curvas de temperatura quase coincidem nesta escala.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h02.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & $X_0$ & $X_c$ & $X_0-X_c$ & $T_c$ (MK) & $\rho_c$ (g/cm$^3$)\\\midrule M1 & 0,71135 & 0,34846 & 0,36289 & 15,651 & 151,73\\
+M2 & 0,72386 & 0,36370 & 0,36016 & 15,512 & 149,32\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M1 tem menos hidrogénio central e uma temperatura central superior. Parte da diferença em $X_c$ já existia no início. Mesmo a variação local inclui a redistribuição de matéria. Para obter a massa total queimada seria preciso integrar a evolução nuclear em toda a estrela. A observação destas curvas é uma previsão do modelo.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Capelo e Lopes (2020) · MESA, colunas center\_h1, log\_cntr\_T e log\_cntr\_Rho · solar.profile\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{02}\par}
+\clearpage
+\pdfbookmark[1]{03  Que composição descreve melhor a velocidade do som?}{p03}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 03}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Que composição descreve melhor a velocidade do som?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se as diferenças de composição deixarem uma assinatura estrutural, os resíduos da velocidade do som deverão distinguir M1 de M2 apesar da calibração comum.}}\endgroup\par
+\sect{Fundamento físico}A velocidade adiabática do som satisfaz $c_s^2=\Gamma_1 P/\rho$. Num gás aproximadamente ideal depende de $T/\mu$. Uma alteração da mistura modifica a opacidade, a temperatura e o peso molecular médio. A inversão heliossísmica publicada por Basu e colaboradores fornece uma referência radial.\par\sect{Como testámos}Confirmámos a identidade entre $c_s$ e $P,\rho,\Gamma_1$ em cada célula. Interpolámos $c_s(r/R)$ por polinómios cúbicos locais PCHIP, sem extrapolar. Para cada ponto usámos $e_i=(c_{\mathrm{Basu},i}-c_i)/c_i$. Calculámos o erro quadrático médio em amplitude, $\mathrm{RMS}=\sqrt{\sum_i e_i^2/37}$, e repetimos excluindo $0{,}65<r/R<0{,}75$.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h03.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Modelo & RMS total & Fora da faixa & Maior desvio em módulo & $r/R$ do extremo\\\midrule M1 & 0,251\% & 0,245\% & 0,439\% & 0,957\\
+M2 & 0,528\% & 0,475\% & 1,116\% & 0,658\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M1 tem menos de metade do erro de M2. A diferença persiste ao omitir a região sombreada. Escolhemos M1 como referência estrutural. A inversão já contém informação sísmica e os raios estão correlacionados. Este RMS é um critério descritivo, sem interpretação direta como probabilidade.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Basu et al. (2009) · Capelo, §2.3.5, eq. 1 · som\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{03}\par}
+\clearpage
+\pdfbookmark[1]{04  O envelope solar confirma a escolha de M1?}{p04}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 04}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O envelope solar confirma a escolha de M1?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont O modelo com menor erro no som também deverá aproximar-se mais do hélio superficial e da profundidade da convecção, se a sua vantagem se estender ao envelope.}}\endgroup\par
+\sect{Fundamento físico}A sedimentação microscópica reduz a abundância de hélio na superfície. A convecção mistura as camadas exteriores. A localização da base depende, entre outros fatores, da opacidade que determina o gradiente necessário para transportar energia por radiação. Um raio de base maior corresponde a um envelope convectivo menos profundo.\par\sect{Como testámos}Somámos as frações superficiais de $^3$He e $^4$He. Dividimos o raio da base convectiva pelo raio fotosférico do mesmo modelo. As faixas azuis representam as referências sísmicas compiladas por Vinyoles et al., $Y_s=0{,}2485\pm0{,}0035$ e $r_{\rm cz}/R=0{,}713\pm0{,}001$.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h04.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Modelo & $Y_s$ & $Y_s-0{,}2485$ & $r_{\rm cz}/R$ & Profundidade $1-r_{\rm cz}/R$\\\midrule M1 & 0,24266 & −0,00584 & 0,72012 & 0,27988\\
+M2 & 0,23276 & −0,01574 & 0,73124 & 0,26876\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A preferência mantém-se, mas M1 subestima o hélio superficial e deixa a base convectiva acima da posição inferida. Os dois modelos têm limitações estruturais. Os erros de referência não incluem toda a incerteza teórica. Não se pode atribuir a discrepância exclusivamente à opacidade.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Vinyoles et al. (2017), tabela 4 · B16\_estrutura.csv, coluna solar · modelos\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{04}\par}
+\clearpage
+\pdfbookmark[1]{05  Quanto pesa o último 1\% do raio solar?}{p05}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 05}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Quanto pesa o último 1\% do raio solar?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma camada fina pode contribuir desproporcionalmente para o período acústico porque o som se propaga mais devagar junto à superfície.}}\endgroup\par
+\sect{Fundamento físico}Para um modo p radial de alta ordem, $k_r\simeq 2\pi\nu/c_s$. A diferença de fase acumulada entre ordens consecutivas aproxima-se de $\pi$. Desprezando a variação da fase de reflexão, resulta $\Delta\nu_{\rm as}\simeq(2T)^{-1}$, com $T=\int_0^R\dd r/c_s$. Cada quilómetro contribui em proporção a $1/c_s$.\par\sect{Como testámos}Usámos a malha do ficheiro de pulsações, incluindo o ponto central. Integrámos por trapézios e interpolámos o tempo acumulado a $0{,}99R$ e $R$. Como teste da condição exterior, prolongámos a integral até ao último ponto atmosférico. Calculámos também a média radial direta no GYRE, para $n=15$ a 23.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h05.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & $T(R)$ (s) & Último 1% & $1/2T(R)$ & $1/2T_{\rm fim}$ & GYRE\\\midrule M1 & 3528,4 & 11,98\% & 141,71 & 137,56 & 135,01\\
+M2 & 3531,2 & 11,94\% & 141,60 & 137,43 & 134,90\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}As três últimas colunas estão em \uHz{}. O último 1\% do raio pesa cerca de 12\% no tempo de viagem. Avançar o limite de integração aproxima a estimativa das frequências calculadas, mas a posição da última célula é uma convenção numérica. A fase de reflexão depende da frequência.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Aerts et al. (2010), §3.4, eqs. 3.216–3.217 · solar.mesa e modelos\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{05}\par}
+\clearpage
+\pdfbookmark[1]{06  Qual das quatro séries escolher?}{p06}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 06}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Qual das quatro séries escolher?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se as calibrações retirarem igualmente bem as variações lentas, o fundo relativo ao sinal acústico deverá ser semelhante nos quatro ficheiros.}}\endgroup\par
+\sect{Fundamento físico}O GOLF infere uma velocidade integrada no disco a partir das riscas do sódio. Duas calibrações transformam as intensidades de dois fotomultiplicadores em quatro séries. A granulação e as variações instrumentais lentas podem contribuir para a potência perto da origem. Retirar a média elimina apenas a componente constante.\par\sect{Como testámos}Lemos 790\,560 pontos por série, espaçados de 20 s, de 11 de abril a 10 de outubro de 1996. Para cada série completa subtraímos a média e calculámos o espectro de potência unilateral. Verificámos a igualdade de Parseval e dividimos a potência média entre 0 e 500~\uHz{} pela média entre 2500 e 3500~\uHz{}. O uso de médias evita confundir largura da banda com nível de potência.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h06.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Indicador & C1–PM1 & C1–PM2 & C2–PM1 & C2–PM2\\\midrule Fundo / sinal & 0,534 & 0,523 & 23,732 & 31,816\\
+Sinal / 6–8 mHz & 28,83 & 29,13 & 30,18 & 30,58\\
+Amostras nulas & 109 & 109 & 0 & 0\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A menor razão de fundo corresponde a C1–PM2, que adotámos para o estudo. A vantagem sobre C1–PM1 é pequena. Se o critério fosse o contraste com a banda acima de 6 mHz, a ordenação seria diferente. As quatro séries partilham a realização do Sol e não quadruplicam a duração da observação.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}GOLF, documentação da série e Gabriel et al. (1997) · audit.csv e days.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{06}\par}
+\clearpage
+\pdfbookmark[1]{07  Os dois detetores perderam o mesmo sinal?}{p07}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 07}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Os dois detetores perderam o mesmo sinal?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma perda de amplitude comum pode deixar os sinais bem correlacionados. A perda de correlação distingue uma perturbação mais complexa.}}\endgroup\par
+\sect{Fundamento físico}Se um detetor medir sempre o dobro do outro, a correlação continua a ser um. A potência, pelo contrário, multiplica-se por quatro. Estes diagnósticos distinguem alterações no ganho de alterações na parte do sinal que os detetores têm em comum.\par\sect{Como testámos}Dividimos cada série em dias UTC de 4320 amostras. Entre 2,5 e 3,5 mHz, usámos os coeficientes complexos $u,v$ dos dois detetores. Medimos $\rho_p=\mathrm{Re}(u^\dagger v)/(\|u\|\|v\|)$ e a média das duas potências. A referência de cada calibração é a mediana diária fora de 11–14 de setembro, intervalo sombreado.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h07.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Calibração & $\rho_p$ habitual & 12 set. & 13 set. & Potência em 12–13 set.\\\midrule C1 & 0,986 & 0,066 & −0,068 & 6,3\%\\
+C2 & 0,986 & 0,982 & 0,974 & 19,1\%\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A primeira calibração perde quase toda a correlação nos dias 12 e 13. A segunda preserva uma componente comum, embora a potência também caia. Uma correlação elevada pode resultar de processamento comum. A série distribuída não permite reconstruir de forma única o que foi medido ou preenchido durante o incidente.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}García et al. (2005), §§2.1 e 2.4 · common.csv, canais alinhados em UTC\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{07}\par}
+\clearpage
+\pdfbookmark[1]{08  A anomalia alterou as frequências solares?}{p08}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 08}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A anomalia alterou as frequências solares?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se os quatro dias perturbados enviesarem fortemente o ajuste, a deslocação dos centros ao retirá-los deverá exceder a de cortes correntes.}}\endgroup\par
+\sect{Fundamento físico}Uma máscara temporal convolui o espectro com a sua própria janela. Criar uma lacuna pode deslocar a estimativa de um pico mesmo que a frequência física seja constante. É preciso medir o efeito normal de retirar dados antes de atribuir um desvio ao instrumento.\par\sect{Como testámos}Ajustámos 36 centros em C1–PM2 com e sem máscara de 11–14 de setembro. Mantivemos os instantes e subtraímos a média das amostras retidas. Repetimos o teste com 43 blocos de quatro dias fora da perturbação. Nos controlos usámos uma partida do otimizador, contra três nas duas séries principais.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h08.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Exclusão & RMS dos centros (nHz) & $\overline{\Delta\nu}_0$ (\uHz{}) & Desdobr. (nHz)\\\midrule Nenhuma & 0,00 & 134,30494 & 395,01\\
+12–13 set. & 4,20 & 134,30440 & 395,42\\
+11–14 set. & 10,89 & 134,30488 & 395,36\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}O deslocamento de 10,89 nHz é inferior ao mínimo de 14,10 nHz dos controlos, cuja mediana é 21,09 nHz. A anomalia diária é clara, mas não observámos um desvio invulgar destes estimadores. Os cortes partilham amostras. Esta comparação não fornece um valor de significância formal.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}C1–PM2 · mascaras.csv e catalog.csv · a máscara não comprime o tempo\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{08}\par}
+\clearpage
+\pdfbookmark[1]{09  A repetição mais forte dá a separação radial?}{p09}
+{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 09}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A repetição mais forte dá a separação radial?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se o espectro fosse um pente regular de modos radiais, o máximo de autocorrelação perto de 135~\uHz{} coincidiria com a média dos intervalos radiais.}}\endgroup\par
+\sect{Fundamento físico}Para altas ordens, $\nu_{n\ell}\simeq(n+\ell/2+\epsilon)\Delta\nu$. Os graus pares e ímpares alternam aproximadamente a cada meia separação. Um desvio que alinha picos potentes pode dominar a autocorrelação mesmo quando desalinha outros. A soma pondera todos os graus visíveis.\par\sect{Como testámos}Calculámos a transformada de Fourier da série com máscara. Entre 2 e 3,5 mHz suavizámos a potência com uma gaussiana de largura $\sigma$, retirámos a média da banda e normalizámos a autocorrelação pelo valor na origem. Procurámos máximos em três intervalos, 50–85, 105–165 e 240–295~\uHz{}. A figura usa $\sigma=1$~\uHz{}.\par
+\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h09.pdf}\par
+\sect{Resultados}
+{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule $\sigma$ (\uHz{}) & Perto de $\dn/2$ & Perto de $\dn$ & Perto de $2\dn$\\\midrule 0,5 & 70,393 & 134,968 & 269,935\\
+1,0 & 64,069 & 135,031 & 269,935\\
+2,0 & 65,017 & 134,968 & 269,935\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A escala principal é estável perto de 135~\uHz{}, mas a estimativa obtida com os nove radiais é 134,305~\uHz{}. O máximo perto de meia separação muda de ramo com a suavização. A autocorrelação ajuda a encontrar as cristas e não substitui a identificação dos modos.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Capelo, §3.2 · Aerts et al. (2010), §3.4 · picos\_acf.csv, intervalos em µHz\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{09}\par}
+\end{document}

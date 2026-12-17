@@ -1,0 +1,55 @@
+note: using only cached resource files
+note: Running TeX ...
+error: !File ended while scanning use of \\pdfbookmark
+note: Writing `hipoteses.log` (15.5068359375 KiB)
+error: something bad happened inside XeTeX; its output follows:
+
+===============================================================================
+(hipoteses.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(size11.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (babel.sty
+(xebabel.def (txtbabel.def)) (portuges.ldf)) (lmodern.sty) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (graphicx.sty
+(graphics.sty (trig.sty) (graphics.cfg) (xetex.def))) (booktabs.sty)
+(xcolor.sty (color.cfg)) (hyperref.sty (ltxcmds.sty) (pdftexcmds.sty
+(infwarerr.sty)) (kvsetkeys.sty) (kvdefinekeys.sty) (pdfescape.sty)
+(hycolor.sty) (letltxmacro.sty) (auxhook.sty) (kvoptions.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (url.sty) (bitset.sty (bigintcalc.sty)
+) (atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (l3backend-xetex.def)
+No file hipoteses.aux.
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+
+LaTeX Font Warning: Font shape `OT1/lmr/m/n' undefined
+(Font)              using `OT1/cmr/m/n' instead on input line 46.
+
+
+LaTeX Font Warning: Font shape `OML/lmm/m/it' undefined
+(Font)              using `OML/cmm/m/it' instead on input line 46.
+
+
+LaTeX Font Warning: Font shape `OMS/lmsy/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead on input line 46.
+
+[1] [2] [3] [4])
+Runaway argument?
+{05 Quanto pesa o último 1{\small \color {sea}\bfseries HELIOSSISMOL\ETC.
+! File ended while scanning use of \\pdfbookmark.
+<inserted text> 
+                \par 
+<*> 
+    
+Output written on hipoteses.xdv (4 pages, 61220 bytes).
+Transcript written on hipoteses.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified
