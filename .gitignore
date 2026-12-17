@@ -5,3 +5,9 @@ meta/
 /.local/
 __pycache__/
 *.pyc
+
+/.local
+/.venv
+.DS_Store
+__pycache__/
+*.pyc
