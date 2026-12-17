@@ -1,0 +1,237 @@
+ASTROLAB | PASSAGEM DE TRABALHO PARA ASTRA | 17 DE DEZEMBRO DE 2026
+Projeto de Telmo Vaz · Instituto Superior Técnico · Heliossismologia solar
+
+01   COMEÇA AQUI
+
+Se o Telmo disser «continua», retoma o caderno de hipóteses dos quatro
+modelos M1–M4. O pedido é obter um PDF com uma hipótese por página,
+explicação física, método, resultados calculados e interpretação crítica.
+Já há um artigo, modelos evoluídos, dados tratados e páginas escritas.
+Conserva-os. Não reinicies o estudo, não escolhas outros modelos e não
+reescrevas o artigo ou a arquitetura sem indicação expressa do Telmo.
+
+Este ficheiro descreve um trabalho em curso. Última entrada científica
+consultada antes desta passagem de contexto: AST-20261217T105427-5079e9.
+Houve atividade posterior nos ficheiros do caderno durante a preparação
+desta nota. Antes de agir, verifica se a cópia recebida já vai mais longe.
+Se uma tarefa abaixo já tiver sido concluída e validada, passa à seguinte.
+Um diretório criado, por si só, não prova que o cálculo terminou.
+
+02   MUDANÇA DE COMPUTADOR E CONTA
+
+Todos os caminhos são relativos à raiz que contém AGENTS.md, exp/ e meta/.
+O TXT transmite contexto. Os dados e o código têm de acompanhar a mudança.
+Usa uma cópia privada coerente dessas três entradas, incluindo exp/runs/
+e os dados originais. Um clone público ou report-source.zip não bastam.
+Se só recebeste este TXT, pede ao Telmo os ficheiros em falta. Não recries
+resultados a partir dos números arredondados aqui apresentados.
+
+Ordem de leitura na nova máquina
+  1. AGENTS.md, meta/AGENTS.md e meta/RESEARCH_LOG.md, sobretudo o final.
+  2. meta/README.md e exp/README.md para o estudo de referência.
+     A lista de pendências do README antecede vários ensaios de dia 17.
+  3. meta/report/main.tex e as secções que inclui para a argumentação.
+  4. Plano AST-20261217T103651-5c6269 e registos posteriores. Confere-os
+     com exp/analysis/hipoteses/ e exp/runs/ensaio-20261217/ antes de editar.
+
+Primeiro diagnóstico, a partir da raiz, em bash ou zsh
+  D=exp/runs/ensaio-20261217
+  H=exp/analysis/hipoteses
+  grep '^## AST' meta/RESEARCH_LOG.md | tail -25
+  cat "$D/inputs.json"
+  ls "$H" "$D/resultados"
+  shasum -a 256 -c exp/study/SHA256SUMS
+Em Linux também se pode usar sha256sum -c. O manifesto verifica a referência.
+Para a campanha posterior consulta os hashes em meta/research_log.jsonl.
+Se houver diferenças, identifica primeiro a versão e os ficheiros afetados.
+Não regeneres o manifesto para fazer desaparecer uma divergência.
+
+Ambiente original em exp/README.md e exp/requirements.txt
+  MESA r24.08.1, GYRE 7.2.1, Python 3.9, NumPy 2.0.2, SciPy 1.13.1,
+  Matplotlib 3.9.4. O caderno usa XeLaTeX e fontes STIX do artigo.
+  Não pressuponhas que .venv, o SDK ou executáveis Fortran são portáteis.
+  Inspeciona exp/mesa-env.sh e exp/scripts/setup-mesa.sh. Ajusta localmente
+  ASTROLAB_MESA_DIR e ASTROLAB_SDK_DIR se necessário. O SDK original estava
+  em /Applications/mesasdk. Para uso interativo, source exp/mesa-env.sh.
+  Com as dependências disponíveis, executa ./exp/astrolab status e depois
+  ./exp/astrolab verify. Não precisas de evoluir o Sol para ler os CSV.
+  Se faltar MESA, avança na análise e escrita que os dados existentes
+  suportam. Distingue sempre dados transferidos de execuções locais.
+
+03   DECISÕES CIENTÍFICAS A PRESERVAR
+
+O guião de Capelo, §1.1, está em meta/student_project-package_26-27/.
+Objetivo mínimo: prever frequências acústicas para duas estruturas, escolher
+uma por critério independente e confrontar as grandes separações com as
+medidas na velocidade integrada no disco, usando as mesmas ordens radiais.
+A extensão investiga que informação os multipletos dão sobre o transporte
+de momento angular. Há dois pares de experiências, com perguntas distintas.
+
+  M1 (antigo E1)   GS98, difusão microscópica, atmosfera de Eddington.
+  M2 (antigo A3)   AGSS09 fotossférica, difusão, Eddington.
+  M3 (antigo R)    GS98, difusão, rotação e travagem pelo vento.
+  M4 (antigo M)    M3 com transporte interno de Spruit–Tayler.
+
+M1 e M2 têm opacidades e calibrações próprias. Ajustaram-se Y inicial,
+Z inicial e alfa de convecção a luminosidade, raio e Z/X superficial,
+sem usar GOLF. M3 e M4 retomam o mesmo precursor GS98, com período inicial
+de oito dias e a mesma lei de vento. Não interpretar M3 menos M1 como efeito
+puro da rotação. M4 não implementa uma atmosfera magnética. Não inferir
+uma deteção de dínamo da preferência entre duas prescrições de transporte.
+
+Valores exatos em exp/models/M*/inlist e gyre.in. Ver exp/engine/ para
+o precursor e o torque, exp/study/calibration_trace.log para as iterações.
+N/D, H1/T2, circular, scan e core são controlos em exp/controls/.
+H1 e T2 não substituem M3 e M4. As designações antigas no histórico
+e meta/history/inventario.csv servem apenas para localizar proveniência.
+
+04   RESULTADOS DE REFERÊNCIA QUE JÁ EXISTEM
+
+O artigo está em meta/report/main.tex e main.pdf. As tabelas de referência
+estão em exp/study/, os ajustes em exp/observations/ e a bibliografia em
+meta/baseres/sun/. Não promover automaticamente uma repetição à referência.
+
+• Estrutura. O RMS relativo face ao perfil de velocidade do som de Basu
+  favorece M1, 0,251% contra 0,528% em M2. Ambas as bases convectivas
+  ficam demasiado à superfície. Ver models.csv e acoustic/sound.csv.
+• GOLF. 183 dias, quatro séries. Principal C1–PM2, canal 1, cut4 exclui
+  11–14 de setembro de 1996 sem comprimir o eixo temporal. São 36 centros,
+  nove radiais n=15…23 e oito intervalos entre centros consecutivos.
+  A média radial é 134,305 ± 0,015 µHz. A incerteza é condicional ao ajuste.
+  M1 prevê 135,008 µHz, em excesso por 0,704 µHz antes do arredondamento.
+  O pico de autocorrelação perto de 135 µHz é outro estimador.
+• O controlo circular quase acerta na média, mas erra os nove centros em
+  12,595 µHz RMS. A média dos oito intervalos só depende dos extremos.
+  Conservar o padrão por ordem, as pequenas separações e r02, r01, r10.
+• Nos 27 modos reservados, M2 ganha nos centros brutos. A correção de
+  Ball e Gizon treinada nos dipolos BiSON reduz o RMS de 2,735 para
+  0,212 µHz em M1 e de 2,066 para 0,662 µHz em M2. A correção pode absorver
+  erros interiores. Ver diagnostics_bands.csv. Não contar razões que
+  partilham centros como provas estatísticas independentes.
+• Rotação. Com amplitudes previstas, M4 supera M3, mas o controlo constante
+  de 397 nHz ajusta ainda melhor. Comparar nll menor apenas para a mesma
+  série, máscara e tratamento das larguras. Distinguir frequências siderais
+  e sinódicas por unidade de m, com correção orbital de cerca de 31,7 nHz.
+  Os modos g são previsões de sensibilidade, sem deteção observacional aqui.
+
+05   CAMPANHA DE 17 DE DEZEMBRO | ESTADO VERIFICADO
+
+D e H mantêm os significados da secção 02. Os caminhos de inputs.json
+resolvem-se relativamente a exp/runs/, um nível ACIMA de D. Preserva juntos
+  mesa-1ldkqzlh/M1       mesa-e_6g_6eq/M2
+  mesa-yzwb5626/M3       mesa-8z1nt56x/M4
+  golf-l0i6iw58/obs      ensaio-20261217/
+Transfere os diretórios mesa-* inteiros. refine.py procura também o programa
+star nas subpastas structure/ ou rotation/. Confirma a compatibilidade local.
+
+Já realizados e documentados nesta campanha
+  • Novas execuções de base M1–M4 e GOLF. Espectros p e g em D/spectra/.
+    D/resultados/ contém modelos_base, modos_base, razoes_base, som_base
+    e superficie_base, todos CSV. Usa estes dados para o caderno.
+  • observation.py trata a observação. observed.py escreve as páginas.
+    Ver mascaras.csv, graus.csv, larguras.csv, intervalos.csv, covariance.csv,
+    correlation.csv e picos_acf.csv. Em mascaras.csv, cut4 dá 134,304884 µHz
+    contra 134,304943 sem corte. A mudança RMS dos centros é 10,887 nHz.
+    Compara com os 43 cortes de controlo antes de interpretar significância.
+  • robustness.py e respetivas tabelas. Em incertezas.csv, o RMS corrigido
+    de M1 é menor nas 300/300 repetições da banda longa, o bruto em 0/300.
+    Para r02, r01 e r10, as contagens são 299, 259 e 263 em 300. São
+    recuperações condicionais, não probabilidades de o modelo ser verdadeiro.
+    Ver ainda bandas, omissoes, projecao e nucleo. A duplicação da rotação
+    abaixo de 0,08 R em M1 é uma perturbação teórica.
+  • rotation.py e shape.py. Existem rotation_base.csv, injections.csv,
+    same_amplitude.csv e rotation_malha.csv. Separar previsão fixa, escala
+    ajustada e comparação a igual amplitude. Na malha refinada, canal 1,
+    cut4, single=1, com escala livre, nll M3=16776,93 e M4=16777,34.
+    A grande vantagem de M4 a escala fixa diminui e a ordem inverte-se
+    neste ajuste. Avaliar a discriminação com as injeções antes de concluir.
+
+Ponto de interrupção observado, a atualizar pelo histórico e pelos outputs
+  Base M1–M4       concluída.
+  Malha M3 e M4    concluída, incluindo o ajuste de rotação.
+  Malha M1 e M2    havia run.log, faltava confirmação final MESA/GYRE.
+  Tempo M1 e M2    havia run.log, faltava confirmação final MESA/GYRE.
+  Tempo M3 e M4    sem diretórios no momento da inspeção.
+  Caderno          structure.py contém páginas 1–5 e observed.py 6–9.
+                   Há provas qa-* parciais. O PDF integral não foi confirmado.
+
+06   SE O PEDIDO FOR CONTINUAR, SEGUE ESTA ORDEM
+
+[ ] Atualiza o quadro anterior. Confirma para cada execução termination code:
+    max_age em run.log, idade e massa finais em LOGS/history.data, presença
+    de solar.mesa, Time elapsed em gyre.log e modos esperados, finitos e
+    únicos em freqs_summary.txt. Não leias um catálogo ainda em escrita.
+    Confirma que não há outra execução ativa antes de duplicar trabalho.
+
+[ ] Completa só os controlos em falta. Mantém física e precursor, sem
+    recalibrar. Para malha, mesh_delta_coeff passa de 1 a 0,70 em M1/M2
+    e de 0,75 a 0,55 em M3/M4. Para tempo, max_years_for_timestep passa
+    de 100 a 50 Myr e de 25 a 12,5 Myr, respetivamente. Varia uma entrada
+    de cada vez. Verifica o passo efetivo adaptativo. Isto testa sensibilidade.
+    Dois níveis de resolução não demonstram por si só convergência.
+
+    Atenção: refine.py lança os quatro modelos por variante e exige pastas
+    novas. common.py cria CSV em modo exclusivo. Não relances tudo sobre D.
+    Preserva D, usa uma pasta irmã nova para recuperar execuções incompletas,
+    com cópia de inputs.json e apenas resultados completos verificados para
+    as dependências necessárias. Seleciona os casos em falta pela função
+    run(m,kind) de refine.py depois de conferir os argumentos e o ambiente.
+    Documenta a origem de cada resultado. Nunca mistures campanhas em silêncio.
+
+[ ] Com cada conjunto completo, usa metrics.py para as variantes em falta
+    e rotation.py para a rotação em falta. A interface de ambos é
+    python3 SCRIPT DIRETORIO_DA_CAMPANHA VARIANTE
+    com variante base, malha ou tempo. Verifica primeiro os CSV existentes.
+    Compara a ordenação dos pares, as diferenças numéricas e as limitações.
+
+[ ] Prossegue o caderno a partir da primeira página em falta. Lê book.py
+    e make_book.py. À data faltavam em H os módulos acoustics.py,
+    separations.py, rotating.py, testing.py e sensitivity.py que make_book.py
+    já espera. Confirma antes de criar. Reutiliza page(), os gráficos, as
+    fontes e o índice existentes. Não substituas as páginas já escritas.
+    Para testar só as duas primeiras secções, na raiz, com D e H definidos,
+    escolhe um caminho OUT que ainda não exista, por exemplo
+      OUT="$D/prova-estrutura-observacao-01"
+      python3 "$H/make_book.py" "$D" "$OUT" structure observed
+    Para a versão integral omite os dois nomes dos módulos e usa outra saída
+    nova. Se estiveres numa campanha recuperada, ajusta D para a cópia coerente.
+    Consulta também check.py (testes numéricos) e equations.py (conversão
+    das fórmulas na saída). Verifica a versão atual antes de os usar.
+    Compila hipoteses.tex com XeLaTeX dentro da saída. Confere indice.csv,
+    número de páginas, fórmulas, referências, tabelas e gráficos visualmente.
+    Não anuncies PDF concluído com base numa prova parcial ou apenas no .tex.
+
+[ ] Em cada página, liga pergunta, previsão física, dados, cálculo, resultado
+    e limite da inferência. Indica ficheiro ou artigo de origem. Escreve em
+    português europeu, de forma dedutiva e direta. Evita generalidades.
+    Distingue observações, simulações, resultados publicados e propostas.
+    Se o pedido for apenas de redação teórica, respeita o recorte solicitado.
+    A última discussão de fundamentos ia do equilíbrio e das perturbações
+    aos modos normais n, l, m e à informação que dão sobre o interior.
+
+07   REGRAS PERMANENTES
+
+Desenvolvimento em exp/. Plano, dados originais, bibliografia, histórico e
+artigo em meta/. Trata sism/ como inexistente, salvo pedido explícito que
+identifique essa pasta. Não consultar, testar, copiar ou sincronizar. Não
+adicionar ao Git, publicar ou fazer commit das pastas privadas. Indicar ao
+Telmo os ficheiros alterados e o que teria de reproduzir manualmente.
+
+Regista alterações materiais com python3 exp/scripts/project_log.py record
+(consulta --help) ou record_activity. Inclui motivo, método, parâmetros,
+entradas e saídas com hashes, resultado, limitações e impacto no artigo.
+Confere registos automáticos antes de acrescentar outro. Guarda falhas e
+resultados negativos. Corrige por adição em meta/research_log.jsonl através
+do programa. Nunca edites à mão as vistas geradas nem apagues o histórico.
+
+Só se houver revisão do artigo, integra os resultados nas secções certas,
+mantém duas colunas com título e resumo a toda a largura e segue, na raiz,
+  python3 exp/scripts/project_log.py render
+  ./meta/report/build.sh
+  python3 meta/report/package_source.py
+O caderno é um documento separado. Não substituir main.tex por hipoteses.tex.
+
+Ao retomar, diz brevemente ao Telmo o que confirmaste, o primeiro ponto em
+falta e o que vais fazer. Prossegue sem reabrir decisões já tomadas. Se os
+dados contrariarem uma conclusão, mostra a evidência, preserva o original
+e explicita a discrepância antes de alterar a linha de investigação.
