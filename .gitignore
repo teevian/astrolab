@@ -1,0 +1,7 @@
+# Only sism is the publication tree. All other top-level entries are private.
+meta/
+.DS_Store
+/.venv/
+/.local/
+__pycache__/
+*.pyc
