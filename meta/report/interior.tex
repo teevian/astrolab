@@ -1,0 +1,45 @@
+\pg{08}{Que parte do espectro distingue as duas misturas?}{ESTRUTURA INTERNA}{
+\figx{echelle}{6}{À esquerda, modos calculados para M1 na banda de 1550 a 4100~\uHz{}. À direita, os 36 centros GOLF após redução módulo 134,305~\uHz{}, com a origem deslocada para evitar cortar uma crista. A separação horizontal entre os graus 0 e 2 é pequena em comparação com o intervalo entre ordens radiais.}}
+\head{8.1\quad Uma diferença sensível ao interior}
+A aproximação $\nu_{n\ell}\simeq(n+\ell/2+\epsilon)\dn$ atribui a mesma frequência a $(n,\ell)$ e a $(n-1,\ell+2)$. A pequena separação $\delta\nu_{\ell,\ell+2}$ mede quanto falha essa previsão. Na aproximação de alta ordem e baixo grau (Aerts et al., 2010, eq. 3.221),
+\[
+ \nu_{n\ell}-\nu_{n-1,\ell+2}
+ \simeq-\frac{(4\ell+6)\dn}{4\pi^2\nu_{n\ell}}
+ \int_0^R\frac{1}{r}\frac{\dd c_s}{\dd r}\,\dd r .
+\]
+O fator $1/r$ dá peso ao gradiente interior. Duas ondas próximas em frequência atravessam as camadas exteriores com trajetórias quase radiais, mas o modo de maior grau tem o ponto de retorno interior mais afastado do centro. A diferença conserva informação sobre essas trajetórias.
+
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Média (\uHz{}) & GOLF & M1 & M2\\\midrule
+$\delta\nu_{02}$ & 9,674 & 9,840 & 9,995\\
+$\delta\nu_{13}$ & 16,672 & 16,983 & 17,210\\\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 7}{Nove pares por linha. A primeira frequência tem ordem 15 a 23 e a segunda, 14 a 22.}
+
+\head{8.2\quad Comparar à mesma frequência}
+Seguindo Roxburgh e Vorontsov (2003), normalizámos a diferença entre radiais e quadrupolos pelo intervalo dipolar local,
+\[
+ r_{02}(n)=\frac{\nu_{n,0}-\nu_{n-1,2}}{\nu_{n,1}-\nu_{n-1,1}} .
+\]
+\newpage
+Usámos também diferenças de cinco pontos entre as sequências de graus 0 e 1, com pesos proporcionais a $(1,-4,6,-4,1)$. Para $r_{01}$ o centro é radial e o divisor é oito vezes o intervalo dipolar. Para $r_{10}$ o centro é dipolar, o sinal inverte-se e o divisor usa o intervalo radial.
+
+Interpolámos as razões teóricas à frequência observada do modo central por cúbicas locais que preservam a forma. As ordens 16 a 22 permitem comparar as três razões sem extrapolação.
+
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Série & Modelo & $r_{02}$ & $r_{01}$ & $r_{10}$\\\midrule
+GOLF & M1 & 1,565 & 0,793 & 0,766\\
+ & M2 & 2,284 & 0,944 & 0,944\\
+BiSON & M1 & 0,649 & 0,615 & 0,458\\
+ & M2 & 1,829 & 0,949 & 0,705\\\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 8}{Erro RMS das razões multiplicado por mil. Os indicadores partilham frequências. A concordância da ordenação não constitui seis testes independentes.}
+
+\head{8.3\quad Reservar três graus para a previsão}
+Retomámos os coeficientes ajustados apenas aos dipolos BiSON. Para as 27 frequências GOLF de graus 0, 2 e 3, o erro RMS de M1 diminui de 2,735 para 0,212~\uHz{} e o de M2 de 2,066 para 0,662~\uHz{}. A vantagem após correção mantém-se em cada grau separadamente e com a banda curta de ajuste, que dá 0,215 e 0,601~\uHz{}.
+
+A malha fina de M1 dá 3,788~\uHz{} antes da correção e 0,209 depois. A transferência remove também parte da sensibilidade à discretização. Seria excessivo atribuir toda a melhoria a uma camada física específica.
