@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eo pipefail
+ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ "${1:-}" == setup ]]; then
+    shift
+    exec /bin/bash "$ROOT/scripts/setup-mesa.sh" "$@"
+fi
+source "$ROOT/mesa-env.sh"
+export OMP_NUM_THREADS=2
+exec python3 -B "$ROOT/analysis/study.py" "$@"

@@ -1,0 +1,11 @@
+{
+  "name": "circular",
+  "y": 0.272,
+  "z": 0.019,
+  "alpha": 2.1364851457148375,
+  "diffusion": true,
+  "mesh": 1.0,
+  "atm": "Eddington",
+  "ags": false,
+  "dt": "1d8"
+}

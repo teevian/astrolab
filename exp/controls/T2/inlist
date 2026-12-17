@@ -1,0 +1,50 @@
+! GS98 solar calibration trial
+&star_job
+  create_pre_main_sequence_model = .true.
+  initial_zfracs = 3
+  change_initial_net = .true.
+  new_net_name = 'pp_and_cno_extras.net'
+  pgstar_flag = .false.
+  show_log_description_at_start = .false.
+  history_columns_file = 'history_columns.list'
+  profile_columns_file = 'profile_columns.list'
+  save_model_when_terminate = .true.
+  save_model_filename = 'solar.mod'
+  write_profile_when_terminate = .true.
+  filename_for_profile_when_terminate = 'solar.profile'
+  save_pulse_data_when_terminate = .true.
+  save_pulse_data_filename = 'solar.mesa'
+/
+&eos
+/
+&kap
+  use_Type2_opacities = .false.
+  Zbase = 0.018765468208d0
+  kap_file_prefix = 'OP_gs98'
+  kap_lowT_prefix = 'lowT_fa05_gs98'
+/
+&controls
+  initial_mass = 1d0
+  initial_y = 0.269862708942d0
+  initial_z = 0.018765468208d0
+  max_age = 4.57d9
+  MLT_option = 'Cox'
+  mixing_length_alpha = 2.242160425111d0
+  atm_option = 'T_tau'
+  atm_T_tau_relation = 'Trampedach_solar'
+  do_element_diffusion = .true.
+  energy_eqn_option = 'dedt'
+  use_gold_tolerances = .true.
+  mesh_delta_coeff = 1.0d0
+  max_years_for_timestep = 1d8
+  history_interval = 1
+  profile_interval = 1000000
+  photo_interval = 1000000
+  terminal_interval = 20
+  pulse_data_format = 'GYRE'
+  add_center_point_to_pulse_data = .true.
+  add_atmosphere_to_pulse_data = .true.
+/
+&pgstar
+/
+

@@ -1,0 +1,11 @@
+{
+  "name": "fineE1",
+  "y": 0.26988120822987377,
+  "z": 0.018768098842264862,
+  "alpha": 2.154595821792042,
+  "diffusion": true,
+  "mesh": 0.7,
+  "atm": "Eddington",
+  "ags": false,
+  "dt": "1d8"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "T2",
+  "y": 0.2698627089423736,
+  "z": 0.018765468208317277,
+  "alpha": 2.2421604251110727,
+  "diffusion": true,
+  "mesh": 1.0,
+  "atm": "Trampedach_solar",
+  "ags": false,
+  "dt": "1d8"
+}
