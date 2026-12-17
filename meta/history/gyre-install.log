@@ -1,0 +1,55 @@
+MAKEDEP libforum
+MAKEDEP test_order
+FC test_order
+FC test_order_m
+FC cinter_m
+FC const_m
+FC forum_m
+FC hdf5io_m
+FC kinds_m
+FC memory_m
+FC order_m
+FC string_m
+FC system_m
+FC version_m
+LD-LIB libforum.dylib
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD test_order
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+AR-LIB libforum.a
+CP test_order /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/test_order
+CP libforum.a /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libforum.a
+CP libforum.dylib /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libforum.dylib
+CP forum_m.mod /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/forum_m.mod
+CP forum.inc /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/forum.inc
+MAKEDEP gyre_tides
+MAKEDEP gyre
+FC gyre
+LD-LIB libgyre.dylib
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD gyre
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+FC gyre_tides
+LD gyre_tides
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD-LIB libgyre_mesa.dylib
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD test_gyre_mesa
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Applications/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+CP gyre /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/gyre
+CP gyre_tides /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/gyre_tides
+CP test_gyre_mesa /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/test_gyre_mesa
+CP libgyre.dylib /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libgyre.dylib
+CP libgyre_mesa.dylib /Users/tmvaz/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libgyre_mesa.dylib
