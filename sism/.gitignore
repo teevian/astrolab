@@ -1,7 +1,6 @@
 .DS_Store
 .local/
 .venv/
-.runs/
 .mesa_temp_cache/
 __pycache__/
 /star
