@@ -1,0 +1,55 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: interior:28: Underfull \hbox (badness 1655) in paragraph at lines 27--28
+warning: interior:28: Underfull \hbox (badness 1502) in paragraph at lines 27--28
+warning: atividade:42: Underfull \hbox (badness 1762) in paragraph at lines 41--42
+error: controlos:24: Font TU/lmtt/m/n/10=[lmmono10-regular]: at 10.0pt not loadable: Metric (TFM) file or installed font not found
+note: Writing `exp/runs/solar-20261218/test/main.log` (16.0625 KiB)
+error: something bad happened inside XeTeX; its output follows:
+
+===============================================================================
+(main.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(size10.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (babel.sty
+(xebabel.def (txtbabel.def)) (portuguese.ldf)) (lmodern.sty) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (graphicx.sty
+(graphics.sty (trig.sty) (graphics.cfg) (xetex.def))) (booktabs.sty)
+(xcolor.sty (color.cfg)) (hyperref.sty (ltxcmds.sty) (pdftexcmds.sty
+(infwarerr.sty)) (kvsetkeys.sty) (kvdefinekeys.sty) (pdfescape.sty)
+(hycolor.sty) (letltxmacro.sty) (auxhook.sty) (kvoptions.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (url.sty) (bitset.sty (bigintcalc.sty)
+) (atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (l3backend-xetex.def)
+No file main.aux.
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(ot1lmr.fd) (omllmm.fd) (omslmsy.fd) (calibracao [1] [2]) (observacao [3]
+[4] (modos.tex)) (analise [5] [6]) (interior [7]
+Underfull \hbox (badness 1655) in paragraph at lines 27--28
+[]\TU/stix/m/n/10 Usámos também diferenças de cinco pontos entre as
+
+Underfull \hbox (badness 1502) in paragraph at lines 27--28
+\TU/stix/m/n/10 sequências de graus 0 e 1, com pesos proporcionais a
+) (atividade [8]
+Underfull \hbox (badness 1762) in paragraph at lines 41--42
+[]\TU/stix/m/n/10 Ao passar de 64 para 71,99 sfu, os centros mudam
+) (controlos [9] (pares.tex) (resolucao)
+! Font TU/lmtt/m/n/10=[lmmono10-regular]: at 10.0pt not loadable: Metric (TFM) 
+file or installed font not found.
+<to be read again> 
+                   relax 
+l.24 .... No MESA usámos os prefixos \texttt{gs98}
+                                                   e \texttt{a09}, conforme ...
+Output written on main.xdv (9 pages, 315448 bytes).
+Transcript written on main.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified

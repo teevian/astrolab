@@ -1,0 +1,16 @@
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M1 mesh_delta_coeff .70d0
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M2 mesh_delta_coeff .70d0
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M1 max_years_for_timestep 5d7
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M2 max_years_for_timestep start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M3 mesh_delta_coeff .55d0
+5d7
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M3 2319.3961113329997
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M3 max_years_for_timestep 1.25d7
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M1 2459.2405745829997
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M4 mesh_delta_coeff .55d0
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M2 2494.759266291
+start /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M4 max_years_for_timestep 1.25d7
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M2 2836.106481791
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M1 2864.144232042
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/malha/M4 1636.812825167
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M3 1974.4187369579995
+completed /Users/teevian/github/astrolab/exp/runs/verificacao-20261217/tempo/M4 1902.8870992499997

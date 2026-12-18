@@ -1,0 +1,4 @@
+l,n_min,n_max,synodic_nHz,error_minus_nHz,error_plus_nHz,orbital_nHz
+1,8,15,399.3,9.6,6.4,31.7
+2,8,15,400.3,7.4,4.2,31.7
+3,8,15,403.5,5.0,5.4,31.7

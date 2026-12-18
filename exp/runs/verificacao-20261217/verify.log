@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/Users/teevian/github/astrolab/exp/analysis/study.py", line 190, in <module>
+    main()
+    ~~~~^^
+  File "/Users/teevian/github/astrolab/exp/analysis/study.py", line 169, in main
+    if cmd in ['verify','test']:return validate()
+                                       ~~~~~~~~^^
+  File "/Users/teevian/github/astrolab/exp/analysis/study.py", line 76, in validate
+    np.testing.assert_allclose(a.x,fits[mask],atol=1e-5,rtol=0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/teevian/github/astrolab/.venv/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 1768, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header=header, equal_nan=equal_nan,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/Users/teevian/github/astrolab/.venv/lib/python3.14/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=1e-05
+
+Mismatched elements: 16 / 109 (14.7%)
+First 5 mismatches are at indices:
+ [2]: 3.641572793655577 (ACTUAL), 3.641603538898193 (DESIRED)
+ [3]: 3.5909491175508395 (ACTUAL), 3.5909740709811553 (DESIRED)
+ [4]: -0.5047997448767354 (ACTUAL), -0.5048191623449965 (DESIRED)
+ [9]: 1.8998166524033402 (ACTUAL), 1.8998280916652956 (DESIRED)
+ [14]: 3.2557056031969007 (ACTUAL), 3.2557159152639175 (DESIRED)
+Max absolute difference among violations: 4.8753073e-05
+Max relative difference among violations: 0.00021302
+ ACTUAL: array([ 6.015982e-02, -7.631480e-02,  3.641573e+00,  3.590949e+00,
+       -5.047997e-01,  8.004545e-03,  1.395757e-01,  1.879758e-02,
+        4.183921e+00,  1.899817e+00, -2.404759e-01, -4.319507e-02,...
+ DESIRED: array([ 6.016251e-02, -7.631368e-02,  3.641604e+00,  3.590974e+00,
+       -5.048192e-01,  8.006138e-03,  1.395743e-01,  1.879880e-02,
+        4.183924e+00,  1.899828e+00, -2.404809e-01, -4.319475e-02,...

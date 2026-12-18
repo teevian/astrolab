@@ -1,0 +1,29 @@
+page,area,title,source
+1,Estrutura solar,Raio e luminosidade fixam a composição do Sol?,"Capelo, §§1.1 e 2.3 · Grevesse e Sauval (1998) · Asplund et al. (2009) · inlist e history.data de M1 e M2"
+2,Estrutura solar,Resta a mesma fração de hidrogénio no centro?,"Capelo e Lopes (2020) · MESA, colunas center_h1, log_cntr_T e log_cntr_Rho · solar.profile"
+3,Estrutura solar,Que composição descreve melhor a velocidade do som?,"Basu et al. (2009) · Capelo, §2.3.5, eq. 1 · som_base.csv"
+4,Estrutura solar,O envelope solar confirma a escolha de M1?,"Vinyoles et al. (2017), tabela 4 · B16_estrutura.csv, coluna solar · modelos_base.csv"
+5,Estrutura solar,Quanto pesa o último 1\% do raio solar?,"Aerts et al. (2010), §3.4, eqs. 3.216–3.217 · solar.mesa e modelos_base.csv"
+6,GOLF · 183 dias,Qual das quatro séries escolher?,"GOLF, documentação da série e Gabriel et al. (1997) · audit.csv e days.csv"
+7,GOLF · 183 dias,Os dois detetores perderam o mesmo sinal?,"García et al. (2005), §§2.1 e 2.4 · common.csv, canais alinhados em UTC"
+8,GOLF · 183 dias,A anomalia mudou os centros medidos pelo GOLF?,C1–PM2 · mascaras.csv e catalog.csv · a máscara não comprime o tempo
+9,GOLF · 183 dias,A repetição mais forte dá a separação radial?,"Capelo, §3.2 · Aerts et al. (2010), §3.4 · picos_acf.csv, intervalos em µHz"
+10,Modos acústicos,Os modelos reproduzem a grande separação?,Lazrek et al. (1997) · bandas.csv e modos_base.csv · ¹ origem da dobra em 30 µHz
+11,Modos acústicos,A escolha da banda muda a conclusão?,"bandas.csv · intervalos.csv · modelos_base.csv, coluna err8"
+12,Modos acústicos,São independentes os oito intervalos?,correlation.csv · covariance.csv · mc_centres.npy · correlação de −1 a +1
+13,Modos acústicos,O raio explica a diferença entre M3 e M4?,"Teste de homologia a massa fixa · modelos_base.csv, colunas R, Dnu e scaled"
+14,Interior,As pequenas separações distinguem as misturas?,"Aerts et al. (2010), §3.4 · modos_base.csv · modelos_base.csv"
+15,Interior,Que razão favorece M1 de forma mais estável?,Roxburgh e Vorontsov (2013) · razoes_base.csv · incertezas.csv · diagnostics.py
+16,Superfície,A correção exterior muda o modelo preferido?,"Ball e Gizon (2014), A\&A 568, A123 · Broomhall et al. (2009) · superficie_base.csv"
+17,Superfície,A inversão depende de uma única ordem?,robustness.py · repeticoes.csv · omissoes.csv · incertezas.csv · controlo independente por QR em check.py
+18,Superfície,Quanto do contraste pode a correção absorver?,projecao.csv · modos na ordem de superficie_base.csv · diagnóstico geométrico sem ajuste a observações
+19,Rotação solar,Pode o vento travar mais e a superfície rodar mais?,Spruit (2002) · inlist de M3 e M4 · history.data · vento em engine/rotation
+20,Rotação solar,Qual dos interiores se aproxima da rotação solar?,"Perfis MESA · solar.profile e modelos_base.csv · referência aproximada da região radiativa, Howe (2009)"
+21,Rotação solar,O GOLF distingue rotação de alargamento dos picos?,larguras.csv · graus.csv · mc.csv · simulações com janela de quatro dias excluídos
+22,Rotação solar,O GOLF prefere a forma do perfil de M4?,"rotation_base.csv · ordem do ficheiro por canal, máscara e largura · custo igual ao negativo do logaritmo da verosimilhança aproximada"
+23,Rotação solar,Recuperamos o modelo quando sabemos a resposta?,injections.csv e same_amplitude.csv · comparação binária pelo sinal de delta · excluída a terceira hipótese uniforme
+24,Rotação solar,As ordens baixas do BiSON confirmam a tendência?,"Howe et al. (2023), MNRAS 526, 1447 · doi 10.1093/mnras/stad2753 · howe_splitting.csv"
+25,Modos de gravidade,Os modelos preveem períodos g distinguíveis?,"GYRE · spectra de M1 a M4, diretórios g_normal · modelos_base.csv, coluna periodgap"
+26,Sensibilidade central,E se o núcleo rodasse duas vezes mais depressa?,"nucleo.csv · spectra/M1 · p_rigid, p_inner, g_rigid, g_inner · escalas verticais diferentes"
+27,Identificação da rotação,O ajuste distingue três perfis com a mesma média?,same_amplitude.csv · confusao.csv · acerto_conjunto.csv · semente de reamostragem 17122026
+28,Síntese acústica,A correção melhora também os intervalos radiais?,"intervalos_corrigidos.csv · separacao_corrigida.csv · modelos_base.csv · pares de física distintos, sem classificação conjunta dos quatro modelos"

@@ -1,0 +1,84 @@
+\pg{02}{Como calibrar duas estrelas para o mesmo Sol}{MODELAÇÃO ESTELAR}{
+\noindent Para que as frequências sirvam de teste, começámos por ajustar apenas propriedades globais e químicas. Usámos o perfil sísmico da velocidade do som para escolher entre as duas misturas. Com a escolha feita, comparámos as frequências calculadas com as observações.
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Modelo & Mistura e atmosfera & $Y_{\rm ini}$ & $Z_{\rm ini}$ & $\alpha_{\rm MLT}$ & $L/L_\odot$ & $R/R_\odot$ & $(Z/X)_s$\\
+\midrule
+M1 & GS98, Eddington & 0,269881&0,018768&2,15460&0,999970&0,999975&0,023099\\
+M2 & AGSS09, Eddington & 0,261011&0,015129&2,11091&0,999999&1,000000&0,018102\\
+H1 & GS98, Hopf solar & 0,269851&0,018764&2,31193&1,000037&0,999853&0,023101\\
+T2 & GS98, Trampedach solar & 0,269863&0,018765&2,24216&0,999991&0,999998&0,023100\\
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 1}{Os três primeiros valores numéricos são entradas do MESA. Os restantes são resultados à idade solar. As casas decimais servem para identificar os ensaios. Apenas M1 e M2 entram na escolha inicial da composição.}}
+\head{2.1\quad O que se pode variar}
+O MESA evolui uma estrela esférica resolvendo, em cada etapa, a conservação da massa, o equilíbrio de forças, o balanço de energia e o transporte de calor, juntamente com a evolução química (Paxton et al., 2011, e Jermyn et al., 2023). Fixámos $M=M_\odot$ e uma idade de 4,57 mil milhões de anos, contada desde a pré-sequência principal. M1 e M2 evoluem sem rotação. M3 e M4 formam um par distinto na secção 9.
+
+As frações em massa de hidrogénio, hélio e elementos mais pesados satisfazem $X+Y+Z=1$. Em M1, por exemplo, $X_{\rm ini}=0{,}711351$. A mistura especifica como se distribui $Z$ pelos diferentes elementos. GS98 corresponde a Grevesse e Sauval (1998) e AGSS09 a Asplund et al. (2009).
+
+\textbf{Hélio.} Num gás ideal, $P/\rho\simeq k_{\rm B}T_{\rm gás}/(\mu m_{\rm u})$, onde $\mu$ é o peso molecular médio e $m_{\rm u}$ a unidade de massa atómica. Substituir hidrogénio por hélio aumenta $\mu$. Para manter o suporte térmico, o interior reajusta a temperatura e, com ela, a taxa de fusão. Na grelha local, aumentar $Y$ em 0,005 elevou $L/L_\odot$ de 1,004 para 1,048.
+
+\textbf{Metais.} Alterar a composição modifica a opacidade $\kappa$. Em transporte radiativo, o gradiente necessário para transportar a luminosidade $L_r$ depende de
+\[
+ \nabla_{\rm rad}=\frac{3\kappa P L_r}{16\pi a c G m_r T_{\rm gás}^4},
+\]
+onde $m_r$ é a massa interior, $a$ a constante de radiação e $c$ a velocidade da luz. A mistura pode, por isso, mudar a fronteira onde a convecção passa a transportar calor.
+
+\textbf{Convecção.} O percurso típico de uma parcela é parametrizado por $\alpha_{\rm MLT}H_P$, com $H_P$ a escala de pressão. Alterar a eficiência da convecção muda o salto de entropia superficial e o raio. Para a mesma luminosidade, uma convecção mais eficiente requer menor excesso do gradiente térmico sobre o adiabático. O valor de $\alpha$ depende da atmosfera adotada.
+\newpage
+\head{2.2\quad O que se deve manter coerente}
+A difusão microscópica redistribui hélio e metais ao longo da evolução. Por isso, impusemos a razão superficial atual $q=(Z/X)_s$ em vez de a identificar com a razão inicial. Adotámos $q_*=0{,}0231$ em GS98 e $0{,}0181$ em AGSS09 fotossférica, seguindo Capelo e Lopes (2020). O seu estudo também ajustou a extensão da mistura convectiva. Aqui mantivemos apenas três incógnitas.
+
+Mudámos em conjunto a mistura, as opacidades OP e as tabelas de baixa temperatura. Fixámos a metalicidade de referência das opacidades em $Z_{\rm ini}$. Fixámos a difusão, a convecção de Cox e a rede pp e CNO. Hopf e Trampedach testam outras relações entre temperatura e profundidade ótica na atmosfera. Assim, a comparação mede o efeito de trocar a composição e recalibrar a estrela. Não isola o efeito de um único elemento químico.
+
+\head{2.3\quad Como se chegou aos valores}
+Definimos $\theta=(Y_{\rm ini},Z_{\rm ini},\alpha_{\rm MLT})$ e o vetor de resíduos adimensionais
+\begin{equation}
+ F(\theta)=\left(\ln\frac{L}{L_\odot},\ln\frac{R}{R_\odot},
+                      \ln\frac{q}{q_*}\right).
+\end{equation}
+Uma grelha anterior forneceu uma aproximação à matriz $J_{ij}=\partial F_i/\partial\theta_j$. Resolvemos $J\,\delta\theta=-F$, limitámos os incrementos e voltámos a evoluir a estrela. O método de Broyden atualiza $J$ com a resposta efetivamente obtida.
+
+Na grelha original parámos quando o maior resíduo absoluto ficou abaixo de $1{,}5\times10^{-4}$ ou após quatro evoluções. Retivemos a menor norma máxima em cada família. As duas misturas e os dois controlos atmosféricos exigiram 2, 4, 2 e 3 evoluções, pela ordem da tabela 1. A secção 10 apresenta as recalibrações adicionais.
+
+A tolerância descreve o cálculo. A concordância em $L$ e $R$ foi imposta. Também os 5772,03~K de M1 decorrem em grande parte de $L=4\pi R^2\sigma T_{\rm eff}^4$. Precisamos de uma verificação interior.
+
+\pg{03}{Que composição reproduz melhor o interior?}{SELEÇÃO E PREVISÃO}{
+\figx{estrutura}{1}{À esquerda, os 37 raios da inversão de Basu et al. (2009). Um desvio positivo significa que o som é mais lento no modelo. A faixa assinala a região retirada num teste de robustez. À direita, o integral da equação (2) para M1. O traço pontilhado marca $0{,}99R$.}}
+\head{3.1\quad Um critério estrutural}
+A heliossismologia permite combinar frequências de muitos modos para inferir a velocidade do som em diferentes profundidades. Usámos o perfil fornecido, sem refazer a inversão. Interpolámos $c_s$ de cada modelo nos mesmos raios fracionários $x_i=r_i/R$, por interpolação cúbica de Hermite que preserva a forma, sem extrapolar. Para comparar os modelos definimos
+\begin{equation}
+ d_i=\frac{c_{\rm inv}(x_i)-c_{\rm mod}(x_i)}{c_{\rm mod}(x_i)},
+ \quad E_c=\sqrt{\frac{1}{37}\sum_{i=1}^{37}d_i^2}.
+\end{equation}
+Esta raiz da média dos quadrados (RMS) dá o mesmo peso a cada raio. Os pontos de uma inversão têm resolução finita e podem estar correlacionados. $E_c$ descreve a amplitude dos desvios, sem fornecer uma probabilidade de seleção.
+
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Modelo & $E_c$ (\%) & $Y_s$ & $R_{\rm CZ}/R$\\
+\midrule
+M1 &0,251&0,24266&0,72012\\
+M2 &0,528&0,23276&0,73124\\
+H1 &0,236&0,24268&0,71926\\
+T2 &0,240&0,24267&0,72189\\
+Sol & --- &$0{,}2485\pm0{,}0035$ &$0{,}713\pm0{,}001$\\
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 2}{Hélio superficial e raio da base do envelope convectivo. Referências sísmicas compiladas por Vinyoles et al. (2017), tabela 4. A sua mistura AGSS09met difere da utilizada aqui.}
+
+M2 chega a $d_i=1{,}116\%$ em $x=0{,}658$. Se retirarmos todos os pontos entre 0,65 e 0,75, o erro ainda é de 0,475\% em M2 e 0,245\% em M1. A vantagem de GS98 estende-se para além da vizinhança da base convectiva. Selecionámos M1 com a atmosfera de Eddington comum às duas misturas.
+\newpage
+\head{3.2\quad Onde falha a estrutura escolhida}
+O envelope convectivo é demasiado raso. A base fica acima do raio sísmico em $0{,}0071R$ para M1 e $0{,}0182R$ para M2. A tendência é compatível com a sensibilidade da opacidade à composição, mas também mudaram $Y_{\rm ini}$ e $\alpha$. Não se pode atribuir toda a diferença à opacidade.
+
+A inversão de Basu já usa informação sísmica. Conhecíamos o GOLF de análises anteriores, mas excluímo-lo do ajuste e da seleção.
+
+\head{3.3\quad O bordo da cavidade acústica}
+Integrámos $\dd r/c_s$ pelo método dos trapézios sobre a estrutura exportada pelo MESA. Em M1, a viagem até $0{,}99R$ demora 3105,7~s e até à fotosfera 3528,4~s. O último centésimo do raio exige 422,7~s, ou 11,98\% do percurso em tempo. A velocidade do som diminui à medida que a temperatura cai.
+
+A equação (3) dá 141,71~\uHz{} até à fotosfera. Se incluirmos a atmosfera até ao último ponto exportado, $T=3634{,}8$~s e obtemos 137,56~\uHz{}. O último ponto da malha não define, por si só, a região de reflexão. A fase exterior depende da frequência. Para prever os modos observados, resolvemos o problema de oscilações.
+
+\head{3.4\quad Cálculo com o GYRE}
+Resolvemos as equações adiabáticas com o GYRE (Townsend e Teitler, 2013), graus 0 a 3, fronteira JCD e colocação de Gauss–Legendre de sexta ordem. Para M1, a pesquisa original de 50 a 8000~\uHz{} com 100 pontos e as pesquisas de 1550 a 4100~\uHz{} com 500 e 1000 pontos recuperaram os mesmos 74 modos na banda comum. O maior desvio foi inferior a $6\times10^{-8}$~\uHz{}. A malha estelar é testada na secção 6.

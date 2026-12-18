@@ -5,7 +5,11 @@ from concurrent.futures import ThreadPoolExecutor
 def one(k):
     src=source(k)
     deadline=time.monotonic()+5400
-    while not (src/'gyre.log').exists() or 'Time elapsed' not in (src/'gyre.log').read_text():
+    # GYRE 7.2.1 prints two timings per degree before completing the catalogue.
+    expected=74 if k in K[:2] else 116
+    summary=src/'freqs_summary.txt'
+    while (not summary.is_file() or len(summary.read_text().splitlines())!=expected+6
+           or not (src/'gyre.log').is_file() or (src/'gyre.log').read_text().count('Time elapsed')!=8):
         if time.monotonic()>deadline:raise TimeoutError(k)
         time.sleep(20)
     assert 'termination code: max_age' in (src/'run.log').read_text()

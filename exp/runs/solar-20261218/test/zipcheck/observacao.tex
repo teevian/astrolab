@@ -1,0 +1,76 @@
+\pg{04}{Como medir uma frequência num pico irregular?}{OBSERVAÇÃO E AJUSTE}{
+\figx{golf}{2}{A faixa cinzenta marca 11–14 de setembro. O espectro C1–PM2 exclui esses dias. Suavização gaussiana de 2~\uHz{} e normalização ao máximo entre 2 e 4~mHz apenas para visualização. A faixa verde delimita os centros radiais analisados.}}
+\head{4.1\quad O que mede o GOLF}
+O GOLF, a bordo do SOHO, observa a luz integrada do disco solar. O movimento na linha de visão desloca as riscas de absorção do sódio por efeito Doppler. A calibração converte variações de intensidade em velocidade. As contribuições de regiões que se movem em sentidos opostos cancelam-se parcialmente, o que favorece a deteção de modos de baixo grau (Gabriel et al., 1997).
+
+Os dados cobrem 11 de abril a 10 de outubro de 1996. Cada série contém 790\,560 amostras a intervalos de 20~s. Há dois fotomultiplicadores (PM1 e PM2) e duas calibrações dos mesmos sinais, uma baseada na modulação magnética e outra na resposta fotométrica. As quatro séries partilham a realização solar.
+
+Para escolher a série comparámos as potências médias nas bandas 0–500 e 2500–3500~\uHz{}. A razão foi 0,534 e 0,523 em C1, contra 23,73 e 31,82 em C2, por ordem de detetor. Escolhemos C1–PM2 por apresentar a menor contribuição lenta relativa. A baixas frequências podem coexistir a granulação solar e resíduos orbitais ou térmicos. Subtrair a média elimina apenas a componente constante.
+
+\head{4.2\quad Tratamento da interrupção}
+O incidente térmico de setembro motivou uma máscara conservadora de quatro dias (Gabriel et al., 1997, e García et al., 2005). Os ficheiros já contêm velocidades calibradas. A documentação disponível não permite reconstruir toda a recuperação do sinal.
+
+Calculámos a transformada de $w_j(v_j-\bar v_w)$, com $w_j=0$ nos dias excluídos e 1 nos restantes. A média $\bar v_w$ usa apenas os pontos retidos. A máscara preserva o tempo original, embora correlacione frequências vizinhas. O espaçamento da grelha é $1/(183\,\mathrm{dias})=0{,}06325$~\uHz{}.
+\newpage
+\head{4.3\quad Do espectro ao centro do modo}
+A excitação aleatória e o amortecimento produzem picos de largura finita. O máximo pode cair ao lado do centro. Ajustámos um fundo $B$ e perfis lorentzianos,
+\begin{equation}
+ M(\nu)=B+\sum_j\frac{H_j}{1+4(\nu-\nu_j)^2/\Gamma^2}.
+\end{equation}
+$H_j$ é a altura de cada componente e $\Gamma$ a largura a meia altura. Usámos 18 janelas de 36~\uHz{}, cada uma com dois modos próximos, de graus 0 e 2 ou 1 e 3. Cada par partilha uma largura. Representámos a rotação nos picos por componentes azimutais de pesos fixos e separação ajustada de 0,395~\uHz{} por unidade de $m$. Os radiais têm apenas $m=0$.
+
+{\centering\includegraphics[width=.90\linewidth]{figuras/ajuste.pdf}\par}\capx{Figura 3}{Espectro em azul e ajuste em vermelho. Centro radial de ordem 20 a 2898,823~\uHz{}. Largura do par de 0,881~\uHz{}.}
+
+Para ordenadas $P_k$ aproximadamente exponenciais de média $M_k$, minimizámos $\sum_k[\ln M_k+P_k/M_k]$ por L-BFGS-B (Appourchaux et al., 1998). O tratamento como independentes é aproximado devido à máscara.
+
+Permitimos $\pm2$~\uHz{} em torno dos centros de Lazrek et al. (1997). Com $\pm5$~\uHz{} e partidas deslocadas de $-1$, 0 e $+1$~\uHz{}, o maior desvio radial foi 0,000011~\uHz{}. As identificações mantiveram-se fixas.
+
+\pg{05}{Nove frequências, oito intervalos e duas médias}{RESULTADOS OBSERVACIONAIS}{
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{Frequências dos modos radiais}&\multicolumn{3}{c}{Intervalo $n\rightarrow n+1$}\\
+\cmidrule(lr){2-6}\cmidrule(l){7-9}
+$n$ & GOLF & $\sigma_\nu$ & M1 & M2 & M1 $-$ GOLF & GOLF & $\sigma_{\Delta\nu}$ & M1\\
+\midrule
+\modos
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 3}{Todas as frequências em \uHz{}. Em cada linha, o intervalo termina na ordem seguinte. As incertezas são desvios padrão de recuperação em 300 simulações. Os resíduos e as diferenças foram calculados antes do arredondamento.}}
+\head{5.1\quad A medição radial}
+A diferença entre os dois primeiros centros é de 133,93~\uHz{}. Repetindo o procedimento até à ordem 23 e calculando a média aritmética dos oito intervalos, obtemos
+\begin{equation}
+ \overline{\Delta\nu}_0=134{,}305\pm0{,}015\ \uHz.
+\end{equation}
+Usámos 300 realizações do modelo espectral ajustado, gerando amplitudes complexas aleatórias em cada banda antes de aplicar a máscara de quatro dias. Em cada realização voltámos a ajustar os picos e a calcular a média. O desdobramento simulado foi de 0,4~\uHz{} por unidade de $m$. O desvio padrão mede a dispersão esperada sob estas hipóteses. Ficam de fora possíveis erros na forma dos picos, no fundo e na calibração.
+
+\head{5.2\quad Os intervalos partilham dados}
+Um erro positivo em $\nu_{16}$ aumenta o primeiro intervalo e diminui o segundo. Para erros independentes nos centros, se $D_n=\nu_{n+1}-\nu_n$, então
+\[
+ {\rm Cov}(D_n,D_{n+1})=-{\rm Var}(\nu_{n+1}).
+\]
+Nas simulações, as correlações entre vizinhos variam de $-0{,}61$ a $-0{,}35$. Ignorar estas covariâncias e somar em quadratura os oito erros da tabela daria 0,044~\uHz{} para a média, quase três vezes a dispersão simulada.
+
+A inclinação de uma reta ajustada aos nove centros em função de $n$ fornece outra estimativa, $134{,}328\pm0{,}011$~\uHz{}. A reta e a média dos intervalos pesam os centros de forma diferente. A mesma regressão aplicada a M1 dá 134,999~\uHz{}.
+\newpage
+\head{5.3\quad O que altera a estimativa?}
+Repetimos a medição com as mesmas ordens nos quatro ficheiros. A série «integral» é a que foi distribuída.
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Série & Integral & Sem 11–14 de setembro\\
+\midrule
+C1–PM1&134,30993&134,31055\\
+C1–PM2&134,30494&134,30488\\
+C2–PM1&134,31122&134,31091\\
+C2–PM2&134,30572&134,30506\\
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 4}{Médias radiais em \uHz{}. Os algarismos adicionais mostram a diferença entre tratamentos dos mesmos dados.}
+
+Em C1–PM2, a máscara altera a média em $-0{,}00006$~\uHz{}. O maior deslocamento entre os quatro pares fica abaixo de 0,0007~\uHz{}. Este teste mostra pouca sensibilidade da média à exclusão dos dias. Nos 36 centros, o corte produz uma diferença RMS de 10,89~nHz. O menor efeito dos 43 cortes de quatro dias fora do incidente foi 14,10~nHz. Os controlos partilham a maioria das amostras.
+
+Com as quatro ordens inferiores obtemos 133,840~\uHz{}. Nas quatro superiores medimos 134,770~\uHz{}. A diferença de 0,931~\uHz{} excede o próprio desvio médio de M1. Broomhall et al. (2011) mostram que o método e a gama de frequências alteram a separação medida. Um único valor solar de referência só é útil quando a sua definição é comparável.
+
+\head{5.4\quad O erro persiste nos outros graus?}
+Para $\ell=1$, nas ordens 15–23, obtivemos 134,557~\uHz{} no GOLF e 135,266~\uHz{} em M1. Para $\ell=2$ e 3, nas ordens 14–22, os excessos de M1 são 0,656 e 0,633~\uHz{}. Os graus 2 e 3 surgem em pares com os graus 0 e 1 da ordem seguinte. O sinal repete-se nas quatro sequências. A concordância do sinal justifica procurar uma contribuição comum às frequências.

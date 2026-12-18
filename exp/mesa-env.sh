@@ -10,6 +10,9 @@ fi
 export ASTROLAB_ROOT="$(cd -- "$(dirname -- "$_astrolab_env_file")" && pwd)"
 export MESA_DIR="${ASTROLAB_MESA_DIR:-$ASTROLAB_ROOT/.local/mesa-24.08.1}"
 export MESASDK_ROOT="${ASTROLAB_SDK_DIR:-/Applications/mesasdk}"
+if [ -z "${ASTROLAB_SDK_DIR:-}" ] && [ -f "$ASTROLAB_ROOT/.local/mesasdk/bin/mesasdk_init.sh" ]; then
+    export MESASDK_ROOT="$ASTROLAB_ROOT/.local/mesasdk"
+fi
 export OMP_NUM_THREADS="${OMP_NUM_THREADS:-4}"
 export GYRE_DIR="$MESA_DIR/gyre/gyre"
 export MPLCONFIGDIR="${MPLCONFIGDIR:-$ASTROLAB_ROOT/.local/matplotlib}"

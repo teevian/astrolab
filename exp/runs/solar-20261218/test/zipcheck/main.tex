@@ -1,0 +1,106 @@
+% Compilar com XeLaTeX (duas passagens) ou Tectonic, nesta pasta.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16.5mm,top=20mm,bottom=19mm,headsep=6mm,footskip=9.5mm,columnsep=7.5mm]{geometry}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern,amsmath,graphicx,booktabs,xcolor,hyperref}
+\DeclareFontFamily{TU}{stix}{}
+\DeclareFontShape{TU}{stix}{m}{n}{<-> "[STIXGeneral.ttf]"}{}
+\DeclareFontShape{TU}{stix}{b}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{bx}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{m}{it}{<-> "[STIXGeneralItalic.ttf]"}{}
+\renewcommand\familydefault{stix}
+\renewcommand\rmdefault{stix}
+\DeclareMathSizes{10.95}{10}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\definecolor{ink}{HTML}{182F44}
+\definecolor{sea}{HTML}{006F63}
+\definecolor{dim}{HTML}{435B6B}
+\definecolor{rulegray}{HTML}{B4C5CF}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={A composição do Sol vista pelos modos acústicos},pdfauthor={Telmo Viana Vaz},pdfsubject={Heliossismologia com MESA, GYRE e GOLF}}
+\DeclareFontFamily{OMX}{lmex}{}
+\DeclareFontShape{OMX}{lmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{9}{10}{7}{5}
+\DeclareMathSizes{8}{10}{7}{5}
+\makeatletter\def\pares{\@@input pares.tex }\def\modos{\@@input modos.tex }
+\def\ps@solar{\def\@oddhead{\small\color{dim}Laboratório de Astrofísica\hfil Instituto Superior Técnico\qquad 2026–2027}\let\@evenhead\@oddhead
+\def\@oddfoot{\small\color{dim}Telmo Viana Vaz\hfil Composição e oscilações solares\qquad\color{sea}\textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{solar}\raggedbottom
+\setlength\parindent{1em}\setlength\parskip{3.1pt}
+\setlength\emergencystretch{1.8em}
+\setlength\abovedisplayskip{5pt}\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}
+\newcommand{\uHz}{\ensuremath{\mu\mathrm{Hz}}}
+\newcommand{\dn}{\ensuremath{\Delta\nu}}
+\newcommand{\med}{\ensuremath{\overline{\Delta\nu}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\head}[1]{\par\addvspace{7pt}{\noindent\color{sea}\fontsize{12}{13.5}\selectfont\bfseries #1\par}\nobreak\noindent\ignorespaces}
+\newcommand{\capx}[2]{\par\vspace{2pt}{\small\color{dim}\noindent\textbf{#1.} #2\par}}
+\newcommand{\figx}[3]{\noindent\includegraphics[width=\linewidth]{figuras/#1.pdf}\capx{Figura #2}{#3}}
+\newcommand{\tstart}{\par\begingroup\centering\small\renewcommand\arraystretch{1.14}\setlength\tabcolsep{3.5pt}}
+\newcommand{\tend}{\par\endgroup}
+\newcommand{\pg}[4]{\twocolumn[{\begin{minipage}{\textwidth}\pdfbookmark[1]{#2}{pg#1}%
+{\color{sea}\small\textbf{#1\quad / \quad #3}}\par\vspace{2pt}%
+{\color{ink}\fontsize{19}{21}\selectfont\bfseries #2\par}\vspace{5pt}#4\end{minipage}\vspace{8pt}}]}
+\newcommand{\bref}[3]{\par\noindent\hangindent=1em\href{https://doi.org/#3}{\textbf{#1}}. #2\par}
+\begin{document}
+\color{ink}
+\twocolumn[{\begin{minipage}{\textwidth}\pdfbookmark[1]{A composição do Sol vista pelos modos acústicos}{intro}
+{\small\color{sea}\bfseries 01\quad / \quad HELIOSSISMOLOGIA DE BAIXO GRAU}\par
+\vspace{4pt}
+{\fontsize{21}{24}\selectfont\bfseries A composição do Sol vista pelos modos acústicos\par}
+{\fontsize{14}{17}\selectfont\color{dim}Da velocidade do som às frequências medidas pelo GOLF e pelo BiSON\par}
+\vspace{6pt}
+\textbf{Telmo Viana Vaz}\qquad Departamento de Física, Instituto Superior Técnico, Universidade de Lisboa\par
+\vspace{5pt}
+{\color{rulegray}\hrule height .6pt}\vspace{6pt}
+\textbf{Resumo.} O modelo solar que melhor reproduz a velocidade do som no interior será também o que melhor prevê as oscilações observadas? Calibrámos modelos com as misturas GS98 e AGSS09 sem usar frequências. GS98 reduz o erro RMS no perfil do som de 0,528\% para 0,251\%, mas as suas frequências adiabáticas ficam mais longe dos 27 centros GOLF reservados para teste. Após corrigir a superfície com 14 dipolos do BiSON, o erro desce de 2,735 para 0,212~\uHz{} em GS98 e de 2,066 para 0,662~\uHz{} em AGSS09. As três leis de superfície favorecem GS98. A preferência mantém-se após recalibrar os modelos com malha mais fina, passo temporal menor ou opacidades OPAL. Com OPAL, os erros corrigidos são 0,259 e 0,640~\uHz{}, respetivamente.\par
+\vspace{6pt}{\color{rulegray}\hrule height .6pt}
+\end{minipage}\vspace{8pt}}]
+\head{1.1\quad Da compressão à onda acústica}
+O Sol oscila em muitos modos simultaneamente. A convecção próxima da superfície excita estes modos de forma irregular. Para perceber o que fixa a frequência de cada um, comecemos por uma pequena compressão de uma parcela de gás. Se durante a oscilação a troca de calor for desprezável, a variação da pressão depende da variação da densidade segundo
+\begin{equation}
+ \delta P=c_s^2\,\delta\rho,\qquad
+ c_s^2=\left(\frac{\partial P}{\partial\rho}\right)_{s}
+       =\Gamma_1\frac{P}{\rho}.
+\end{equation}
+Aqui $\delta$ acompanha a parcela, $s$ é a entropia específica e $\Gamma_1$ é o primeiro expoente adiabático. O excesso local de pressão desencadeia a expansão. A inércia do gás leva-o a passar pelo equilíbrio. Quando a pressão fornece a principal força restauradora, temos um modo acústico, ou modo~p.
+
+Num meio localmente uniforme, a conservação da massa e a equação do movimento dão
+\[
+ \partial_t\rho'=-\rho_0\nabla\!\cdot\!\vec v,\qquad
+ \rho_0\partial_t\vec v=-\nabla P'.
+\]
+Derivando a primeira equação no tempo e substituindo a segunda, resulta $\partial_t^2\rho'=c_s^2\nabla^2\rho'$. As plicas representam perturbações num ponto fixo. Desprezámos aqui a estratificação e a gravidade perturbada para identificar a velocidade de propagação. O cálculo global exige a estrutura em função do raio.
+
+\head{1.2\quad Porque há frequências discretas}
+As ondas que se propagam em sentidos opostos formam padrões estacionários. A regularidade no centro e a condição exterior restringem as frequências permitidas. A ordem $n$ descreve a estrutura radial do modo. O grau $\ell$ e a ordem azimutal $m$ descrevem a sua geometria angular. Em particular, num modo radial, $\ell=0$, toda uma superfície esférica se expande ou contrai em fase.
+\newpage
+\head{1.3\quad De uma frequência à seguinte}
+Para uma onda radial de alta ordem, o número de onda local é aproximadamente $k_r=2\pi\nu/c_s$. A fase acumulada entre o centro e a região de reflexão exterior tem de acomodar um número inteiro de meias ondas, com uma contribuição adicional das fronteiras,
+\begin{equation}
+ 2\pi\nu_n\underbrace{\int_0^R\frac{\dd r}{c_s(r)}}_{T}
+ \simeq \pi[n+\epsilon(\nu_n)] .
+\end{equation}
+$T$ tem unidades de tempo. O termo $\epsilon$ resume desvios da aproximação, incluindo a reflexão superficial. Subtraindo as condições para $n+1$ e $n$ e desprezando a variação de $\epsilon$ entre ambas, obtém-se
+\begin{equation}
+ \Delta\nu_{n,0}\equiv\nu_{n+1,0}-\nu_{n,0}
+ \simeq\frac{1}{2T}.
+\end{equation}
+A grande separação aproxima o inverso do tempo de ida e volta do som. Um modo de 3~mHz oscila com um período de 333~s. Já uma separação de 135~\uHz{} corresponde a uma viagem de cerca de 7407~s. A baixas velocidades do som, mesmo uma camada fina pode contribuir muito para esse tempo (Tassoul, 1980, e Aerts et al., 2010).
+
+\head{1.4\quad O que fica por testar a raio fixo?}
+O equilíbrio hidrostático sugere $P\sim GM^2/R^4$ e $\rho\sim M/R^3$. Pela equação (1), $c_s^2$ é da ordem de $GM/R$. Em estruturas homólogas, com perfis adimensionais semelhantes,
+\begin{equation}
+ \Delta\nu\ \propto\ \sqrt{GM/R^3}.
+\end{equation}
+A massa e o raio fixam assim a escala dominante (White et al., 2011). Se deixarmos o raio variar livremente, podemos ajustar a separação por essa via. Fixando-o, testamos algo mais exigente. Será que os perfis internos e a reflexão das ondas reproduzem os intervalos observados e a posição dos próprios picos?
+\input{calibracao}
+\input{observacao}
+\input{analise}
+\input{interior}
+\input{atividade}
+\input{controlos}
+\input{rotacao}
+\input{conclusao}
+\end{document}

@@ -1,0 +1,1746 @@
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/const
+building const package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/const_def.f90
+COMPILE_CMD ../public/const_lib.f90
+LIB_TOOL libconst.a
+make: `libconst.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_const.f90
+LOADER ../tester
+export
+done
+
+mesa/const has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/utils
+building utils package.
+
+MAKEDEPF90
+COMPILE_CMD ../public/utils_def.f90
+COMPILE_CMD ../private/utils_dict.f90
+COMPILE_CMD ../private/utils_idict.f90
+COMPILE_CMD ../private/utils_system.f90
+COMPILE_CMD ../private/utils_openmp.f90
+COMPILE_CMD ../private/utils_nan_qp.f90
+COMPILE_CMD ../private/utils_nan_dp.f90
+COMPILE_CMD ../private/utils_nan_sp.f90
+COMPILE_CMD ../private/utils_nan.f90
+COMPILE_CMD ../public/utils_lib.f90
+CC ../private/utils_c_system.c
+LIB_TOOL libutils.a
+make: `libutils.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_utils.f90
+LOADER ../tester
+export
+done
+
+mesa/utils has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/math
+building math package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/math_def.f90
+COMPILE_CMD ../private/math_io.f90
+COMPILE_CMD ../private/math_pown.f90
+COMPILE_CMD ../public/math_lib_crmath.f90
+LIB_TOOL libmath.a
+make: `libmath.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_math.f90
+LOADER ../tester
+export
+done
+
+mesa/math has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/mtx
+building mtx package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/mtx_def.f
+COMPILE_FREE my_lapack95_dble.f90
+COMPILE_FREE my_lapack95_quad.f90
+COMPILE_FREE ../private/pre_conditioners.f90
+COMPILE_CMD ../lapack_quad/qgttrf.f
+COMPILE_CMD ../lapack_quad/qgttrs.f
+COMPILE_CMD ../lapack_quad/qgtts2.f
+COMPILE_CMD ../lapack_quad/qgetrf.f
+COMPILE_CMD ../lapack_quad/qgetrs.f
+COMPILE_CMD ../lapack_quad/qgemv.f
+COMPILE_CMD ../lapack_quad/qgemm.f
+COMPILE_CMD ../lapack_quad/qgetf2.f
+COMPILE_CMD ../lapack_quad/qswap.f
+COMPILE_CMD ../lapack_quad/qtrsm.f
+COMPILE_CMD ../lapack_quad/qtrsv.f
+COMPILE_CMD ../lapack_quad/iqamax.f
+[01m[K../private/pre_conditioners.f90:81:81:[m[K
+
+   71 |          do j=1,nblocks
+      |                       [32m[K2[m[K                                                          
+......
+   81 |                      pre_conditioner(k,j) = pre_conditioner(k,j) + abs(ublk(k2,k,j-1) / right_pre_conditioner(k2,j-1))
+      |                                                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Array reference at [01;35m[K(1)[m[K out of bounds (0 < 1) in loop beginning at [32m[K(2)[m[K [[01;35m[K-Wdo-subscript[m[K]
+[01m[K../private/pre_conditioners.f90:81:113:[m[K
+
+   71 |          do j=1,nblocks
+      |                       [32m[K2[m[K                                                                                          
+......
+   81 |                      pre_conditioner(k,j) = pre_conditioner(k,j) + abs(ublk(k2,k,j-1) / right_pre_conditioner(k2,j-1))
+      |                                                                                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Array reference at [01;35m[K(1)[m[K out of bounds (0 < 1) in loop beginning at [32m[K(2)[m[K [[01;35m[K-Wdo-subscript[m[K]
+COMPILE_CMD ../lapack_quad/qger.f
+COMPILE_CMD ../lapack_quad/qscal.f
+COMPILE_CMD ../lapack_quad/qlamch.f
+COMPILE_CMD ../lapack_quad/qlaswp.f
+COMPILE_FREE ../private/DGBSVX_wrapper.f90
+COMPILE_FREE ../private/mtx_support.f90
+COMPILE_FREE ../private/bcyclic.f90
+COMPILE_FREE ../public/mtx_lib.f90
+LIB_TOOL libmtx.a
+make: Nothing to be done for `all'.
+PREPROCESS ../src/test_block_tridiagonal.f90
+PREPROCESS ../src/test_block_tridiagonal.f90
+MAKEDEPF90
+TEST_COMPILE ../src/test_mtx_support.f90
+TEST_COMPILE test_block_tri_dble.f90
+TEST_COMPILE test_block_tri_quad.f90
+TEST_COMPILE ../src/test_square.f90
+TEST_COMPILE ../src/test_square_quad.f90
+TEST_COMPILE ../src/test_mtx.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas'
+export
+done
+
+mesa/mtx has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/auto_diff
+building auto_diff package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_FREE ../private/support_functions.f90
+COMPILE_FREE ../private/auto_diff_real_15var_order1_module.f90
+COMPILE_FREE ../private/auto_diff_real_1var_order1_module.f90
+COMPILE_FREE ../private/auto_diff_real_2var_order1_module.f90
+COMPILE_FREE ../private/auto_diff_real_2var_order2_module.f90
+COMPILE_FREE ../private/auto_diff_real_2var_order3_module.f90
+COMPILE_FREE ../private/auto_diff_real_4var_order1_module.f90
+COMPILE_FREE ../private/auto_diff_real_star_order1_module.f90
+COMPILE_FREE ../private/auto_diff_real_tdc_module.f90
+COMPILE_FREE ../public/auto_diff.f90
+LIB_TOOL libauto_diff.a
+make: `libauto_diff.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_auto_diff.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/auto_diff has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/forum
+building forum package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEP libforum
+MAKEDEP test_order
+FC kinds_m
+FC version_m
+FC const_m
+FC cinter_m
+FC string_m
+FC system_m
+FC order_m
+FC memory_m
+FC hdf5io_m
+FC forum_m
+FC test_order_m
+FC test_order
+AR-LIB libforum.a
+LD test_order
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/default/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+CP test_order /Users/teevian/github/astrolab/.local/mesa-24.08.1/forum/forum/bin/test_order
+CP libforum.a /Users/teevian/github/astrolab/.local/mesa-24.08.1/forum/forum/lib/libforum.a
+CP forum_m.mod /Users/teevian/github/astrolab/.local/mesa-24.08.1/forum/forum/include/forum_m.mod
+CP forum.inc /Users/teevian/github/astrolab/.local/mesa-24.08.1/forum/forum/include/forum.inc
+export
+done
+
+mesa/forum has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/num
+building num package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/num_def.f
+COMPILE_LEGACY_XTRA ../private/mod_dop853.f
+COMPILE_LEGACY_XTRA ../private/mod_dopri5.f
+COMPILE_LEGACY_XTRA ../private/mod_dc_decsol.f
+COMPILE_FREE ../private/mod_brent.f90
+COMPILE_FREE ../private/mod_qsort.f90
+COMPILE_CMD ../private/mod_solout_root.f
+COMPILE_FREE ../private/mod_random.f90
+COMPILE_LEGACY_XTRA ../private/mod_bobyqa.f
+COMPILE_LEGACY_XTRA ../private/mod_newuoa.f
+COMPILE_FREE ../public/accurate_sum_auto_diff_star_order1.f90
+COMPILE_FREE ../public/accurate_sum.f90
+COMPILE_CMD ../private/mod_newton.f
+COMPILE_FREE ../private/mod_integrate.f90
+COMPILE_FREE ../private/mod_simplex.f90
+COMPILE_CMD ../private/mod_root.f
+COMPILE_LEGACY_XTRA ../private/mod_rosenbrock.f
+COMPILE_CMD ../public/num_lib.f
+LIB_TOOL libnum.a
+MAKEDEPF90
+TEST_COMPILE_LEGACY ../src/test_support.f
+TEST_COMPILE_LEGACY ../src/test_int_support.f
+COMPILE_LEGACY_NC ../src/bari_beam.f
+TEST_COMPILE_LEGACY ../src/test_beam.f
+COMPILE_LEGACY_NC ../src/bari_chemakzo.f
+TEST_COMPILE_LEGACY ../src/test_chemakzo.f
+COMPILE_LEGACY_NC ../src/bari_medakzo.f
+TEST_COMPILE_LEGACY ../src/test_medakzo.f
+COMPILE_LEGACY_NC ../src/bari_vdpol.f
+TEST_COMPILE_LEGACY ../src/test_vdpol.f
+TEST_COMPILE_LEGACY ../src/test_diffusion.f
+TEST_COMPILE_LEGACY ../src/test_brent.f
+TEST_COMPILE_LEGACY ../src/test_bobyqa.f
+TEST_COMPILE_LEGACY ../src/test_newuoa.f
+TEST_COMPILE_LEGACY ../src/test_simplex.f
+TEST_COMPILE_LEGACY ../src/test_newton.f
+TEST_COMPILE_LEGACY ../src/test_integrate.f
+TEST_COMPILE_LEGACY ../src/test_num.f
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE_LEGACY ../src/sample_ode_solver.f
+LOADER ../sample
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/num has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/interp_1d
+building interp_1d package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../private/interp_1d_misc.f90
+COMPILE_CMD ../public/interp_1d_def.f90
+COMPILE_CMD ../private/interp_1d_misc_sg.f90
+COMPILE_CMD ../private/interp_1d_pm.f90
+COMPILE_CMD ../private/interp_1d_pm_autodiff.f90
+COMPILE_CMD ../private/interp_1d_pm_sg.f90
+COMPILE_CMD ../private/interp_1d_mp_sg.f90
+COMPILE_CMD ../private/interp_1d_mp.f90
+COMPILE_CMD ../private/interp_1d_mp_autodiff.f90
+COMPILE_CMD ../public/interp_1d_lib_sg.f90
+COMPILE_CMD ../public/interp_1d_lib.f90
+LIB_TOOL libinterp_1d.a
+MAKEDEPF90
+TEST_COMPILE ../src/interp_1d_support.f
+TEST_COMPILE ../src/interp_1d_support_sg.f
+TEST_COMPILE ../src/test_interp_1d.f
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/interp_1d has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/interp_2d
+building interp_2d package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_NO_CHECKS ../private/bicub_sg.f
+COMPILE_NO_CHECKS ../private/bicub_db.f
+COMPILE_FIXED ../private/bipm_db.f
+COMPILE_LEGACY ../private/akima760_sg.f
+COMPILE_FIXED ../private/bipm_sg.f
+COMPILE_LEGACY ../private/akima760_db.f
+COMPILE_NO_CHECKS ../private/renka790_sg.f
+COMPILE_NO_CHECKS ../private/renka790_db.f
+COMPILE_CMD ../public/interp_2d_lib_sg.f90
+COMPILE_CMD ../public/interp_2d_lib_db.f90
+LIB_TOOL libinterp_2d.a
+MAKEDEPF90
+TEST_COMPILE_LEGACY ../src/test_renka790_sg.f
+TEST_COMPILE_LEGACY ../src/test_renka790_db.f
+TEST_COMPILE_LEGACY ../src/test_akima_sg.f
+TEST_COMPILE_LEGACY ../src/test_akima_db.f
+TEST_COMPILE_LEGACY ../src/interp_2d_support.f
+TEST_COMPILE_LEGACY ../src/test_interp_2d.f
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/interp_2d has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/chem
+installing mesa chem data.
+
+create chem_data
+chem data successfully installed.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/chem
+building chem package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/chem_def.f90
+COMPILE_CMD ../private/nuclide_set_mod.f90
+COMPILE_CMD ../private/chem_isos_io.f90
+COMPILE_CMD ../private/lodders_mod.f90
+COMPILE_CMD ../public/chem_lib.f90
+LIB_TOOL libchem.a
+make: `libchem.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_chem.f
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/chem has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/colors
+installing mesa colors data.
+
+done
+colors data successfully installed.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/colors
+building colors package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/colors_def.f90
+COMPILE_CMD ../private/mod_colors.f90
+COMPILE_CMD ../public/colors_lib.f90
+LIB_TOOL libcolors.a
+make: `libcolors.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_colors.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/colors has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/eos
+installing mesa eos data.
+
+create eosPC_support_data
+create eosDT_data
+tar -xJf eosDT_data.tar.xz
+create eosFreeEOS_data
+tar -xJf eosFreeEOS_data.tar.xz
+create eosCMS_data
+tar -xJf eosCMS_data.tar.xz
+
+
+Succeeded for build_DT_data_and_export
+Succeeded for build_PC_support_data_and_export
+Succeeded for build_FreeEOS_data_and_export
+Succeeded for build_CMS_data_and_export
+done
+eos data successfully installed.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/eos
+building eos package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../other/other_eos.f90
+COMPILE_CMD ../private/create_FSCRliq8_table.f90
+COMPILE_CMD ../private/create_EXCOR7_table.f90
+COMPILE_CMD ../private/ion_offset.f90
+COMPILE_CMD ../private/helm_polynomials.f90
+COMPILE_CMD ../private/skye_coulomb_liquid.f90
+COMPILE_CMD ../private/gauss_fermi.f90
+COMPILE_CMD ../public/eos_def.f90
+COMPILE_CMD ../private/skye_coulomb_solid.f90
+COMPILE_CMD ../private/eos_blend.f90
+COMPILE_CMD ../private/pc_support.f90
+COMPILE_CMD ../private/skye_thermodynamics.f90
+COMPILE_CMD ../private/skye_ideal.f90
+COMPILE_CMD ../private/helm_alloc.f90
+COMPILE_CMD ../private/helm.f90
+COMPILE_CMD ../private/eosdt_load_tables.f90
+COMPILE_CMD ../private/eosdt_support.f90
+COMPILE_CMD ../private/eosde_eval.f90
+COMPILE_CMD ../private/eos_ctrls_io.f90
+COMPILE_CMD ../private/skye_coulomb.f90
+COMPILE_CMD ../private/eoscms_eval.f90
+COMPILE_CMD ../private/eos_initialize.f90
+COMPILE_CMD ../private/ideal.f90
+COMPILE_CMD ../private/pc_eos.f90
+COMPILE_CMD ../private/skye.f90
+COMPILE_CMD ../private/eospc_eval.f90
+COMPILE_CMD ../private/eos_helm_eval.f90
+COMPILE_CMD ../private/eosdt_eval.f90
+COMPILE_CMD ../private/eospt_eval.f90
+COMPILE_CMD ../public/eos_lib.f90
+LIB_TOOL libeos.a
+MAKEDEPF90
+TEST_COMPILE ../src/eos_support.f90
+TEST_COMPILE ../src/test_eos_blend.f90
+TEST_COMPILE ../src/test_eos_support.f90
+TEST_COMPILE ../src/test_eos.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/test_eos_quietly.f90
+LOADER ../test_quietly
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/sample_eos.f90
+LOADER ../sample
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/eos/eosDT_builder
+MAKEDEPF90
+COMPILE ../../public/eos_def.f90
+COMPILE ../../other/other_eos.f90
+COMPILE ../../private/gauss_fermi.f90
+COMPILE_FIXED ../src/azbar.f
+COMPILE ../../private/helm_alloc.f90
+COMPILE ../../private/helm_polynomials.f90
+COMPILE ../../private/helm.f90
+COMPILE_FIXED ../src/eos5_xtrin_h-he.f
+COMPILE_FIXED ../src/opal_core.f
+COMPILE_FIXED ../src/scvh_core.f
+COMPILE_FIXED ../src/opal_scvh_driver.f
+COMPILE_FIXED ../src/helm_opal_scvh_driver.f
+COMPILE_FIXED ../src/create_eos_files.f
+FC ../ceos
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+
+mesa/eos has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/kap
+installing mesa kap data.
+
+create kap_data
+tar xfJ kap_data.tar.xz
+tar xfJ kapcn_data.txz
+copy AESOPUS_AGSS09.h5
+kap data successfully installed.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/kap
+building kap package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../private/cubic_interpolator.f90
+COMPILE_CMD ../public/kap_def.f90
+COMPILE_CMD ../private/op_def.f90
+COMPILE_LEGACY_NOCHECKS ../private/op_load_master.f
+COMPILE_LEGACY_NOCHECKS ../private/op_load.f
+COMPILE_CMD ../private/op_eval_mombarg.f90
+COMPILE_CMD ../private/kap_eval_support.f90
+COMPILE_CMD ../private/load_co_kap.f90
+COMPILE_CMD ../private/kap_aesopus.f90
+COMPILE_CMD ../private/kapcn.f90
+COMPILE_CMD ../private/kap_ctrls_io.f90
+COMPILE_CMD ../other/other_compton_opacity.f90
+COMPILE_CMD ../other/other_elect_cond_opacity.f90
+COMPILE_CMD ../other/other_radiative_opacity.f90
+COMPILE_LEGACY_NOCHECKS ../private/op_common.f
+COMPILE_LEGACY_NOCHECKS ../private/op_osc.f
+COMPILE_CMD ../private/condint.f90
+COMPILE_LEGACY_NOCHECKS ../private/op_ev.f
+COMPILE_LEGACY_NOCHECKS ../private/op_radacc.f
+COMPILE_CMD ../private/kap_eval_co.f90
+COMPILE_NO_CHECKS ../private/op_eval.f
+COMPILE_CMD ../private/load_kap.f90
+COMPILE_CMD ../private/kap_eval_fixed.f90
+COMPILE_CMD ../private/kap_eval.f90
+COMPILE_CMD ../public/kap_lib.f90
+LIB_TOOL libkap.a
+MAKEDEPF90
+TEST_COMPILE ../src/test_kap_support.f90
+TEST_COMPILE ../src/test_kap.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/test_kap_quietly.f90
+LOADER ../test_quietly
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/sample_kap.f90
+LOADER ../sample_kap
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+MAKEDEPF90
+COMPILE ../src/ferguson.f
+COMPILE ../src/freedman.f
+COMPILE_LEGACY_OPAL ../src/opal_type1.f
+COMPILE_LEGACY_OPAL ../src/opal_type2.f
+COMPILE ../src/kap_support.f
+COMPILE ../src/fixed_metal.f
+COMPILE ../src/co_enhanced.f
+COMPILE ../src/create_tables.f
+LOADER ../ckap
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+
+mesa/kap has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/rates
+building rates package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/rates_def.f90
+COMPILE_CMD ../private/weak_support.f90
+COMPILE_CMD ../private/eval_psi.f90
+COMPILE_BASIC ../private/rates_names.f90
+COMPILE_CMD ../private/rates_reverses.f90
+COMPILE_CMD ../private/weaklib_tables.f90
+COMPILE_CMD ../private/suzuki_tables.f90
+COMPILE_CMD ../private/coulomb.f90
+COMPILE_CMD ../private/load_ecapture.f90
+COMPILE_CMD ../private/eval_coulomb.f90
+COMPILE_CMD ../private/reaclib_eval.f90
+COMPILE_CMD ../private/reaclib_support.f90
+COMPILE_CMD ../private/pycno.f90
+COMPILE_CMD ../private/screen5.f90
+COMPILE_CMD ../private/screen_chugunov.f90
+COMPILE_CMD ../private/screen.f90
+[01m[K../private/weaklib_tables.f90:56:2:[m[K
+
+   56 |   function new_weaklib_rate_table(T9s, lYeRhos)
+      |  [01;35m[K1[m[K
+[01;35m[KWarning:[m[K The structure constructor at [01;35m[K(1)[m[K has been finalized. This feature was removed by f08/0011. Use -std=f2018 or -std=gnu to eliminate the finalization.
+COMPILE_CMD ../private/eval_ecapture.f90
+COMPILE_CMD ../private/load_weak.f90
+COMPILE_CMD ../private/eval_weak.f90
+COMPILE_CMD ../private/reaclib_print.f90
+COMPILE_CMD ../private/reaclib_input.f90
+COMPILE_CMD ../private/ratelib.f90
+[01m[K../private/load_weak.f90:646:41:[m[K
+
+  646 |             type(weaklib_rate_table) :: table
+      |                                         [01;35m[K1~~~~[m[K
+[01;35m[KWarning:[m[K The structure constructor at [01;35m[K(1)[m[K has been finalized. This feature was removed by f08/0011. Use -std=f2018 or -std=gnu to eliminate the finalization.
+[01m[K../private/load_weak.f90:599:50:[m[K
+
+  599 |           type(weaklib_rate_table)            :: table
+      |                                                  [01;35m[K1~~~~[m[K
+[01;35m[KWarning:[m[K The structure constructor at [01;35m[K(1)[m[K has been finalized. This feature was removed by f08/0011. Use -std=f2018 or -std=gnu to eliminate the finalization.
+[01m[K../private/load_weak.f90:380:41:[m[K
+
+  380 |             type(weaklib_rate_table) :: table
+      |                                         [01;35m[K1~~~~[m[K
+[01;35m[KWarning:[m[K The structure constructor at [01;35m[K(1)[m[K has been finalized. This feature was removed by f08/0011. Use -std=f2018 or -std=gnu to eliminate the finalization.
+COMPILE_CMD ../private/raw_rates.f90
+COMPILE_CMD ../private/rates_initialize.f90
+COMPILE_CMD ../private/rates_support.f90
+COMPILE_CMD ../public/rates_lib.f90
+LIB_TOOL librates.a
+MAKEDEPF90
+TEST_COMPILE ../src/test_screen.f90
+TEST_COMPILE ../src/test_weak.f90
+TEST_COMPILE ../src/test_ecapture.f90
+TEST_COMPILE ../src/test_rates.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+LOADER ../test_quietly
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/reaction_rate_from_cache.f90
+LOADER ../show_rates
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/rates has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/neu
+building neu package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/neu_def.f90
+COMPILE_CMD ../private/mod_neu.f90
+COMPILE_CMD ../public/neu_lib.f90
+LIB_TOOL libneu.a
+make: `libneu.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/neu_support.f90
+TEST_COMPILE ../src/test_neu.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/neu has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/net
+building net package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/net_def.f90
+COMPILE_CMD ../private/net_burn_support.f90
+COMPILE_CMD ../private/net_screen.f90
+COMPILE_CMD ../private/net_derivs_support.f90
+COMPILE_CMD ../private/net_derivs.f90
+COMPILE_CMD ../private/net_approx21.f90
+COMPILE_CMD ../private/net_initialize.f90
+COMPILE_CMD ../private/net_eval.f90
+COMPILE_CMD ../private/net_burn.f90
+COMPILE_CMD ../private/net_burn_const_density.f90
+COMPILE_CMD ../private/net_burn_const_p.f90
+COMPILE_CMD ../public/net_lib.f90
+LIB_TOOL libnet.a
+MAKEDEPF90
+TEST_COMPILE ../src/test_net_do_one.f90
+TEST_COMPILE ../src/test_net_support.f90
+TEST_COMPILE ../src/mod_one_zone_burn.f90
+TEST_COMPILE ../src/mod_test_net.f90
+TEST_COMPILE ../src/test_net.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/test_net_quietly.f90
+LOADER ../test_quietly
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/sample_net.f90
+LOADER ../sample
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/one_zone_burn.f90
+LOADER ../burn
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/net has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/star_data
+building star_data package.
+
+MAKEDEPF90
+COMPILE_CMD ../public/star_pgstar.f90
+COMPILE_CMD ../public/star_data_def.f90
+COMPILE_CMD ../public/star_data_lib.f90
+LIB_TOOL libstar_data.a
+make: `libstar_data.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_star_data.f
+FC ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/star_data has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/turb
+building turb package.
+
+MAKEDEPF90
+COMPILE_FREE ../private/mlt.f90
+COMPILE_FREE ../private/tdc_support.f90
+COMPILE_FREE ../private/tdc.f90
+COMPILE_FREE ../private/thermohaline.f90
+COMPILE_FREE ../private/semiconvection.f90
+COMPILE_FREE ../public/turb.f90
+LIB_TOOL libturb.a
+make: `libturb.a' is up to date.
+MAKEDEPF90
+TEST_COMPILE ../src/test_turb.f90
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lauto_diff', '-lblas', '-lconst', '-lcrlibm', '-lcrmath', '-lforum', '-lhdf5', '-lhdf5_fortran', '-linterp_1d', '-linterp_2d', '-llapack', '-llapack95', '-lmath', '-lmtx', '-lnum', '-ltmg', '-lutils', '-lz'
+export
+done
+
+mesa/turb has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/ionization
+installing mesa ionization data.
+
+create ionization_data
+tar xfJ ionization_data.tar.xz
+done
+ionization data successfully installed.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/ionization
+building ionization package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/ionization_def.f90
+COMPILE_CMD ../private/ion_tables_load.f90
+COMPILE_CMD ../private/mod_ionization.f90
+COMPILE_CMD ../private/ion_tables_eval.f90
+COMPILE_CMD ../private/ion_table_plot.f90
+COMPILE_CMD ../public/ionization_lib.f90
+LIB_TOOL libionization.a
+MAKEDEPF90
+TEST_COMPILE
+TEST_COMPILE
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE
+LOADER ../test_quietly
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+
+mesa/ionization has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/atm
+installing mesa atm data.
+
+atm data successfully installed.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/atm
+building atm package.
+
+MAKEDEPF90
+COMPILE_CMD ../public/atm_def.f90
+COMPILE_CMD ../private/table_atm.f90
+COMPILE_CMD ../private/atm_utils.f90
+COMPILE_CMD ../private/atm_irradiated.f90
+COMPILE_CMD ../private/atm_table.f90
+COMPILE_CMD ../private/atm_t_tau_relations.f90
+COMPILE_CMD ../private/atm_t_tau_varying.f90
+COMPILE_CMD ../private/atm_t_tau_uniform.f90
+COMPILE_CMD ../public/atm_lib.f90
+LIB_TOOL libatm.a
+MAKEDEPF90
+TEST_COMPILE ../src/test_atm_support.f
+TEST_COMPILE ../src/test_atm_setup.f
+TEST_COMPILE ../src/test_atm.f
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/test_atm_quietly.f
+LOADER ../test_quietly
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+export
+done
+MAKEDEPF90
+TEST_COMPILE ../src/create_table_atm.f
+FC ../create_table_atm
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/create_tau100.f
+FC ../create_tau100
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/create_wd_tau25.f
+FC ../make_wd_tau25
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+TEST_COMPILE ../src/plot.f
+FC ../plotter
+TEST_COMPILE ../src/ckread.f
+FC ../ckread
+TEST_COMPILE ../src/table_merge.f
+FC ../table_merge
+
+mesa/atm has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/sample
+building sample package.
+
+MAKEDEPF90
+FC ../src/eos_correction.f90
+LOADER ../eoscorr
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+FC ../src/sample.f90
+LOADER ../test
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack'
+done
+
+mesa/sample has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/gyre
+building gyre package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEP libgyre_mesa
+MAKEDEP libgyre
+MAKEDEP test_gyre_mesa
+FC constants_m
+FC mode_par_m
+FC orbit_par_m
+FC point_m
+FC rot_m
+FC state_m
+FC status_m
+FC tide_par_m
+FC version_m
+FC contour_path_m
+FC grid_m
+FC math_m
+FC bound_m
+FC rot_par_m
+FC model_par_m
+FC num_par_m
+FC osc_par_m
+FC grid_par_m
+FC scan_par_m
+FC null_rot_m
+FC out_par_m
+FC integ_m
+FC special_m
+FC ext_real_m
+FC writer_m
+FC cheb_fit_m
+FC eqns_m
+FC tar_eigen_m
+FC hdf_writer_m
+FC ext_complex_m
+FC model_m
+FC util_m
+FC tar_fit_m
+FC ext_m
+FC model_util_m
+FC txt_writer_m
+FC atmos_m
+FC diff_m
+FC tar_rot_m
+FC parfait_model_m
+FC rot_factory_m
+FC contour_map_m
+FC parfait_file_m
+FC parfaitd_model_m
+FC blas_lapack_m
+FC minim_m
+FC parfaitd_file_m
+FC deriv_m
+FC linalg_m
+FC interp_m
+FC trapz_diff_m
+FC mirk_diff_m
+FC sysmtx_m
+FC magnus_diff_m
+FC colloc_diff_m
+FC poly_model_m
+FC evol_model_m
+FC diff_factory_m
+FC poly_file_m
+FC block_sysmtx_m
+FC band_sysmtx_m
+FC freq_m
+FC losc_file_m
+FC osc_file_m
+FC famdl_file_m
+FC fgong_file_m
+FC amdl_file_m
+FC mesa_file_m
+FC wdec_file_m
+FC b3_file_m
+FC gsm_file_m
+FC root_m
+FC sysmtx_factory_m
+FC grid_weights_m
+FC tidal_coeff_m
+FC bvp_m
+FC context_m
+FC grid_spec_m
+FC hom_model_m
+FC discrim_m
+FC sad_trans_m
+FC rad_trans_m
+FC tidal_context_m
+FC nad_trans_m
+FC ad_trans_m
+FC anapoly_model_m
+FC grid_util_m
+FC freq_context_m
+FC sad_eqns_m
+FC rad_eqns_m
+FC sad_bound_m
+FC rad_bound_m
+FC sad_match_m
+FC ad_eqns_m
+FC rad_match_m
+FC ad_bound_m
+FC nad_eqns_m
+FC nad_bound_m
+FC nad_match_m
+FC ad_match_m
+FC grid_factory_m
+FC model_factory_m
+FC sad_diff_m
+FC rad_diff_m
+FC qad_eval_m
+FC tnad_eqns_m
+FC wave_m
+FC ad_diff_m
+FC out_util_m
+FC nad_diff_m
+FC resp_m
+FC mode_m
+FC tnad_diff_m
+FC sad_bvp_m
+FC rad_bvp_m
+FC scan_m
+FC ad_bvp_m
+FC nad_bvp_m
+FC summary_m
+FC detail_m
+FC tnad_bvp_m
+FC bracket_search_m
+FC prox_search_m
+FC minmod_search_m
+FC contour_search_m
+FC tidal_resp_m
+FC search_m
+FC gyre_m
+FC gyre_mesa_m
+FC test_gyre_mesa
+AR-LIB libgyre_mesa.a
+AR-LIB libgyre.a
+LD test_gyre_mesa
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+CP test_gyre_mesa /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/test_gyre_mesa
+CP libgyre.a /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libgyre.a
+CP libgyre_mesa.a /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libgyre_mesa.a
+CP gyre_m.mod /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/gyre_m.mod
+CP gyre.inc /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/gyre.inc
+CP gyre_mesa_m.mod /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/gyre_mesa_m.mod
+MAKEDEPF90
+TEST_COMPILE ../src/test_gyre.f
+FC ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lconst', '-lcrlibm', '-lcrmath', '-llapack', '-llapack95', '-lmath', '-lmtx', '-ltmg', '-lutils'
+export
+done
+
+mesa/gyre has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/adipls
+building adipls package.
+
+COMPILE_CMD ../adipack.c/adipls/adipls.c.d.f
+COMPILE_CMD ../adipack.c/adipls/anldet.d.f
+COMPILE_CMD ../adipack.c/adipls/cmparr.d.f
+COMPILE_CMD ../adipack.c/adipls/danorm.d.f
+COMPILE_CMD ../adipack.c/adipls/decicd.d.f
+COMPILE_CMD ../adipack.c/adipls/dmpgsm.d.f
+COMPILE_CMD ../adipack.c/adipls/dmpmde.d.f
+COMPILE_CMD ../adipack.c/adipls/dmpsum.d.f
+COMPILE_CMD ../adipack.c/adipls/geninh.d.f
+COMPILE_CMD ../adipack.c/adipls/gm1ker.n.d.f
+COMPILE_CMD ../adipack.c/adipls/gravpo.n.d.f
+COMPILE_CMD ../adipack.c/adipls/kiner.n.d.f
+COMPILE_CMD ../adipack.c/adipls/mchcff.d.f
+COMPILE_CMD ../adipack.c/adipls/order.d.f
+COMPILE_CMD ../adipack.c/adipls/takata.d.f
+COMPILE_CMD ../adipack.c/adipls/readml.n.d.f
+COMPILE_CMD ../adipack.c/adipls/res_adimod.c.d.f
+COMPILE_CMD ../adipack.c/adipls/readsm.d.f
+COMPILE_CMD ../adipack.c/adipls/adirhs.c.d.f
+COMPILE_CMD ../adipack.c/adipls/rotker.c.d.f
+COMPILE_CMD ../adipack.c/adipls/trnmod.n.d.f
+COMPILE_CMD ../adipack.c/adipls/setbcs.n.d.f
+COMPILE_CMD ../adipack.c/adipls/setssm.n.d.f
+COMPILE_CMD ../adipack.c/adipls/signew.n.d.f
+COMPILE_CMD ../adipack.c/adipls/rdfrqr.d.f
+COMPILE_CMD ../adipack.c/adipls/varfrq.n.d.f
+COMPILE_CMD ../adipack.c/adipls/xlmult.d.f
+COMPILE_CMD ../adipack.c/adipls/nrkint.c.d.f
+COMPILE_CMD ../adipack.c/adipls/nrtssl.d.f
+COMPILE_CMD ../adipack.c/adipls/stevft.n.d.f
+COMPILE_CMD ../adipack.c/adipls/shtint.c.d.f
+COMPILE_CMD ../adipack.c/adipls/mchsol.n.d.f
+COMPILE_CMD ../adipack.c/adipls/sclasl.c.d.f
+COMPILE_CMD ../adipack.c/adipls/nrkm.d.f
+COMPILE_CMD ../adipack.c/adipls/setsum.d.f
+COMPILE_CMD ../adipack.c/adipls/sumout.d.f
+COMPILE_CMD ../adipack.c/adipls/sigint.n.d.f
+COMPILE_CMD ../adipack.c/adipls/sigitr.n.d.f
+COMPILE_CMD ../adipack.c/adipls/sigitc.c.d.f
+COMPILE_CMD ../adipack.c/adipls/sigsol.c.d.f
+COMPILE_CMD ../adipack.c/adipls/sigout.c.d.f
+COMPILE_CMD ../adipack.c/adipls/sigscn.c.d.f
+COMPILE_CMD ../adipack.c/adipls/rsnfit.n.d.f
+COMPILE_CMD ../adipack.c/adipls/res_adipar.c.d.f
+COMPILE_CMD ../adipack.c/adipls/setups_adi.c.d.f
+COMPILE_CMD ../adipack.c/adipls/set_rotation.c.d.f
+COMPILE_CMD ../adipack.c/adipls/setobs_st.c.d.f
+COMPILE_CMD ../adipack.c/adipls/dump_obs.c.d.f
+COMPILE_CMD ../adipack.c/adipls/delta1.d.f
+COMPILE_CMD ../adipack.c/adipls/delta2.d.f
+COMPILE_CMD ../adipack.c/adipls/delta3.d.f
+COMPILE_CMD ../adipack.c/adipls/sph.d.f
+COMPILE_CMD ../adipack.c/adipls/uhx.d.f
+COMPILE_CMD ../adipack.c/gensr/aramax.d.f
+COMPILE_CMD ../adipack.c/gensr/derive.d.f
+COMPILE_CMD ../adipack.c/gensr/derivk.new.d.f
+COMPILE_CMD ../adipack.c/gensr/leq.d.f
+COMPILE_CMD ../adipack.c/gensr/lininh.new.d.f
+COMPILE_CMD ../adipack.c/gensr/lininh4.d.f
+COMPILE_CMD ../adipack.c/gensr/nrk.d.f
+COMPILE_CMD ../adipack.c/gensr/vinta.d.f
+COMPILE_CMD ../adipack.c/gensr/lir.d.f
+COMPILE_CMD ../adipack.c/gensr/rnmean.d.f
+COMPILE_CMD ../adipack.c/gensr/vintk.new.d.f
+COMPILE_CMD ../adipack.c/gensr/store.d.f
+COMPILE_CMD ../adipack.c/gensr/notwin.d.f
+COMPILE_CMD ../adipack.c/gensr/notwni.f
+COMPILE_CMD ../adipack.c/gensr/skpcom.f
+COMPILE_CMD ../adipack.c/gensr/zero.d.f
+COMPILE_CMD ../adipack.c/gensr/eiginh.d.f
+COMPILE_CMD ../adipack.c/gensr/intgpt.d.f
+COMPILE_CMD ../adipack.c/gensr/spline.d.f
+COMPILE_CMD ../adipack.c/gensr/length.f
+COMPILE_CMD ../adipack.c/gensr/strcompr.f
+COMPILE_CMD ../adipack.c/gensr/lirt.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/srdist.c.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/rseta4.c.d.f
+COMBINE ../adipack.c/gensr/ofiles.c.f ../adipack.c/gensr/blstio.f
+COMPILE_CMD ofiles_blstio.f
+LIB_TOOL libadipls.a
+COMPILE_CMD ../adipack.c/adipls/main.c.d.f
+COMPILE_CMD ../adipack.c/adipls/user_adi.c.d.f
+COMPILE_CMD ../adipack.c/adipls/adipls.c.d.x
+COMPILE_CMD ../adipack.c/adiajobs/asymp-scale.d.f
+COMPILE_CMD ../adipack.c/gensr/getcas.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/rdamdl.n.d.f
+COMPILE_CMD ../adipack.c/gensr/cpycom.f
+COMPILE_CMD ../adipack.c/gensr/ofiles.f
+COMPILE_CMD ../adipack.c/adiajobs/asymp-scale.d.x
+COMPILE_CMD ../adipack.c/adiajobs/compamod.n.d.f
+COMPILE_CMD ../adipack.c/adiajobs/compamod.n.d.x
+COMPILE_CMD ../adipack.c/adiajobs/diff-fgong.d.f
+COMPILE_CMD ../adipack.c/adiajobs/diff-fgong.d.x
+COMPILE_CMD ../adipack.c/adiajobs/diff-sum.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/rdfreq.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/wrfreq.d.f
+COMPILE_CMD ../adipack.c/adiajobs/diff-sum.d.x
+COMPILE_CMD ../adipack.c/adiajobs/fdif.sin.d.f
+COMPILE_CMD ../adipack.c/adiajobs/fdif.sin.d.x
+COMPILE_CMD ../adipack.c/adiajobs/fgong-amdl.d.f
+COMPILE_CMD ../adipack.c/adiajobs/fgong-amdl.d.x
+COMPILE_CMD ../adipack.c/adiajobs/filt-gsm.d.f
+COMPILE_CMD ../adipack.c/adiajobs/filt-gsm.d.x
+COMPILE_CMD ../adipack.c/adiajobs/fit-dnl.f
+COMPILE_CMD ../adipack.c/gensr/lstsqr.f
+COMPILE_CMD ../adipack.c/adiajobs/fit-dnl
+COMPILE_CMD ../adipack.c/adiajobs/form-agsm.d.f
+COMPILE_CMD ../adipack.c/adiajobs/form-agsm.d.x
+COMPILE_CMD ../adipack.c/adiajobs/form-amdl.d.f
+COMPILE_CMD ../adipack.c/adiajobs/form-amdl.d.x
+COMPILE_CMD ../adipack.c/adiajobs/freqdif.d.f
+COMPILE_CMD ../adipack.c/gensr/izero.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/rdfrqe.d.f
+COMPILE_CMD ../adipack.c/adiajobs/freqdif.d.x
+COMPILE_CMD ../adipack.c/adiajobs/lsqfreq.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/rdfrqm.d.f
+COMPILE_CMD ../adipack.c/gensr/lsqpol.d.f
+COMPILE_CMD ../adipack.c/gensr/craysub.d.f
+COMPILE_CMD ../adipack.c/adiajobs/lsqfreq.d.x
+COMPILE_CMD ../adipack.c/adiajobs/mer-amde.d.f
+COMPILE_CMD ../adipack.c/adiajobs/mer-amde.d.x
+COMPILE_CMD ../adipack.c/adiajobs/mer-sum.d.f
+COMPILE_CMD ../adipack.c/adiajobs/mer-sum.d.x
+COMPILE_CMD ../adipack.c/adiajobs/prt-amdl.d.f
+COMPILE_CMD ../adipack.c/adiajobs/prt-amdl.d.x
+COMPILE_CMD ../adipack.c/adiajobs/redistrb.c.d.f
+COMPILE_CMD ../adipack.c/gensr/ofiles.c.f
+COMPILE_CMD ../adipack.c/adiajobs/redistrb.c.d.x
+COMPILE_CMD ../adipack.c/adiajobs/redistrb.d.f
+COMPILE_CMD ../adipack.c/adiajobs/redistrb.d.x
+COMPILE_CMD ../adipack.c/adiajobs/res-amde.d.f
+COMPILE_CMD ../adipack.c/adiajobs/res-amde.d.x
+COMPILE_CMD ../adipack.c/adiajobs/scan-agsm.d.f
+COMPILE_CMD ../adipack.c/adiajobs/scan-agsm.d.x
+COMPILE_CMD ../adipack.c/adiajobs/scan-amde.d.f
+COMPILE_CMD ../adipack.c/adiajobs/scan-amde.d.x
+COMPILE_CMD ../adipack.c/adiajobs/scan-amdl.d.f
+COMPILE_CMD ../adipack.c/adiajobs/scan-amdl.d.x
+COMPILE_CMD ../adipack.c/adiajobs/scan-ssm.d.f
+COMPILE_CMD ../adipack.c/adiajobs/scan-ssm.d.x
+COMPILE_CMD ../adipack.c/adiajobs/sel-amdl.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sel-amdl.d.x
+COMPILE_CMD ../adipack.c/adiajobs/selamde.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/inrnge.f
+COMPILE_CMD ../adipack.c/adiajobs/sr/setssm.d.f
+COMPILE_CMD ../adipack.c/adiajobs/selamde.d.x
+COMPILE_CMD ../adipack.c/adiajobs/selsum.d.f
+COMPILE_CMD ../adipack.c/adiajobs/selsum.d.x
+COMPILE_CMD ../adipack.c/adiajobs/set-asscal.d.f
+COMPILE_CMD ../adipack.c/gensr/squint.d.f
+COMPILE_CMD ../adipack.c/adiajobs/set-asscal.d.x
+COMPILE_CMD ../adipack.c/adiajobs/set-dnl.d.f
+COMPILE_CMD ../adipack.c/adiajobs/set-dnl.d.x
+COMPILE_CMD ../adipack.c/adiajobs/set-obs.d.f
+COMPILE_CMD ../adipack.c/adiajobs/set-obs.d.x
+COMPILE_CMD ../adipack.c/adiajobs/setexec.d.f
+COMPILE_CMD ../adipack.c/adiajobs/setexec.d.x
+COMPILE_CMD ../adipack.c/adiajobs/sortsum.d.f
+COMPILE_CMD ../adipack.c/gensr/rdilst.f
+COMPILE_CMD ../adipack.c/gensr/iprsgn.d.f
+COMPILE_CMD ../adipack.c/gensr/sort.d.f
+COMPILE_CMD ../adipack.c/adiajobs/sortsum.d.x
+export
+make[1]: Nothing to be done for `install'.
+done
+
+mesa/adipls has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/star
+building star package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE ../public/star_def.f90
+COMPILE_CMD ../private/ionization_potentials.f90
+COMPILE_CMD ../private/magnetic_diffusion.f90
+COMPILE_CMD ../private/gravity_darkening.f90
+COMPILE_CMD ../private/mass_utils.f90
+COMPILE_CMD ../private/paquette_coeffs.f90
+COMPILE_CMD ../other/other_after_solver_setmatrix.f90
+COMPILE_CMD ../other/other_screening.f90
+COMPILE_CMD ../other/other_rate_get.f90
+COMPILE_CMD ../other/other_net_derivs.f90
+COMPILE_CMD ../private/mod_typical_charge.f90
+COMPILE_CMD ../private/star_profile_def.f90
+COMPILE_CMD ../private/star_history_def.f90
+COMPILE_CMD ../other/pgstar_decorator.f90
+COMPILE_CMD ../other/other_kap.f90
+COMPILE_CMD ../other/other_set_pgstar_controls.f90
+COMPILE_CMD ../other/other_photo_read.f90
+COMPILE_CMD ../other/other_photo_write.f90
+COMPILE_CMD ../other/other_overshooting_scheme.f90
+COMPILE_CMD ../other/other_timestep_limit.f90
+COMPILE_CMD ../other/other_gradr_factor.f90
+COMPILE_CMD ../other/other_rsp_linear_analysis.f90
+COMPILE_CMD ../other/other_surface_pt.f90
+COMPILE_CMD ../other/other_rsp_build_model.f90
+COMPILE_CMD ../other/other_eps_grav.f90
+COMPILE_CMD ../other/other_mesh_functions.f90
+COMPILE_CMD ../other/other_pgstar_plots.f90
+COMPILE_CMD ../other/other_opacity_factor.f90
+COMPILE_CMD ../other/other_mlt_results.f90
+COMPILE_CMD ../other/other_alpha_mlt.f90
+COMPILE_CMD ../other/other_mesh_delta_coeff_factor.f90
+COMPILE_CMD ../other/other_cgrav.f90
+COMPILE_CMD ../other/other_net_get.f90
+COMPILE_CMD ../other/other_neu.f90
+COMPILE_CMD ../other/other_diffusion_factor.f90
+COMPILE_CMD ../other/other_diffusion.f90
+COMPILE_CMD ../other/other_after_set_mixing_info.f90
+COMPILE_CMD ../other/other_adjust_mlt_gradt_fraction.f90
+COMPILE_CMD ../other/other_brunt_smoothing.f90
+COMPILE_CMD ../other/other_brunt.f90
+COMPILE_CMD ../other/other_am_mixing.f90
+COMPILE_CMD ../other/other_d_mix.f90
+COMPILE_CMD ../other/other_energy_implicit.f90
+COMPILE_CMD ../other/other_energy.f90
+COMPILE_CMD ../other/other_pressure.f90
+COMPILE_CMD ../other/other_momentum_implicit.f90
+COMPILE_CMD ../other/other_momentum.f90
+COMPILE_CMD ../other/other_remove_surface.f90
+COMPILE_CMD ../other/other_torque_implicit.f90
+COMPILE_CMD ../other/other_torque.f90
+COMPILE_CMD ../other/other_j_for_adjust_j_lost.f90
+COMPILE_CMD ../other/other_adjust_mdot.f90
+COMPILE_CMD ../other/other_accreting_state.f90
+COMPILE_CMD ../other/other_wind.f90
+COMPILE_CMD ../other/other_build_initial_model.f90
+COMPILE_CMD ../other/other_diffusion_coefficients.f90
+COMPILE_CMD ../other/other_solver_monitor.f90
+COMPILE_CMD ../other/other_astero_freq_corr.f90
+COMPILE_CMD ../other/other_split_burn.f90
+COMPILE_CMD ../other/other_close_gaps.f90
+COMPILE_CMD ../private/star_private_def.f90
+COMPILE_CMD ../private/auto_diff_support.f90
+COMPILE_CMD ../private/eos_support.f90
+COMPILE_CMD ../private/neu.f90
+COMPILE_CMD ../private/star_bcyclic.f90
+COMPILE_CMD ../private/overshoot_utils.f90
+COMPILE_CMD ../private/history_specs.f90
+COMPILE_CMD ../private/pulse_gsm.f90
+COMPILE ../private/ctrls_io.f90
+COMPILE_LEGACY ../private/pgstar_ctrls_io.f90
+COMPILE_CMD ../private/mesh_functions.f90
+COMPILE_CMD ../private/diffusion_support.f90
+COMPILE ../private/star_job_ctrls_io.f90
+[01m[K../private/star_job_ctrls_io.f90:315:1:[m[K
+
+  315 |          change_initial_j_rot_flag, &
+      | [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Limit of 255 continuations exceeded in statement at [01;35m[K(1)[m[K
+[01m[K../private/ctrls_io.f90:345:1:[m[K
+
+  345 |     max_num_surf_revisions, Gamma_lnS_eps_grav_full_off, Gamma_lnS_eps_grav_full_on, &
+      | [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Limit of 255 continuations exceeded in statement at [01;35m[K(1)[m[K
+COMPILE_CMD ../private/overshoot_step.f90
+COMPILE_CMD ../private/overshoot_exp.f90
+COMPILE_CMD ../private/overshoot.f90
+COMPILE_CMD ../private/star_utils.f90
+COMPILE_CMD ../private/starspots.f90
+COMPILE_CMD ../private/eps_grav.f90
+COMPILE_CMD ../other/other_eval_i_rot.f90
+COMPILE_CMD ../private/alloc.f90
+COMPILE_CMD ../private/diffusion_procs.f90
+COMPILE_CMD ../private/mesh_plan.f90
+COMPILE_CMD ../private/adjust_mesh_support.f90
+COMPILE_CMD ../private/diffusion.f90
+COMPILE_CMD ../private/timestep.f90
+COMPILE_CMD ../private/kap_support.f90
+COMPILE_CMD ../private/net.f90
+COMPILE_CMD ../private/rsp_def.f90
+COMPILE_CMD ../private/brunt.f90
+COMPILE_CMD ../private/rotation_mix_info.f90
+COMPILE_CMD ../private/turb_support.f90
+COMPILE_CMD ../private/hydro_rotation.f90
+COMPILE_CMD ../private/pulse_utils.f90
+COMPILE_CMD ../private/hydro_alpha_rti_eqns.f90
+COMPILE_CMD ../private/hydro_energy.f90
+COMPILE_CMD ../private/hydro_chem_eqns.f90
+COMPILE_CMD ../private/winds.f90
+COMPILE_CMD ../other/other_eval_fp_ft.f90
+COMPILE_CMD ../private/element_diffusion.f90
+COMPILE_CMD ../private/atm_support.f90
+COMPILE_CMD ../private/pulse_gr1d.f90
+COMPILE_CMD ../private/micro.f90
+COMPILE_CMD ../private/adjust_xyz.f90
+COMPILE_CMD ../private/pulse_saio.f90
+COMPILE_CMD ../private/pulse_gyre.f90
+COMPILE_CMD ../private/pulse_osc.f90
+COMPILE_CMD ../private/pulse_fgong.f90
+COMPILE_CMD ../private/pulse_cafein.f90
+COMPILE_CMD ../private/turb_info.f90
+STAR_COMPILE_BASIC ../private/report.f90
+COMPILE_CMD ../private/mesh_adjust.f90
+COMPILE_CMD ../private/profile_getval.f90
+COMPILE_CMD ../private/history.f90
+COMPILE_CMD ../private/photo_out.f90
+COMPILE_CMD ../private/photo_in.f90
+COMPILE_CMD ../private/pulse.f90
+COMPILE_CMD ../private/evolve_support.f90
+COMPILE_CMD ../private/adjust_mass.f90
+COMPILE_CMD ../private/create_initial_model.f90
+COMPILE_CMD ../private/pre_ms_model.f90
+COMPILE_CMD ../private/adjust_net.f90
+COMPILE_CMD ../private/rsp_eval_eos_and_kap.f90
+COMPILE_CMD ../private/hydro_rsp2.f90
+COMPILE_CMD ../private/predictive_mix.f90
+COMPILE_CMD ../private/phase_separation.f90
+COMPILE_CMD ../private/do_one_utils.f90
+COMPILE_CMD ../private/mix_info.f90
+COMPILE_CMD ../private/eps_mdot.f90
+COMPILE_CMD ../private/adjust_mesh_split_merge.f90
+COMPILE_CMD ../private/adjust_mesh.f90
+COMPILE_CMD ../private/rsp_step.f90
+COMPILE_CMD ../private/rsp_lina.f90
+COMPILE_CMD ../private/hydro_momentum.f90
+COMPILE_CMD ../private/hydro_riemann.f90
+COMPILE_CMD ../private/hydro_vars.f90
+COMPILE_CMD ../private/solve_omega_mix.f90
+COMPILE_CMD ../private/rsp_relax_env.f90
+COMPILE_CMD ../private/hydro_temperature.f90
+COMPILE_CMD ../private/rsp_build.f90
+COMPILE_CMD ../private/hydro_rsp2_support.f90
+COMPILE_CMD ../private/conv_premix.f90
+COMPILE_CMD ../private/set_flags.f90
+COMPILE_CMD ../private/rsp.f90
+COMPILE_CMD ../private/read_model.f90
+COMPILE_CMD ../private/write_model.f90
+STAR_COMPILE_BASIC ../private/profile.f90
+COMPILE_CMD ../private/pgstar_support.f90
+COMPILE_CMD ../private/hydro_eqns.f90
+COMPILE_CMD ../private/pgstar_color_magnitude.f90
+COMPILE_CMD ../private/pgstar_production.f90
+COMPILE_CMD ../private/pgstar_network.f90
+COMPILE_CMD ../private/pgstar_hist_track.f90
+COMPILE_CMD ../private/pgstar_history_panels.f90
+COMPILE_CMD ../private/pgstar_summary_profile.f90
+COMPILE_CMD ../private/pgstar_mode_prop.f90
+COMPILE_CMD ../private/pgstar_trho_profile.f90
+COMPILE_CMD ../private/pgstar_dynamo.f90
+COMPILE_CMD ../private/pgstar_power.f90
+COMPILE_CMD ../private/pgstar_abundance.f90
+COMPILE_CMD ../private/pgstar_summary.f90
+COMPILE_CMD ../private/pgstar_summary_history.f90
+COMPILE_CMD ../private/pgstar_summary_burn.f90
+COMPILE_CMD ../private/pgstar_kipp.f90
+COMPILE_CMD ../private/pgstar_mixing_ds.f90
+COMPILE_CMD ../private/pgstar_tmaxrho.f90
+COMPILE_CMD ../private/pgstar_trho.f90
+COMPILE_CMD ../private/pgstar_hr.f90
+COMPILE_CMD ../private/pgstar_dpg_dnu.f90
+COMPILE_CMD ../private/pgstar_logg_logt.f90
+COMPILE_CMD ../private/pgstar_logg_teff.f90
+COMPILE_CMD ../private/pgstar_r_teff.f90
+COMPILE_CMD ../private/pgstar_r_l.f90
+COMPILE_CMD ../private/pgstar_logl_teff.f90
+COMPILE_CMD ../private/pgstar_logl_v.f90
+COMPILE_CMD ../private/pgstar_logl_r.f90
+COMPILE_CMD ../private/pgstar_l_teff.f90
+COMPILE_CMD ../private/pgstar_l_v.f90
+COMPILE_CMD ../private/pgstar_l_r.f90
+COMPILE_CMD ../private/pgstar_profile_panels.f90
+COMPILE_CMD ../private/solver_support.f90
+COMPILE_CMD ../private/pgstar_grid.f90
+COMPILE_CMD ../private/star_solver.f90
+COMPILE_CMD pgstar.f90
+COMPILE_CMD ../private/struct_burn_mix.f90
+COMPILE_CMD ../private/evolve.f90
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Kr[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Km[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Kt_phot[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Kcs[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Kkap[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Klogg[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:49:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kv[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:37:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kr[m[K' and INTENT(OUT) argument '[01m[Km[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:37:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kr[m[K' and INTENT(OUT) argument '[01m[Kt_phot[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:37:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kr[m[K' and INTENT(OUT) argument '[01m[Kcs[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:37:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kr[m[K' and INTENT(OUT) argument '[01m[Kkap[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:37:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kr[m[K' and INTENT(OUT) argument '[01m[Klogg[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:37:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kr[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:43:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                           [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Km[m[K' and INTENT(OUT) argument '[01m[Kt_phot[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:43:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                           [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Km[m[K' and INTENT(OUT) argument '[01m[Kcs[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:43:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                           [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Km[m[K' and INTENT(OUT) argument '[01m[Kkap[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:43:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                           [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Km[m[K' and INTENT(OUT) argument '[01m[Klogg[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:43:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                           [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Km[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:61:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                             [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kt_phot[m[K' and INTENT(OUT) argument '[01m[Kcs[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:61:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                             [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kt_phot[m[K' and INTENT(OUT) argument '[01m[Kkap[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:61:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                             [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kt_phot[m[K' and INTENT(OUT) argument '[01m[Klogg[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:61:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                             [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kt_phot[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:67:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                                   [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kcs[m[K' and INTENT(OUT) argument '[01m[Kkap[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:67:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                                   [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kcs[m[K' and INTENT(OUT) argument '[01m[Klogg[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:67:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                                   [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kcs[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:73:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                                         [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kkap[m[K' and INTENT(OUT) argument '[01m[Klogg[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:73:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                                         [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kkap[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/evolve.f90:801:79:[m[K
+
+  801 |                call get_phot_info(s, ph_x, ph_x, ph_x, ph_L, ph_x, ph_x, ph_x, ph_x, ph_x, ph_k)
+      |                                                                               [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Klogg[m[K' and INTENT(OUT) argument '[01m[Kysum[m[K' at [01;35m[K(1)[m[K
+COMPILE_CMD ../private/relax.f90
+COMPILE_CMD ../private/init_model.f90
+COMPILE_CMD ../private/init.f90
+COMPILE_CMD ../private/remove_shells.f90
+COMPILE ../public/star_lib.f90
+COMPILE_CMD ../job/other_extras.f90
+COMPILE_CMD ../other/sample_pgstar_plot.f90
+COMPILE_CMD ../job/run_star_support.f90
+LIB_TOOL libstar.a
+MAKEDEPF90
+TEST_COMPILE ../src/run_star_extras.f90
+TEST_COMPILE ../../../star/job/run_star.f90
+TEST_COMPILE ../src/run.f90
+LOADER ../star
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack', '-lz'
+export
+done
+
+mesa/star has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/binary
+building binary package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/binary_pgbinary.f90
+COMPILE_CMD ../public/binary_def.f90
+COMPILE_CMD ../private/binary_private_def.f90
+COMPILE_CMD ../private/binary_utils.f90
+COMPILE_CMD ../private/binary_photos.f90
+COMPILE_CMD ../private/binary_jdot.f90
+COMPILE_CMD ../private/binary_wind.f90
+COMPILE_CMD ../private/binary_tides.f90
+COMPILE_CMD ../private/binary_ctrls_io.f90
+COMPILE_CMD ../private/binary_irradiation.f90
+COMPILE_CMD ../private/binary_timestep.f90
+COMPILE_CMD ../private/binary_job_ctrls_io.f90
+COMPILE_CMD ../private/binary_do_one_utils.f90
+COMPILE_CMD ../other/mod_other_pgbinary_plots.f90
+COMPILE_CMD ../other/mod_other_e2.f90
+COMPILE_CMD ../other/mod_other_binary_photo_write.f90
+COMPILE_CMD ../other/mod_other_binary_photo_read.f90
+COMPILE_CMD ../other/mod_other_binary_extras.f90
+COMPILE_CMD ../other/mod_other_binary_ce.f90
+COMPILE_CMD ../other/mod_other_binary_edot.f90
+COMPILE_CMD ../other/mod_other_binary_wind_transfer.f90
+COMPILE_CMD ../other/mod_other_binary_jdot.f90
+COMPILE_CMD ../other/mod_other_accreted_material_j.f90
+COMPILE_CMD ../other/mod_other_adjust_mdots.f90
+COMPILE_CMD ../other/mod_other_mdot_edd.f90
+COMPILE_CMD ../other/mod_other_sync_spin_to_orbit.f90
+COMPILE_CMD ../other/mod_other_tsync.f90
+COMPILE_CMD ../other/mod_other_implicit_rlo.f90
+COMPILE_CMD ../other/mod_other_rlo_mdot.f90
+COMPILE_CMD ../other/pgbinary_decorator.f90
+[01m[K../private/binary_private_def.f90:238:94:[m[K
+
+  235 |          do i=1,b_numTlim
+      |                         [32m[K2[m[K                                                                     
+......
+  238 |                   write(*,2) 'missing binary_dt_why_str following ' // trim(binary_dt_why_str(i-1)), i
+      |                                                                                              [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Array reference at [01;35m[K(1)[m[K out of bounds (0 < 1) in loop beginning at [32m[K(2)[m[K [[01;35m[K-Wdo-subscript[m[K]
+[01m[K../private/binary_private_def.f90:199:85:[m[K
+
+  196 |          do i=1,bh_col_id_max
+      |                             [32m[K2[m[K                                                        
+......
+  199 |                if (i > 1) write(*,*) 'following ' // trim(binary_history_column_name(i-1))
+      |                                                                                     [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Array reference at [01;35m[K(1)[m[K out of bounds (0 < 1) in loop beginning at [32m[K(2)[m[K [[01;35m[K-Wdo-subscript[m[K]
+COMPILE_CMD ../private/binary_history_specs.f90
+COMPILE_CMD ../private/pgbinary_support.f90
+COMPILE_CMD ../private/pgbinary_ctrls_io.f90
+[01m[K../private/pgbinary_ctrls_io.f90:312:1:[m[K
+
+  312 |       show_History_Track3_target_box, &
+      | [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Limit of 255 continuations exceeded in statement at [01;35m[K(1)[m[K
+COMPILE_CMD ../private/binary_ce.f90
+COMPILE_CMD ../private/binary_edot.f90
+COMPILE_CMD ../private/pgbinary_star.f90
+COMPILE_CMD ../private/pgbinary_hist_track.f90
+COMPILE_CMD ../private/pgbinary_history_panels.f90
+COMPILE_CMD ../private/pgbinary_orbit.f90
+COMPILE_CMD ../private/pgbinary_summary_history.f90
+COMPILE_CMD ../private/binary_history.f90
+COMPILE_CMD ../private/binary_mdot.f90
+COMPILE_CMD ../private/pgbinary_summary.f90
+COMPILE_CMD ../private/binary_evolve.f90
+COMPILE_CMD ../private/pgbinary_grid.f90
+COMPILE_CMD pgbinary.f90
+COMPILE_CMD ../private/run_binary_support.f90
+COMPILE_CMD ../private/pgbinary_lib.f90
+COMPILE_CMD ../public/binary_lib.f90
+LIB_TOOL libbinary.a
+MAKEDEPF90
+TEST_COMPILE ../src/test_binary.f90
+FC ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack', '-lz'
+export
+done
+
+mesa/binary has been built, tested, and exported.
+
+************************************************
+
+/Users/teevian/github/astrolab/exp/.local/mesa-24.08.1/astero
+building astero package.
+
+sysctl: sysctl fmt -1 1024 1: Operation not permitted
+MAKEDEPF90
+COMPILE_CMD ../public/astero_def.f90
+COMPILE_CMD ../private/adipls_support.f90
+COMPILE_CMD ../private/gyre_support.f90
+[01m[K../private/adipls_support.f90:692:25:[m[K
+
+  692 |          call store_amdl(nn, iriche, iturpr, data, aa, x, nn, ierr)
+      |                         [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(IN) argument '[01m[Knn_in[m[K' and INTENT(OUT) argument '[01m[Knn[m[K' at [01;35m[K(1)[m[K
+[01m[K../private/adipls_support.f90:299:25:[m[K
+
+  299 |          call store_amdl(nn, iriche, iturpr, data, aa, x, nn, ierr)
+      |                         [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(IN) argument '[01m[Knn_in[m[K' and INTENT(OUT) argument '[01m[Knn[m[K' at [01;35m[K(1)[m[K
+COMPILE_CMD ../private/adipls_support_procs.f90
+COMPILE_CMD ../private/astero_support.f90
+[01m[K../private/astero_support.f90:165:33:[m[K
+
+  165 |                model_order(0,:), int_empty, int_empty, ierr)
+      |                                 [01;35m[K1[m[K
+[01;35m[KWarning:[m[K Same actual argument associated with INTENT(OUT) argument '[01m[Kl_order_up[m[K' and INTENT(OUT) argument '[01m[Kl_order_down[m[K' at [01;35m[K(1)[m[K
+COMPILE_LEGACY ../private/pgstar_astero_plots.f90
+COMPILE_CMD ../private/extras_support.f90
+COMPILE_CMD ../private/astero_run_support.f90
+COMPILE_CMD ../public/astero_lib.f90
+LIB_TOOL libastero.a
+MAKEDEPF90
+TEST_COMPILE ../src/test_astero.f
+LOADER ../tester
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-llapack', '-lz'
+export
+done
+
+mesa/astero has been built, tested, and exported.
+
+************************************************
+
+
+
+
+
+
+
+************************************************
+************************************************
+************************************************
+
+MESA installation was successful
+
+************************************************
+************************************************
+************************************************
+
+
+
+

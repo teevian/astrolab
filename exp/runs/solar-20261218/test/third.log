@@ -1,0 +1,14 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: interior:28: Underfull \hbox (badness 1655) in paragraph at lines 27--28
+warning: interior:28: Underfull \hbox (badness 1502) in paragraph at lines 27--28
+warning: atividade:42: Underfull \hbox (badness 1762) in paragraph at lines 41--42
+note: Rerunning TeX because "main.out" changed ...
+warning: interior:28: Underfull \hbox (badness 1655) in paragraph at lines 27--28
+warning: interior:28: Underfull \hbox (badness 1502) in paragraph at lines 27--28
+warning: atividade:42: Underfull \hbox (badness 1762) in paragraph at lines 41--42
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `exp/runs/solar-20261218/test/main.log` (16.0263671875 KiB)
+note: Writing `exp/runs/solar-20261218/test/main.pdf` (301.3330078125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

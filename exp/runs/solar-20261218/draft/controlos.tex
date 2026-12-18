@@ -1,0 +1,29 @@
+\pg{10}{O que muda quando recalibramos o Sol?}{RESOLUÇÃO E OPACIDADES}{
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$10^4 \max_i |F_i|$}&\multicolumn{2}{c}{$E_c$ (\%)}&\multicolumn{2}{c}{$10^3 E_{02}$}&\multicolumn{2}{c}{RMS direto (\uHz)}&\multicolumn{2}{c}{RMS corrigido (\uHz)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Tratamento & M1 & M2 & M1 & M2 & M1 & M2 & M1 & M2 & M1 & M2\\\midrule
+\pares
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 11}{O primeiro par de colunas mede o desvio máximo aos três alvos solares em unidades de $10^{-4}$. O limite é 1,50 nesta escala. $E_c$ mede o erro relativo da velocidade do som e $E_{02}$ o erro RMS de $r_{02}$ face ao GOLF. As últimas quatro colunas usam os mesmos 27 centros, com a correção de dois termos ajustada ao BiSON de Sol calmo em cada estrutura.}}
+\head{10.1\quad Dois efeitos de uma mudança de malha}
+Ao alterar a resolução a parâmetros fixos, a estrela chega à idade solar com outro raio e outra luminosidade. Parte da variação espectral pode vir dessa mudança global. Para comparar soluções do mesmo problema de calibração, voltámos a ajustar $Y_{\rm ini}$, $Z_{\rm ini}$ e $\alpha_{\rm MLT}$ nas duas misturas.
+
+Refinámos uma dimensão de cada vez. Na primeira experiência, reduzimos o coeficiente da malha de 1 para 0,70 e conservámos o passo máximo de 100 milhões de anos. Na segunda, reduzimos esse limite para 50 milhões de anos com a malha de referência. O MESA pode escolher passos menores em qualquer das duas experiências.
+
+Aplicámos o método de Broyden da secção 2 a partir dos resíduos a parâmetros fixos. Cada tentativa repete a evolução até 4,57 mil milhões de anos. Mantivemos a tolerância de $1{,}5\times10^{-4}$ e um limite de sete evoluções novas por caso. Nenhuma frequência entrou na calibração.
+\head{10.2\quad O que resiste ao refinamento}
+\input{resolucao}
+\newpage
+\head{10.3\quad Opacidade a composição fixa}
+A composição afeta o transporte radiativo através de $\kappa$. Se a diferença entre as duas misturas depender da tabela de opacidades, a escolha feita na secção 3 pode mudar mesmo que os alvos de calibração permaneçam idênticos.
+
+Substituímos as tabelas OP (Badnell et al., 2005) pelas OPAL (Iglesias e Rogers, 1996) de alta temperatura, do tipo 1. No MESA usámos os prefixos \textit{gs98} e \textit{a09}, conforme a mistura. Mantivemos as tabelas de baixa temperatura de cada mistura, a atmosfera de Eddington, a difusão e a resolução de referência. Em cada evolução igualámos $Z_{\rm base}$ a $Z_{\rm ini}$.
+
+A passagem de OP para OPAL a parâmetros fixos mede a resposta da estrutura à troca da tabela. A comparação após calibração inclui o reajuste necessário para recuperar o Sol atual.
+Para distinguir estes efeitos, comparámos também nós comuns das tabelas. Definimos $u=\log_{10}\rho-3\log_{10}T+18$ em unidades cgs. Para $X=0{,}70$ e $Z=0{,}02$, no nó $(\log_{10}T,u)=(6{,}70,-1{,}50)$, próximo das condições a $0{,}4R$, a opacidade aumenta 2,09\% nas duas misturas. Em $(6{,}35,-1{,}75)$, perto de $0{,}7R$, varia $-0{,}46\%$ em GS98 e coincide à precisão da tabela em AGSS09. Estes nós ilustram a variação local sem reproduzir a interpolação do MESA.
+\head{10.4\quad O contraste entre misturas}
+\input{opacidade}

@@ -1,0 +1,8 @@
+first,second,lower_RMS_first,total
+D,N,300,300
+M1,M2,300,300
+M1,H1,2,300
+H1,T2,298,300
+M4,M3,3,300
+M1_fine,M2,300,300
+D_fine,N,300,300

@@ -1,0 +1,17 @@
+Looking in links: /tmp/astrolab-171226/wheels
+Processing /private/tmp/astrolab-171226/wheels/numpy-2.0.2-cp39-cp39-macosx_14_0_arm64.whl
+Processing /private/tmp/astrolab-171226/wheels/matplotlib-3.9.4-cp39-cp39-macosx_11_0_arm64.whl
+Processing /private/tmp/astrolab-171226/wheels/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/fonttools-4.60.2-cp39-cp39-macosx_10_9_universal2.whl
+Processing /private/tmp/astrolab-171226/wheels/pyparsing-3.3.3-py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/packaging-26.4-py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/importlib_resources-6.5.2-py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/cycler-0.12.1-py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/kiwisolver-1.4.7-cp39-cp39-macosx_11_0_arm64.whl
+Processing /private/tmp/astrolab-171226/wheels/pillow-11.3.0-cp39-cp39-macosx_11_0_arm64.whl
+Processing /private/tmp/astrolab-171226/wheels/contourpy-1.3.0-cp39-cp39-macosx_11_0_arm64.whl
+Processing /private/tmp/astrolab-171226/wheels/six-1.17.0-py2.py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/zipp-3.23.1-py3-none-any.whl
+Processing /private/tmp/astrolab-171226/wheels/packaging-26.3-py3-none-any.whl
+Installing collected packages: zipp, six, numpy, python-dateutil, pyparsing, pillow, packaging, kiwisolver, importlib-resources, fonttools, cycler, contourpy, matplotlib
+Successfully installed contourpy-1.3.0 cycler-0.12.1 fonttools-4.60.2 importlib-resources-6.5.2 kiwisolver-1.4.7 matplotlib-3.9.4 numpy-2.0.2 packaging-26.3 pillow-11.3.0 pyparsing-3.3.3 python-dateutil-2.9.0.post0 six-1.17.0 zipp-3.23.1

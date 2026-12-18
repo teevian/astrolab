@@ -1,0 +1,20 @@
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/teevian/.cache/fontconfig
+	/Users/teevian/.fontconfig
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/teevian/.cache/fontconfig
+	/Users/teevian/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+note: using only cached resource files
+
+thread 'main' (53463129) panicked at src/config.rs:154:18:
+called `Result::unwrap()` on an `Err` value: failed to create directory `/Users/teevian/Library/Caches/TectonicProject.Tectonic/bundles/hashes` or one of its parents
+
+Caused by:
+    Operation not permitted (os error 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

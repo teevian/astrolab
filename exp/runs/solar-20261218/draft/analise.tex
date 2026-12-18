@@ -1,0 +1,86 @@
+\pg{06}{Um modelo pode acertar na média e falhar os nove picos}{TESTE DE CONTROLO}{
+\figx{controlo}{4}{O controlo foi construído com a média observada. Os seus centros ficam sistematicamente abaixo dos do GOLF, mas as diferenças sucessivas acompanham melhor a observação do que em M1. As barras no painel direito representam a dispersão de recuperação de cada intervalo.}}
+\head{6.1\quad Quanto se perde ao subtrair?}
+A média de diferenças sucessivas é uma soma telescópica. Ao escrevê-la por extenso, cada frequência intermédia aparece uma vez com sinal positivo e outra com sinal negativo,
+\begin{equation}
+ \frac{1}{8}\sum_{n=15}^{22}(\nu_{n+1}-\nu_n)
+ =\frac{\nu_{23}-\nu_{15}}{8}.
+\end{equation}
+Se $e_n=\nu_n^{\rm mod}-\nu_n^{\rm obs}$, o erro da média é $(e_{23}-e_{15})/8$. Um erro constante em todos os centros desaparece de cada intervalo. Mesmo um erro variável pode desaparecer da média se for igual nas duas pontas.
+
+\head{6.2\quad Construção do contraexemplo}
+Partimos de uma grelha GS98 anterior e recalculámos as frequências. Em D0 fixámos $Y=0{,}272$, $Z=0{,}019$ e $\alpha=2{,}04$. Cada linha seguinte altera uma única entrada de D0 e conserva as outras duas.
+
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Ensaio & Alteração & $R/R_\odot$ & \med{} (\uHz)\\
+\midrule
+D0 & Referência &1,01183 &132,730\\
+DY & $Y+0{,}005$ &1,02367&130,453\\
+DZ & $Z+0{,}001$ &1,00150&134,803\\
+DA & $\alpha+0{,}12$ &1,00158&134,689\\
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 5}{Respostas locais à idade solar, sem voltar a ajustar o raio. Os sinais incluem o reajuste da estrutura.}
+
+Entre D0 e DA interpolámos linearmente em $\alpha$ até à média do GOLF. Obtivemos $\alpha=2{,}136485$. Evoluímos de novo a estrela com este valor e calculámos os modos. A interpolação forneceu o parâmetro de entrada. O resultado de 134,31372~\uHz{} vem da evolução completa.
+\newpage
+\head{6.3\quad O preço de acertar na média}
+O erro de $+0{,}00884$~\uHz{} é menor que a dispersão estatística da medição. Contudo, os resíduos dos centros vão de $-13{,}14$ a $-12{,}03$~\uHz{}. Nas ordens 15 e 23, os erros são $-12{,}105$ e $-12{,}034$~\uHz{}. A equação (9) explica a pequena diferença final.
+
+O controlo também melhora o erro RMS dos oito intervalos, de 0,778 para 0,338~\uHz{}, e o do perfil do som, de 0,251\% para 0,212\%. Em contrapartida, o erro RMS dos centros sobe de 2,822 para 12,595~\uHz{}. Obtêm-se ainda $L/L_\odot=1{,}00630$, $R/R_\odot=1{,}00352$ e $q=0{,}02344$. O modelo falha a calibração conjunta e usou o valor que se pretendia prever.
+
+Por homologia, para reduzir a separação de M1 ao valor observado bastaria, a massa fixa, aumentar o raio na proporção
+\[
+ \left(\frac{135{,}008}{134{,}305}\right)^{2/3}-1
+ \simeq 0{,}00349.
+\]
+O excesso de raio do controlo é de 0,352\%. A proximidade é coerente com a escala da densidade média. Também mudaram $Y$ e $Z$, pelo que o cálculo não demonstra que o raio explique sozinho a diferença.
+
+\head{6.4\quad O efeito da resolução espacial}
+Reduzimos o coeficiente da malha MESA de 1 para 0,7 sem recalibrar M1. O modelo passou de 763 a 1102 zonas, o raio de 0,999975 para 0,999685 em unidades solares e \med{} de 135,0084 para 135,0628~\uHz{}.
+
+Ao incluir a escala do raio em $\med(R/R_\odot)^{3/2}$, a diferença passa de $+0{,}0544$ para $-0{,}0043$~\uHz{}. Grande parte da variação acompanha a escala do raio. O perfil do som melhora para 0,236\%, praticamente o valor de H1. A secção 10 verifica esta interpretação ao voltar a impor os três alvos solares.
+
+\pg{07}{Quanto do desvio se transfere entre modos diferentes?}{EFEITO DE SUPERFÍCIE}{
+\figx{superficie}{5}{Resíduos das mesmas nove frequências radiais, com escalas verticais diferentes. À direita, os coeficientes foram ajustados apenas a modos dipolares do BiSON. As barras mostram a incerteza estatística do GOLF e excluem a incerteza da correção.}}
+\head{7.1\quad Hipótese física}
+Em M1 o erro cresce de $-0{,}122$ para $+5{,}506$~\uHz{} ao longo da banda. Esta dependência da frequência é compatível com uma fase de reflexão mal descrita. Perto da superfície, a convecção, a pressão turbulenta e as trocas de calor dificultam a representação das oscilações por um modelo unidimensional adiabático.
+
+Os modos de baixo grau atravessam as camadas exteriores em trajetórias quase radiais. Uma perturbação confinada a essas camadas pode, por isso, deixar uma dependência semelhante com a frequência em graus diferentes. Para a mesma amplitude superficial, um modo de maior inércia envolve mais energia e tende a responder menos à perturbação.
+
+\head{7.2\quad Um teste sem ajustar os radiais}
+Seguindo Ball e Gizon (2014), escrevemos
+\begin{equation}
+ \delta\nu=\frac{a_{-1}x^{-1}+a_3x^3}{I},
+ \qquad x=\frac{\nu_{\rm mod}}{3000\,\uHz}.
+\end{equation}
+$I$ é a inércia normalizada fornecida pelo GYRE. A escala de 3000~\uHz{} torna $x$ adimensional e apenas redefine os coeficientes. Para cada modelo ajustámos por mínimos quadrados sem pesos o desvio BiSON menos GYRE nos 14 dipolos de ordens 12 a 25 de Broomhall et al. (2009).
+
+Aplicámos os dois coeficientes, sem os voltar a estimar, a $\nu_{\rm mod}+\delta\nu$ nos nove radiais. A banda de treino abrange todas as frequências testadas. Se o desvio fosse específico dos dipolos, o ajuste poderia falhar nos radiais. A transferência entre graus e instrumentos é o teste proposto aqui.
+\newpage
+\head{7.3\quad A ordenação dos modelos muda}
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{\med{} (\uHz)}&\multicolumn{2}{c}{RMS dos centros (\uHz)}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+& Direta & Corrigida & Direto & Corrigido\\
+\midrule
+M1 &135,008&134,390&2,822&0,236\\
+M2 &134,902&134,549&1,940&0,715\\
+H1 &134,957&134,354&3,038&0,186\\
+T2 &134,978&134,390&2,684&0,232\\
+\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 6}{GOLF radial de referência, 134,305~\uHz{}. Os desvios RMS são calculados sobre as nove frequências, sempre com as mesmas ordens radiais.}
+
+Com a mesma atmosfera, M2 reproduz melhor as frequências diretas, apesar do pior perfil do som. Depois da transferência, M1 apresenta o menor erro dos dois. Também melhora o RMS dos intervalos de M1, de 0,778 para 0,244~\uHz{}. A melhoria alcança a forma da sequência, além do seu deslocamento global.
+
+Com os dez dipolos de ordens 14 a 23, a média corrigida é de 134,372~\uHz{} em M1 e a 134,453~\uHz{} em M2. A ordenação persiste, embora o valor de M2 mude 0,096~\uHz{}. H1 dá 134,352~\uHz{} neste teste. O seu bom resultado após correção coexiste com o maior erro bruto dos centros entre os quatro modelos calibrados.
+
+\head{7.4\quad Limite da interpretação}
+O BiSON dá 134,346~\uHz{} para as mesmas ordens em Sol calmo. A secção 9 quantifica o efeito de ajustar esta referência à atividade de 1996.
+
+A correção transfere-se entre graus, mas pode absorver erros interiores. O resultado corrigido já incorpora frequências solares e deve ser distinguido da previsão adiabática.

@@ -1,0 +1,55 @@
+MAKEDEP libforum
+MAKEDEP test_order
+FC version_m
+FC cinter_m
+FC const_m
+FC kinds_m
+FC memory_m
+FC order_m
+FC string_m
+FC system_m
+FC hdf5io_m
+FC forum_m
+FC test_order_m
+FC test_order
+LD-LIB libforum.dylib
+AR-LIB libforum.a
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD test_order
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+CP test_order /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/test_order
+CP libforum.a /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libforum.a
+CP libforum.dylib /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libforum.dylib
+CP forum_m.mod /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/forum_m.mod
+CP forum.inc /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/include/forum.inc
+MAKEDEP gyre_tides
+MAKEDEP gyre
+LD-LIB libgyre.dylib
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+FC gyre_tides
+FC gyre
+LD-LIB libgyre_mesa.dylib
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD test_gyre_mesa
+LD gyre_tides
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+LD gyre
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: duplicate -rpath '/Users/teevian/github/astrolab/exp/.local/mesasdk/lib/pkgconfig/../../math-slots/crmath/lib' ignored
+ld: warning: ignoring duplicate libraries: '-lblas', '-lcrlibm', '-llapack'
+CP gyre /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/gyre
+CP gyre_tides /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/gyre_tides
+CP test_gyre_mesa /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/bin/test_gyre_mesa
+CP libgyre.dylib /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libgyre.dylib
+CP libgyre_mesa.dylib /Users/teevian/github/astrolab/.local/mesa-24.08.1/gyre/gyre/lib/libgyre_mesa.dylib

@@ -1,5 +1,5 @@
 \pg{02}{Como calibrar duas estrelas para o mesmo Sol}{MODELAÇÃO ESTELAR}{
-\noindent O guião de Capelo pede duas composições e uma escolha fundamentada. Separámos a tarefa em três operações. Primeiro, ajustar propriedades globais e químicas. Depois, escolher a composição pelo perfil do som. Por último, avaliar as frequências. A distinção permite identificar quais os dados que cada previsão já utilizou.
+\noindent Para que as frequências sirvam de teste, começámos por ajustar apenas propriedades globais e químicas. Usámos o perfil sísmico da velocidade do som para escolher entre as duas misturas. Com a escolha feita, comparámos as frequências calculadas com as observações.
 \tstart
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
 \toprule
@@ -40,7 +40,7 @@ Definimos $\theta=(Y_{\rm ini},Z_{\rm ini},\alpha_{\rm MLT})$ e o vetor de resí
 \end{equation}
 Uma grelha anterior forneceu uma aproximação à matriz $J_{ij}=\partial F_i/\partial\theta_j$. Resolvemos $J\,\delta\theta=-F$, limitámos os incrementos e voltámos a evoluir a estrela. O método de Broyden atualiza $J$ com a resposta efetivamente obtida.
 
-Parámos quando o maior resíduo absoluto ficou abaixo de $1{,}5\times10^{-4}$ ou após quatro evoluções. Retivemos a menor norma máxima em cada família. As duas misturas e os dois controlos atmosféricos exigiram 2, 4, 2 e 3 evoluções, pela ordem da tabela 1. Duas adicionais testam a malha e o ajuste direto à separação.
+Na grelha original parámos quando o maior resíduo absoluto ficou abaixo de $1{,}5\times10^{-4}$ ou após quatro evoluções. Retivemos a menor norma máxima em cada família. As duas misturas e os dois controlos atmosféricos exigiram 2, 4, 2 e 3 evoluções, pela ordem da tabela 1. A secção 10 apresenta as recalibrações adicionais.
 
 A tolerância descreve o cálculo. A concordância em $L$ e $R$ foi imposta. Também os 5772,03~K de M1 decorrem em grande parte de $L=4\pi R^2\sigma T_{\rm eff}^4$. Precisamos de uma verificação interior.
 

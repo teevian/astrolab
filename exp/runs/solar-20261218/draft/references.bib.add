@@ -1,0 +1,26 @@
+@article{Iglesias1996,
+  author = {Iglesias, C. A. and Rogers, F. J.},
+  title = {Updated {OPAL} Opacities},
+  journal = {The Astrophysical Journal},
+  year = {1996},
+  volume = {464},
+  pages = {943--953},
+  doi = {10.1086/177381}
+}
+
+@article{Betrisey2025,
+  author = {Bétrisey, J. and Broomhall, A.-M. and Breton, S. N. and García, R. A. and Davenport, H. and Kochukhov, O.},
+  title = {Frequency separation ratios do not suppress magnetic activity effects in solar-like stars},
+  journal = {Astronomy and Astrophysics},
+  year = {2025},
+  volume = {699},
+  pages = {L9},
+  doi = {10.1051/0004-6361/202555930}
+}
+
+@misc{NRCanF107,
+  author = {{Natural Resources Canada}},
+  title = {Daily Solar Radio Flux at 10.7 cm, 1996--2007},
+  url = {https://www.spaceweather.gc.ca/solar_flux_data/daily_flux_values/F107_1996_2007.txt},
+  note = {Observed and adjusted flux at 20 UTC, 1996-04-11 to 1996-10-10}
+}

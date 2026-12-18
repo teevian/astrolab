@@ -1,0 +1,36 @@
+\pg{11}{Quanto revela o desdobramento dos modos?}{ROTAÇÃO E TRANSPORTE}{
+\figx{rotacao}{8}{A faixa sombreada delimita a região radiativa comparada com 430~nHz. À direita, previsões sinódicas para os 27 modos não radiais. A linha tracejada é o ajuste de um desdobramento comum aos picos do GOLF.}}
+\head{11.1\quad Separar centro e componentes}
+A composição foi testada pelos centros. O espaçamento das componentes do mesmo modo fornece informação distinta sobre a rotação. Em rotação lenta, admitindo que $\Omega$ depende apenas do raio, a frequência de cada componente satisfaz, em primeira ordem,
+\[
+ \nu_{n\ell m}\simeq\nu_{n\ell}+m\,s_{n\ell},\qquad
+ s_{n\ell}=\frac{\beta_{n\ell}}{2\pi}\int_0^R K_{n\ell}(r)\,\Omega(r)\,\dd r .
+\]
+O núcleo de rotação $K$ tem integral unitário. O coeficiente $\beta$ inclui a contribuição de Coriolis (Aerts et al., 2010, §3.8). Para comparar com o GOLF subtraímos à previsão sideral 31,69~nHz, aproximadamente uma volta por ano. O desdobramento é dado por unidade de $m$.
+
+\head{11.2\quad Dois transportes, o mesmo vento}
+M3 e M4 partem de um precursor GS98 comum, quando $L_{\rm nuc}/L$ atinge 0,99. Adotámos $Y_{\rm ini}=0{,}269905$, $Z_{\rm ini}=0{,}018757$ e $\alpha=2{,}15052$. Impusemos rotação uniforme inicial de oito dias e perda de momento angular pelo envelope convectivo, com uma lei de vento saturada. M4 acrescenta transporte interno de Spruit–Tayler (Spruit, 2002). Mantivemos os restantes parâmetros para isolar o contraste entre estas prescrições.
+
+Entre $0{,}25R$ e $0{,}65R$, o desvio RMS face à referência de 430~nHz desce de 889 para 35~nHz. O período superficial passa de 51,15 para 26,94 dias. O transporte interno permite repor parte do momento angular perdido pelo envelope.
+
+\head{11.3\quad Uma limitação dos modos acústicos}
+Num controlo GS98, duplicar uma rotação de 430~nHz apenas abaixo de $0{,}078R$ muda a média dos nove dipolos acústicos em 0,76~nHz. Para onze dipolos de gravidade com $|n|$ entre 15 e 25 a resposta calculada é 83,38~nHz. Estes últimos são previsões teóricas. Não os identificámos no GOLF.
+\newpage
+\head{11.4\quad Teste no espectro observado}
+O ajuste conjunto dá 395,4~nHz. Em 300 simulações sem desdobramento, nenhuma recuperou uma melhoria do ajuste tão grande como a observada. Com 400~nHz injetados, recuperámos $398{,}7\pm12{,}3$~nHz. Ao permitir larguras distintas dentro de cada par, a estimativa observada desce para 371,4~nHz. Esta dependência supera a dispersão estatística do primeiro ajuste.
+
+Fixámos depois o desdobramento de cada modo ao valor previsto pelo GYRE e voltámos a ajustar os centros, alturas, larguras e fundos. A tabela compara os custos $-\ln\mathcal L$ com o de um desdobramento constante de 397~nHz.
+
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+ & Média (nHz) & Largura comum & Livre\\\midrule
+M3 & 581,7 & 102,67 & 111,46\\
+M4 & 423,4 & 1,69 & 3,49\\\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 12}{C1–PM2 com máscara. As médias descrevem as previsões. Os custos usam cada componente do multipleto.}
+
+M4 ajusta melhor que M3 nas quatro séries, com e sem máscara, para ambas as escolhas de largura. São 16 variantes dos mesmos dados. Nas ordens 8–15, as médias siderais por grau de M4 são 442–449~nHz, mais próximas das estimativas BiSON de 431–435~nHz (Howe et al., 2023) que as de M3, 590–608~nHz.
+
+\head{11.5\quad O que permanece indeterminado}
+O controlo constante ajusta ainda melhor. Além disso, a razão superficial $Z/X$ de M4 excede o alvo em 1,55\%. O teste favorece maior acoplamento entre interior e envelope no par estudado. Não identifica um mecanismo magnético único nem determina a rotação central.

@@ -1,7 +1,7 @@
 % Compilar com XeLaTeX (duas passagens) ou Tectonic, nesta pasta.
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 \usepackage[margin=16.5mm,top=20mm,bottom=19mm,headsep=6mm,footskip=9.5mm,columnsep=7.5mm]{geometry}
-\usepackage[portuges]{babel}
+\usepackage[portuguese]{babel}
 \usepackage{lmodern,amsmath,graphicx,booktabs,xcolor,hyperref}
 \DeclareFontFamily{TU}{stix}{}
 \DeclareFontShape{TU}{stix}{m}{n}{<-> "[STIXGeneral.ttf]"}{}
@@ -12,15 +12,18 @@
 \renewcommand\rmdefault{stix}
 \DeclareMathSizes{10.95}{10}{7}{5}
 \DeclareMathSizes{10}{10}{7}{5}
-\DeclareMathSizes{9}{9}{7}{5}
 \definecolor{ink}{HTML}{182F44}
 \definecolor{sea}{HTML}{006F63}
 \definecolor{dim}{HTML}{435B6B}
 \definecolor{rulegray}{HTML}{B4C5CF}
-\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={O interior do Sol visto pelos modos acústicos},pdfauthor={Telmo Viana Vaz},pdfsubject={Heliossismologia com MESA, GYRE e GOLF}}
-\makeatletter\def\modos{\@@input modos.tex }
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={A composição do Sol vista pelos modos acústicos},pdfauthor={Telmo Viana Vaz},pdfsubject={Heliossismologia com MESA, GYRE e GOLF}}
+\DeclareFontFamily{OMX}{lmex}{}
+\DeclareFontShape{OMX}{lmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{9}{10}{7}{5}
+\DeclareMathSizes{8}{10}{7}{5}
+\makeatletter\def\pares{\@@input pares.tex }\def\modos{\@@input modos.tex }
 \def\ps@solar{\def\@oddhead{\small\color{dim}Laboratório de Astrofísica\hfil Instituto Superior Técnico\qquad 2026–2027}\let\@evenhead\@oddhead
-\def\@oddfoot{\small\color{dim}Telmo Viana Vaz\hfil Estrutura e rotação solar\qquad\color{sea}\textbf{\thepage}}\let\@evenfoot\@oddfoot}
+\def\@oddfoot{\small\color{dim}Telmo Viana Vaz\hfil Composição e oscilações solares\qquad\color{sea}\textbf{\thepage}}\let\@evenfoot\@oddfoot}
 \makeatother
 \pagestyle{solar}\raggedbottom
 \setlength\parindent{1em}\setlength\parskip{3.1pt}
@@ -42,16 +45,16 @@
 \newcommand{\bref}[3]{\par\noindent\hangindent=1em\href{https://doi.org/#3}{\textbf{#1}}. #2\par}
 \begin{document}
 \color{ink}
-\twocolumn[{\begin{minipage}{\textwidth}\pdfbookmark[1]{O interior do Sol visto pelos modos acústicos}{intro}
+\twocolumn[{\begin{minipage}{\textwidth}\pdfbookmark[1]{A composição do Sol vista pelos modos acústicos}{intro}
 {\small\color{sea}\bfseries 01\quad / \quad HELIOSSISMOLOGIA DE BAIXO GRAU}\par
 \vspace{4pt}
-{\fontsize{24}{27}\selectfont\bfseries O interior do Sol visto pelos modos acústicos\par}
-{\fontsize{14}{17}\selectfont\color{dim}Composição e transporte de momento angular em 183 dias de observações GOLF\par}
+{\fontsize{21}{24}\selectfont\bfseries A composição do Sol vista pelos modos acústicos\par}
+{\fontsize{14}{17}\selectfont\color{dim}Da velocidade do som às frequências medidas pelo GOLF e pelo BiSON\par}
 \vspace{6pt}
 \textbf{Telmo Viana Vaz}\qquad Departamento de Física, Instituto Superior Técnico, Universidade de Lisboa\par
 \vspace{5pt}
 {\color{rulegray}\hrule height .6pt}\vspace{6pt}
-\textbf{Resumo.} Comparámos quatro modelos solares em dois pares. A composição GS98 reproduziu melhor o perfil sísmico do som que AGSS09, mas sobrestimou a grande separação radial em 0,704~\uHz{} face aos $134{,}305\pm0{,}015$~\uHz{} do GOLF. Em 27 modos, uma correção ajustada aos dipolos BiSON inverteu a preferência das frequências brutas. O erro RMS passou de 2,735 para 0,212~\uHz{} em GS98 e de 2,066 para 0,662~\uHz{} em AGSS09. No segundo par, acrescentar transporte magnético interno aproximou os desdobramentos dos observados, embora um desdobramento constante ainda ajustasse melhor o espectro. A precisão indicada é condicional ao ajuste.\par
+\textbf{Resumo.} O modelo solar que melhor reproduz a velocidade do som no interior será também o que melhor prevê as oscilações observadas? Calibrámos modelos com as misturas GS98 e AGSS09 sem usar frequências. GS98 reduz o erro RMS no perfil do som de 0,528\% para 0,251\%, mas as suas frequências adiabáticas ficam mais longe dos 27 centros GOLF reservados para teste. Após corrigir a superfície com 14 dipolos do BiSON, o erro desce de 2,735 para 0,212~\uHz{} em GS98 e de 2,066 para 0,662~\uHz{} em AGSS09. As três leis de superfície favorecem GS98. A preferência mantém-se após recalibrar os modelos com malha mais fina, passo temporal menor ou opacidades OPAL. Com OPAL, os erros corrigidos são 0,259 e 0,640~\uHz{}, respetivamente.\par
 \vspace{6pt}{\color{rulegray}\hrule height .6pt}
 \end{minipage}\vspace{8pt}}]
 \head{1.1\quad Da compressão à onda acústica}
@@ -65,8 +68,8 @@ Aqui $\delta$ acompanha a parcela, $s$ é a entropia específica e $\Gamma_1$ é
 
 Num meio localmente uniforme, a conservação da massa e a equação do movimento dão
 \[
- \partial_t\rho'=-\rho_0\nabla\!\cdot\!\mathbf v,\qquad
- \rho_0\partial_t\mathbf v=-\nabla P'.
+ \partial_t\rho'=-\rho_0\nabla\!\cdot\!\vec v,\qquad
+ \rho_0\partial_t\vec v=-\nabla P'.
 \]
 Derivando a primeira equação no tempo e substituindo a segunda, resulta $\partial_t^2\rho'=c_s^2\nabla^2\rho'$. As plicas representam perturbações num ponto fixo. Desprezámos aqui a estratificação e a gravidade perturbada para identificar a velocidade de propagação. O cálculo global exige a estrutura em função do raio.
 
@@ -96,7 +99,8 @@ A massa e o raio fixam assim a escala dominante (White et al., 2011). Se deixarm
 \input{observacao}
 \input{analise}
 \input{interior}
-\input{rotacao}
+\input{atividade}
 \input{controlos}
+\input{rotacao}
 \input{conclusao}
 \end{document}

@@ -1,0 +1,43 @@
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+note: using only cached resource files
+note: Running TeX ...
+error: caderno.tex:50: Font OT1/lmr/m/n/11.3=rm-lmr12 at 11.3pt not loadable: Metric (TFM) file or installed font not found
+note: Writing `exp/runs/verificacao-20261217/estudo-base/caderno.log` (14.6962890625 KiB)
+error: something bad happened inside XeTeX; its output follows:
+
+===============================================================================
+(caderno.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (article.cls
+Document Class: article 2021/10/04 v1.4n Standard LaTeX document class
+(size10.clo)) (geometry.sty (keyval.sty) (ifvtex.sty (iftex.sty))) (babel.sty
+(xebabel.def (txtbabel.def)) (portuguese.ldf)) (lmodern.sty) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (graphicx.sty
+(graphics.sty (trig.sty) (graphics.cfg) (xetex.def))) (booktabs.sty)
+(xcolor.sty (color.cfg)) (hyperref.sty (ltxcmds.sty) (pdftexcmds.sty
+(infwarerr.sty)) (kvsetkeys.sty) (kvdefinekeys.sty) (pdfescape.sty)
+(hycolor.sty) (letltxmacro.sty) (auxhook.sty) (kvoptions.sty) (pd1enc.def)
+(intcalc.sty) (etexcmds.sty) (puenc.def) (url.sty) (bitset.sty (bigintcalc.sty)
+) (atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty))) (l3backend-xetex.def)
+No file caderno.aux.
+(ts1cmr.fd)
+*geometry* driver: auto-detecting
+*geometry* detected driver: xetex
+(nameref.sty (refcount.sty) (gettitlestring.sty))
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
+
+(ot1lmr.fd)
+! Font OT1/lmr/m/n/11.3=rm-lmr12 at 11.3pt not loadable: Metric (TFM) file or i
+nstalled font not found.
+<to be read again> 
+                   relax 
+l.50 ...estamos o transporte de momento angular.}}
+                                                  \endgroup\par
+No pages of output.
+Transcript written on caderno.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified

@@ -1,0 +1,409 @@
+% Compilar com XeLaTeX (duas passagens) ou Tectonic, nesta pasta.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm,top=19mm,bottom=19mm,headsep=6mm,footskip=9.5mm,columnsep=7.5mm]{geometry}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern,amsmath,graphicx,booktabs,xcolor,hyperref}
+\DeclareFontFamily{TU}{stix}{}
+\DeclareFontShape{TU}{stix}{m}{n}{<-> "[STIXGeneral.ttf]"}{}
+\DeclareFontShape{TU}{stix}{b}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{bx}{n}{<-> "[STIXGeneralBol.ttf]"}{}
+\DeclareFontShape{TU}{stix}{m}{it}{<-> "[STIXGeneralItalic.ttf]"}{}
+\renewcommand\familydefault{stix}
+\renewcommand\rmdefault{stix}
+\DeclareMathSizes{10.95}{10}{7}{5}
+\DeclareMathSizes{10}{10}{7}{5}
+\DeclareMathSizes{9}{9}{7}{5}
+\definecolor{ink}{HTML}{182F44}
+\definecolor{sea}{HTML}{006F63}
+\definecolor{dim}{HTML}{435B6B}
+\definecolor{rulegray}{HTML}{B4C5CF}
+
+\DeclareFontFamily{OMX}{lmex}{}
+\DeclareFontShape{OMX}{lmex}{m}{n}{<->cmex10}{}
+\DeclareMathSizes{9}{10}{7}{5}
+\definecolor{clay}{HTML}{AD4929}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{mist}{HTML}{F0F4F7}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdfauthor={Telmo Viana Vaz},pdftitle={Heliossismologia solar | Caderno de hipóteses}}
+\pagestyle{empty}
+\raggedbottom
+\setlength\parindent{0pt}
+\setlength\parskip{3pt}
+\setlength\emergencystretch{1.7em}
+\setlength\abovedisplayskip{4pt}
+\setlength\belowdisplayskip{4pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{3pt}
+\newcommand{\uHz}{\ensuremath{\mu\mathrm{Hz}}}
+\newcommand{\dn}{\ensuremath{\Delta\nu}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\sect}[1]{\par\addvspace{6pt}{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\nobreak}
+\begin{document}
+\color{ink}
+\fontsize{11.3}{14.4}\selectfont
+\newcommand{\coluna}[2]{\begin{minipage}[t]{0.478\linewidth}%
+\setlength\emergencystretch{1.8em}\fontsize{11.3}{14.4}\selectfont
+{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\vspace{4pt}#2\par\end{minipage}}
+\pdfbookmark[1]{01  Raio e luminosidade fixam a composição do Sol?}{p01}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 01}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Raio e luminosidade fixam a composição do Sol?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Testamos duas misturas solares em M1 e M2. Se ambas reproduzirem o raio e a luminosidade atuais, teremos de recorrer ao interior do Sol para as distinguir. Em M3 e M4 testamos o transporte de momento angular.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{O hélio inicial \raisebox{-2.00bp}{\includegraphics{eq/q0.pdf}} modifica o peso molecular médio. A fração inicial de metais \raisebox{-2.00bp}{\includegraphics{eq/q1.pdf}} e a sua repartição alteram a opacidade. O parâmetro \raisebox{-1.00bp}{\includegraphics{eq/q2.pdf}} da teoria do comprimento de mistura regula a eficiência do transporte de calor e afeta o raio. Estes efeitos permitem compensações.}\hfill\coluna{Método}{Evoluímos uma estrela de uma massa solar no MESA desde a pré-sequência principal até 4,57 mil milhões de anos, com difusão e atmosfera de Eddington. Usámos os parâmetros previamente calibrados por Broyden para M1 (GS98) e M2 (AGSS09 fotossférica). Os alvos de \raisebox{-1.00bp}{\includegraphics{eq/q3.pdf}} superficial são 0,0231 e 0,0181. Exigimos \raisebox{-3.00bp}{\includegraphics{eq/q4.pdf}} para cada alvo \raisebox{-3.00bp}{\includegraphics{eq/q5.pdf}}.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h01.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & \raisebox{-2.00bp}{\includegraphics{eq/q0.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q1.pdf}} & \raisebox{-1.00bp}{\includegraphics{eq/q2.pdf}} & \raisebox{-3.00bp}{\includegraphics{eq/q6.pdf}} & \raisebox{-3.00bp}{\includegraphics{eq/q7.pdf}}\\\midrule M1 & 0,269881 & 0,018768 & 2,15460 & 0,999970 & 0,999975\\
+M2 & 0,261011 & 0,015129 & 2,11091 & 0,999999 & 1,000000\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Ambas as misturas satisfazem as três tolerâncias. O ponto final no diagrama HR era uma condição imposta. Para escolher entre modelos precisamos de previsões que ficaram de fora da calibração. Usaremos o perfil sísmico do som antes de confrontar os picos do GOLF.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Capelo, §§1.1 e 2.3 · Grevesse e Sauval (1998) · Asplund et al. (2009) · inlist e history.data de M1 e M2\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{01}\par}
+\clearpage
+\pdfbookmark[1]{02  Resta a mesma fração de hidrogénio no centro?}{p02}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 02}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Resta a mesma fração de hidrogénio no centro?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Fixar a idade e a luminosidade atual não fixa o teor de hidrogénio no centro. A história da fusão e as abundâncias iniciais podem diferir.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A fusão transforma hidrogénio em hélio. Ao longo da evolução, a composição central influencia a temperatura necessária para sustentar a estrela. A luminosidade à superfície hoje não determina a energia libertada em cada camada nos últimos milhares de milhões de anos.}\hfill\coluna{Método}{Lemos \raisebox{-2.00bp}{\includegraphics{eq/q8.pdf}}, \raisebox{-2.00bp}{\includegraphics{eq/q9.pdf}} e \raisebox{-3.00bp}{\includegraphics{eq/q10.pdf}} na última linha de cada histórico. Para cada modelo calculámos \raisebox{-2.00bp}{\includegraphics{eq/q11.pdf}} e a variação local \raisebox{-2.00bp}{\includegraphics{eq/q12.pdf}}. Verificámos ainda os perfis radiais na mesma idade. As curvas de temperatura quase coincidem nesta escala.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h02.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & \raisebox{-2.00bp}{\includegraphics{eq/q13.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q8.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q12.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q9.pdf}} (MK) & \raisebox{-3.00bp}{\includegraphics{eq/q10.pdf}} (g/cm\raisebox{-0.00bp}{\includegraphics{eq/q14.pdf}})\\\midrule M1 & 0,71135 & 0,34846 & 0,36289 & 15,651 & 151,73\\
+M2 & 0,72386 & 0,36370 & 0,36016 & 15,512 & 149,32\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M1 tem menos hidrogénio central e uma temperatura central superior. Parte da diferença em \raisebox{-2.00bp}{\includegraphics{eq/q8.pdf}} já existia no início. Mesmo a variação local inclui a redistribuição de matéria. Para obter a massa total queimada seria preciso integrar a evolução nuclear em toda a estrela. Ambas as curvas são previsões.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Capelo e Lopes (2020) · MESA, colunas center\_h1, log\_cntr\_T e log\_cntr\_Rho · solar.profile\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{02}\par}
+\clearpage
+\pdfbookmark[1]{03  Que composição descreve melhor a velocidade do som?}{p03}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 03}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Que composição descreve melhor a velocidade do som?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se as diferenças de composição deixarem uma assinatura estrutural, os resíduos da velocidade do som deverão distinguir M1 de M2 apesar da calibração comum.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A velocidade adiabática do som satisfaz \raisebox{-4.00bp}{\includegraphics{eq/q15.pdf}}. Num gás aproximadamente ideal depende de \raisebox{-3.00bp}{\includegraphics{eq/q16.pdf}}. Uma alteração da mistura modifica a opacidade, a temperatura e o peso molecular médio. A inversão heliossísmica publicada por Basu e colaboradores fornece uma referência radial.}\hfill\coluna{Método}{Confirmámos a identidade entre \raisebox{-2.00bp}{\includegraphics{eq/q17.pdf}} e \raisebox{-3.00bp}{\includegraphics{eq/q18.pdf}} em cada célula. Interpolámos \raisebox{-2.00bp}{\includegraphics{eq/q19.pdf}} por polinómios cúbicos locais PCHIP, sem extrapolar. Para cada ponto usámos \raisebox{-3.00bp}{\includegraphics{eq/q20.pdf}}. Calculámos a raiz do erro quadrático médio, \raisebox{-11.00bp}{\includegraphics{eq/q21.pdf}}, e repetimos excluindo \raisebox{-2.00bp}{\includegraphics{eq/q22.pdf}}.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h03.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Modelo & RMS total & Fora da faixa & Maior desvio em módulo & \raisebox{-1.00bp}{\includegraphics{eq/q23.pdf}} do extremo\\\midrule M1 & 0,251\% & 0,245\% & 0,439\% & 0,957\\
+M2 & 0,528\% & 0,475\% & 1,116\% & 0,658\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M1 tem menos de metade do erro de M2. A diferença persiste ao omitir a região sombreada. Escolhemos M1 como referência estrutural. A inversão já contém informação sísmica e os raios estão correlacionados. Este RMS é um critério descritivo, sem interpretação direta como probabilidade.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Basu et al. (2009) · Capelo, §2.3.5, eq. 1 · som\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{03}\par}
+\clearpage
+\pdfbookmark[1]{04  O envelope solar confirma a escolha de M1?}{p04}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 04}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O envelope solar confirma a escolha de M1?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont O modelo com menor erro no som também deverá aproximar-se mais do hélio superficial e da profundidade da convecção, se a sua vantagem se estender ao envelope.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A sedimentação microscópica reduz a abundância de hélio na superfície. A convecção mistura as camadas exteriores. A localização da base depende, entre outros fatores, da opacidade que determina o gradiente necessário para transportar energia por radiação. Um raio de base maior corresponde a um envelope convectivo menos profundo.}\hfill\coluna{Método}{Somámos as frações superficiais de \raisebox{-0.00bp}{\includegraphics{eq/q14.pdf}}He e \raisebox{-0.00bp}{\includegraphics{eq/q24.pdf}}He. Dividimos o raio da base convectiva pelo raio fotosférico do mesmo modelo. As faixas azuis representam as referências sísmicas compiladas por Vinyoles et al., \raisebox{-2.00bp}{\includegraphics{eq/q25.pdf}} e \raisebox{-2.00bp}{\includegraphics{eq/q26.pdf}}.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h04.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Modelo & \raisebox{-2.00bp}{\includegraphics{eq/q27.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q28.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q29.pdf}} & Profundidade \raisebox{-2.00bp}{\includegraphics{eq/q30.pdf}}\\\midrule M1 & 0,24266 & −0,00584 & 0,72012 & 0,27988\\
+M2 & 0,23276 & −0,01574 & 0,73124 & 0,26876\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A preferência mantém-se, mas M1 subestima o hélio superficial e deixa a base convectiva acima da posição inferida. Os dois modelos têm limitações estruturais. Os erros de referência não incluem toda a incerteza teórica. Não se pode atribuir a discrepância exclusivamente à opacidade.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Vinyoles et al. (2017), tabela 4 · B16\_estrutura.csv, coluna solar · modelos\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{04}\par}
+\clearpage
+\pdfbookmark[1]{05  Quanto pesa o último 1\% do raio solar?}{p05}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ESTRUTURA SOLAR\hfill HIPÓTESE 05}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Quanto pesa o último 1\% do raio solar?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma camada fina pode contribuir desproporcionalmente para o período acústico porque o som se propaga mais devagar junto à superfície.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Para um modo p radial de alta ordem, \raisebox{-2.00bp}{\includegraphics{eq/q31.pdf}}. A diferença de fase acumulada entre ordens consecutivas aproxima-se de \raisebox{-1.00bp}{\includegraphics{eq/q32.pdf}}. Desprezando a variação da fase de reflexão, resulta \raisebox{-2.00bp}{\includegraphics{eq/q33.pdf}}, com \raisebox{-6.00bp}{\includegraphics{eq/q34.pdf}}. Cada quilómetro contribui em proporção a \raisebox{-2.00bp}{\includegraphics{eq/q35.pdf}}.}\hfill\coluna{Método}{Usámos a malha do ficheiro de pulsações, incluindo o ponto central. Integrámos por trapézios e interpolámos o tempo acumulado a \raisebox{-2.00bp}{\includegraphics{eq/q36.pdf}} e \raisebox{-0.00bp}{\includegraphics{eq/q37.pdf}}. Para testar o limite da integral, prolongámos a integral até ao último ponto atmosférico. Calculámos também a média radial direta no GYRE, para \raisebox{-1.00bp}{\includegraphics{eq/q38.pdf}} a 23.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h05.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & \raisebox{-2.00bp}{\includegraphics{eq/q39.pdf}} (s) & Último 1\% & \raisebox{-2.00bp}{\includegraphics{eq/q40.pdf}} & \raisebox{-2.00bp}{\includegraphics{eq/q41.pdf}} & GYRE\\\midrule M1 & 3528,4 & 11,98\% & 141,71 & 137,56 & 135,01\\
+M2 & 3531,2 & 11,94\% & 141,60 & 137,43 & 134,90\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}As três últimas colunas estão em µHz{}. O último 1\% do raio pesa cerca de 12\% no tempo de viagem. Avançar o limite de integração aproxima a estimativa das frequências calculadas, mas a posição da última célula é uma convenção numérica. A fase de reflexão depende da frequência.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Aerts et al. (2010), §3.4, eqs. 3.216–3.217 · solar.mesa e modelos\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{05}\par}
+\clearpage
+\pdfbookmark[1]{06  Qual das quatro séries escolher?}{p06}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 06}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Qual das quatro séries escolher?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se as calibrações retirarem igualmente bem as variações lentas, o fundo relativo ao sinal acústico deverá ser semelhante nos quatro ficheiros.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{O instrumento GOLF, a bordo do SOHO, mede a velocidade ao longo da linha de visão integrada no disco solar, a partir das riscas do sódio. Duas calibrações transformam as intensidades de dois fotomultiplicadores em quatro séries. A granulação e as variações instrumentais lentas podem contribuir para a potência perto da origem. Retirar a média elimina apenas a componente constante.}\hfill\coluna{Método}{Lemos 790\,560 pontos por série, espaçados de 20 s, de 11 de abril a 10 de outubro de 1996. Para cada série completa subtraímos a média e calculámos o espectro de potência unilateral. Verificámos a igualdade de Parseval e dividimos a potência média entre 0 e 500~µHz{} pela média entre 2500 e 3500~µHz{}. O uso de médias evita confundir largura da banda com nível de potência.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h06.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Indicador & C1–PM1 & C1–PM2 & C2–PM1 & C2–PM2\\\midrule Fundo / sinal & 0,534 & 0,523 & 23,732 & 31,816\\
+Sinal / 6–8 mHz & 28,83 & 29,13 & 30,18 & 30,58\\
+Amostras nulas & 109 & 109 & 0 & 0\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A menor razão de fundo corresponde a C1–PM2, que adotámos para o estudo. A vantagem sobre C1–PM1 é pequena. Se o critério fosse o contraste com a banda acima de 6 mHz, a ordenação seria diferente. As quatro séries partilham a realização do Sol e não quadruplicam a duração da observação.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}GOLF, documentação da série e Gabriel et al. (1997) · audit.csv e days.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{06}\par}
+\clearpage
+\pdfbookmark[1]{07  Os dois detetores perderam o mesmo sinal?}{p07}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 07}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Os dois detetores perderam o mesmo sinal?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma perda de amplitude comum pode deixar os sinais bem correlacionados. A perda de correlação distingue uma perturbação mais complexa.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Se um detetor medir sempre o dobro do outro, a correlação continua a ser um. A potência, pelo contrário, multiplica-se por quatro. Estes diagnósticos distinguem alterações no ganho de alterações na parte do sinal que os detetores têm em comum.}\hfill\coluna{Método}{Dividimos cada série em dias UTC de 4320 amostras. Entre 2,5 e 3,5 mHz, usámos os coeficientes complexos \raisebox{-2.00bp}{\includegraphics{eq/q42.pdf}} dos dois detetores. Medimos \raisebox{-4.00bp}{\includegraphics{eq/q43.pdf}} e a média das duas potências. A referência de cada calibração é a mediana diária fora de 11–14 de setembro, intervalo sombreado.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h07.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Calibração & \raisebox{-4.00bp}{\includegraphics{eq/q44.pdf}} habitual & 12 set. & 13 set. & Potência em 12–13 set.\\\midrule C1 & 0,986 & 0,066 & −0,068 & 6,3\%\\
+C2 & 0,986 & 0,982 & 0,974 & 19,1\%\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A primeira calibração perde quase toda a correlação nos dias 12 e 13. A segunda preserva uma componente comum, embora a potência também caia. Uma correlação elevada pode resultar de processamento comum. A série distribuída não permite reconstruir de forma única o que foi medido ou preenchido durante o incidente.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}García et al. (2005), §§2.1 e 2.4 · common.csv, canais alinhados em UTC\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{07}\par}
+\clearpage
+\pdfbookmark[1]{08  A anomalia mudou os centros medidos pelo GOLF?}{p08}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 08}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A anomalia mudou os centros medidos pelo GOLF?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se os quatro dias perturbados enviesarem fortemente o ajuste, a deslocação dos centros ao retirá-los deverá exceder a de cortes correntes.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Uma máscara temporal convolui o espectro com a sua própria janela. Criar uma lacuna pode deslocar a estimativa de um pico mesmo que a frequência física seja constante. É preciso medir o efeito normal de retirar dados antes de atribuir um desvio ao instrumento.}\hfill\coluna{Método}{Ajustámos 36 centros em C1–PM2 com e sem máscara de 11–14 de setembro. Mantivemos os instantes e subtraímos a média das amostras retidas. Repetimos o teste com 43 blocos de quatro dias fora da perturbação. Nos controlos usámos um único ponto de partida, contra três nas duas séries principais.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h08.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Exclusão & RMS dos centros (nHz) & \raisebox{-2.00bp}{\includegraphics{eq/q45.pdf}} (µHz{}) & Desdobr. (nHz)\\\midrule Nenhuma & 0,00 & 134,30494 & 395,01\\
+12–13 set. & 4,20 & 134,30440 & 395,42\\
+11–14 set. & 10,89 & 134,30488 & 395,36\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}O deslocamento de 10,89 nHz é inferior ao mínimo de 14,10 nHz dos controlos, cuja mediana é 21,09 nHz. A anomalia diária é clara, mas não observámos um desvio invulgar destes estimadores. Os cortes partilham amostras. Esta comparação não fornece um valor de significância formal.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}C1–PM2 · mascaras.csv e catalog.csv · a máscara não comprime o tempo\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{08}\par}
+\clearpage
+\pdfbookmark[1]{09  A repetição mais forte dá a separação radial?}{p09}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad GOLF · 183 DIAS\hfill HIPÓTESE 09}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A repetição mais forte dá a separação radial?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se o espectro fosse um pente regular de modos radiais, o máximo de autocorrelação perto de 135~µHz{} coincidiria com a média dos intervalos radiais.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Para altas ordens, \raisebox{-2.00bp}{\includegraphics{eq/q46.pdf}}. Os graus pares e ímpares alternam aproximadamente a cada meia separação. Um desvio que alinha picos potentes pode dominar a autocorrelação mesmo quando desalinha outros. A soma pondera todos os graus visíveis.}\hfill\coluna{Método}{Calculámos a transformada de Fourier da série com máscara. Entre 2 e 3,5 mHz suavizámos a potência com uma gaussiana de largura \raisebox{-1.00bp}{\includegraphics{eq/q47.pdf}}, retirámos a média da banda e normalizámos a autocorrelação pelo valor na origem. Procurámos máximos em três intervalos, 50–85, 105–165 e 240–295~µHz{}. A figura usa \raisebox{-1.00bp}{\includegraphics{eq/q48.pdf}}~µHz{}.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h09.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule \raisebox{-1.00bp}{\includegraphics{eq/q47.pdf}} (µHz{}) & Perto de \raisebox{-1.00bp}{\includegraphics{eq/q49.pdf}} & Perto de \raisebox{-1.00bp}{\includegraphics{eq/q50.pdf}} & Perto de \raisebox{-1.00bp}{\includegraphics{eq/q51.pdf}}\\\midrule 0,5 & 70,393 & 134,968 & 269,935\\
+1,0 & 64,069 & 135,031 & 269,935\\
+2,0 & 65,017 & 134,968 & 269,935\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A escala principal é estável perto de 135~µHz{}, mas a estimativa obtida com os nove radiais é 134,305~µHz{}. O máximo perto de meia separação muda de ramo com a suavização. A autocorrelação ajuda a encontrar as cristas e não substitui a identificação dos modos.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Capelo, §3.2 · Aerts et al. (2010), §3.4 · picos\_acf.csv, intervalos em µHz\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{09}\par}
+\clearpage
+\pdfbookmark[1]{10  Os modelos reproduzem a grande separação?}{p10}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad MODOS ACÚSTICOS\hfill HIPÓTESE 10}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Os modelos reproduzem a grande separação?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont A separação média entre modos consecutivos do mesmo grau deve aproximar-se do valor solar quando comparamos exatamente as mesmas ordens.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{No diagrama échelle dobramos o eixo das frequências com um período fixo. Uma sequência com espaçamento igual a esse período forma uma crista vertical. A curvatura revela que as fases acústicas variam com a frequência. O valor de 135~µHz{} usado na figura não entra na medição.}\hfill\coluna{Método}{Ajustámos 18 pares de picos com perfis lorentzianos e fundo local. Para a potência \raisebox{-0.00bp}{\includegraphics{eq/q52.pdf}} de média prevista \raisebox{-1.00bp}{\includegraphics{eq/q53.pdf}}, minimizámos a soma de \raisebox{-1.00bp}{\includegraphics{eq/q54.pdf}}. Limitámos os centros a 2~µHz{} de Lazrek et al. Usámos \raisebox{-1.00bp}{\includegraphics{eq/q38.pdf}} a 23 para os graus 0 e 1 e 14 a 22 para 2 e 3. Cada média usa oito diferenças. Para os radiais resulta \raisebox{-3.00bp}{\includegraphics{eq/q55.pdf}}.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h10.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Média em µHz & Grau 0 & Grau 1 & Grau 2 & Grau 3\\\midrule GOLF & 134,305 & 134,557 & 134,670 & 135,064\\
+M1 & 135,008 & 135,266 & 135,326 & 135,696\\
+M2 & 134,902 & 135,178 & 135,216 & 135,608\\
+M3 & 135,057 & 135,314 & 135,375 & 135,744\\
+M4 & 135,156 & 135,420 & 135,482 & 135,846\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M2 aproxima-se mais da média radial, mas ainda a excede em 0,598~µHz{}. Todos os modelos sobrestimam a média nos quatro graus. A pequena diferença entre modelos é uma questão distinta do desvio que todos partilham. A identificação dos modos é guiada por um catálogo solar.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Lazrek et al. (1997) · bandas.csv e modos\_base.csv · ¹ origem da dobra em 30 µHz\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{10}\par}
+\clearpage
+\pdfbookmark[1]{11  A escolha da banda muda a conclusão?}{p11}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad MODOS ACÚSTICOS\hfill HIPÓTESE 11}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A escolha da banda muda a conclusão?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma única média pode ocultar diferenças entre a parte baixa e a parte alta do espectro.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A reflexão das ondas perto da superfície depende da frequência. Gradientes localizados no interior também podem produzir variações oscilatórias. Oito intervalos permitem verificar a variação local, mas não localizar a camada que a causa.}\hfill\coluna{Método}{Dividimos os intervalos em dois grupos de quatro, com a ordem 19 como fronteira. Calculámos também o declive de uma reta ajustada aos nove centros sem pesos. Esse declive usa os pontos interiores, enquanto a média das diferenças depende apenas dos extremos. As barras representam um desvio padrão simulado por intervalo.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h11.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Em µHz & 15–19 & 19–23 & Declive & RMS dos 8 erros\\\midrule GOLF & 133,840 & 134,770 & 134,328 & —\\
+M1 & 134,327 & 135,690 & 134,999 & 0,778\\
+M2 & 134,176 & 135,629 & 134,898 & 0,698\\
+M3 & 134,371 & 135,742 & 135,048 & 0,821\\
+M4 & 134,477 & 135,836 & 135,145 & 0,915\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A separação medida pelo GOLF aumenta 0,931~µHz{} entre bandas. M1 sobe 1,363 e M2 sobe 1,452~µHz{}. Os dois modelos exageram a subida. Um deslocamento constante das frequências desapareceria ao subtrair ordens consecutivas e não explicaria este resultado.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}bandas.csv · intervalos.csv · modelos\_base.csv, coluna err8\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{11}\par}
+\clearpage
+\pdfbookmark[1]{12  São independentes os oito intervalos?}{p12}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad MODOS ACÚSTICOS\hfill HIPÓTESE 12}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries São independentes os oito intervalos?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont O erro de um centro entra com sinais opostos em duas diferenças vizinhas. Ignorar essa correlação aumenta a incerteza atribuída à média.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Se o centro de ordem 18 subir, o intervalo 17–18 alarga e 18–19 estreita. A soma cancela esse erro. Para a matriz de covariâncias \raisebox{-1.00bp}{\includegraphics{eq/q56.pdf}} dos intervalos, a variância da média é \raisebox{-12.00bp}{\includegraphics{eq/q57.pdf}}. Tratar os intervalos como independentes retém apenas a diagonal.}\hfill\coluna{Método}{Repetimos a extração dos centros em 300 espectros simulados com desdobramento injetado de 400 nHz. Mantivemos os nove centros de cada realização juntos. Calculámos a covariância amostral das diferenças e verificámos a média diretamente pelos dois extremos.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h12.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}\toprule Estimativa & Desvio padrão da média (µHz)\\\midrule Só a diagonal & 0,04363\\
+Matriz completa & 0,01492\\
+Dois extremos & 0,01492\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A média radial é \raisebox{-2.00bp}{\includegraphics{eq/q58.pdf}}~µHz{} nas condições simuladas. A incerteza descreve o ruído do ajuste. Não abrange mudanças do perfil de linha, atividade solar, incerteza do modelo nem a variação física entre ordens.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}correlation.csv · covariance.csv · mc\_centres.npy · correlação de −1 a +1\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{12}\par}
+\clearpage
+\pdfbookmark[1]{13  O raio explica a diferença entre M3 e M4?}{p13}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad MODOS ACÚSTICOS\hfill HIPÓTESE 13}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O raio explica a diferença entre M3 e M4?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se dois modelos tiverem perfis adimensionais semelhantes, corrigir a densidade média deve aproximar as suas separações.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Em estrelas homólogas, a velocidade do som escala com a raiz de \raisebox{-1.00bp}{\includegraphics{eq/q59.pdf}}. O tempo de travessia cresce como \raisebox{-3.00bp}{\includegraphics{eq/q60.pdf}}. À mesma massa, comparamos por isso \raisebox{-3.00bp}{\includegraphics{eq/q61.pdf}}. Trata-se de uma aproximação que conserva a forma adimensional do perfil.}\hfill\coluna{Método}{Usámos o raio final de cada evolução MESA e a média radial calculada pelo GYRE. Aplicámos a transformação depois do cálculo, sem recalibrar o modelo. O teste considera as diferenças dentro de cada par.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h13.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Modelo & \raisebox{-3.00bp}{\includegraphics{eq/q7.pdf}} & Original (µHz) & Reescalada (µHz)\\\midrule M1 & 0,999975 & 135,00839 & 135,00335\\
+M2 & 1,000000 & 134,90247 & 134,90245\\
+M3 & 0,999720 & 135,05669 & 134,99992\\
+M4 & 0,999205 & 135,15628 & 134,99508\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Em M3 e M4, o contraste absoluto cai de 0,100 para 0,005~µHz{} e muda de sinal. Em M1 e M2 passa de 0,106 a cerca de 0,101~µHz{}. A diferença bruta do par rotativo seria uma evidência fraca de alteração da cavidade interna pelo transporte angular.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Teste de homologia a massa fixa · modelos\_base.csv, colunas R, Dnu e scaled\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{13}\par}
+\clearpage
+\pdfbookmark[1]{14  As pequenas separações distinguem as misturas?}{p14}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad INTERIOR\hfill HIPÓTESE 14}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries As pequenas separações distinguem as misturas?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Um modo radial e um quadrupolar de frequência próxima percorrem regiões centrais diferentes. A diferença entre os centros testa informação ausente da grande separação.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Os modos não radiais têm um ponto de retorno interior. Na aproximação assintótica, a pequena separação depende de uma integral de \raisebox{-2.00bp}{\includegraphics{eq/q62.pdf}}, que dá peso às camadas profundas. Idade, composição e mistura química alteram esse gradiente.}\hfill\coluna{Método}{Em cada par calculámos \raisebox{-3.00bp}{\includegraphics{eq/q63.pdf}}. Usámos os mesmos nove pares por sequência no GOLF e nas previsões adiabáticas sem correção. A tabela mostra médias aritméticas.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h14.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule Série & \raisebox{-2.00bp}{\includegraphics{eq/q64.pdf}} (µHz) & \raisebox{-2.00bp}{\includegraphics{eq/q65.pdf}} (µHz)\\\midrule GOLF & 9,674 & 16,672\\
+M1 & 9,840 & 16,983\\
+M2 & 9,995 & 17,210\\
+M3 & 9,847 & 16,996\\
+M4 & 9,912 & 17,052\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M1 aproxima-se mais do GOLF do que M2 nas duas médias. Isso não assegura que a variação com a ordem esteja correta. Os modos de grau 3 têm visibilidade reduzida no disco integrado. Para comparar as misturas damos mais peso à sequência 0–2 e verificamos a seguir se o resultado persiste ao dividir pela escala acústica local.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Aerts et al. (2010), §3.4 · modos\_base.csv · modelos\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{14}\par}
+\clearpage
+\pdfbookmark[1]{15  Que razão favorece M1 de forma mais estável?}{p15}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad INTERIOR\hfill HIPÓTESE 15}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Que razão favorece M1 de forma mais estável?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se o contraste é interno, deverá persistir em combinações pouco sensíveis à fase das camadas exteriores.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A razão \raisebox{-3.00bp}{\includegraphics{eq/q66.pdf}} divide a diferença pela escala local. As razões de cinco pontos \raisebox{-2.00bp}{\includegraphics{eq/q67.pdf}} e \raisebox{-2.00bp}{\includegraphics{eq/q68.pdf}} alternam radiais e dipolos com pesos proporcionais a 1, −4, 6, −4, 1. Estas combinações atenuam uma fase externa suave comum aos graus.}\hfill\coluna{Método}{Interpolámos as curvas teóricas à frequência observada por cúbicas de Hermite que preservam a forma. Comparámos sete ordens, 16–22. Repetimos o teste com 300 vetores de erros GOLF centrados, iguais para M1 e M2. Os segmentos mostram os percentis 2,5 e 97,5 das diferenças de RMS.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h15.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule RMS × 1000 & GOLF 02 & GOLF 01 & GOLF 10 & BiSON 02\\\midrule M1 & 1,565 & 0,793 & 0,766 & 0,649\\
+M2 & 2,284 & 0,944 & 0,944 & 1,829\\
+M3 & 1,576 & 0,777 & 0,762 & 0,687\\
+M4 & 1,809 & 0,975 & 0,912 & 1,168\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M1 supera M2 em 299 de 300 realizações para \raisebox{-2.00bp}{\includegraphics{eq/q69.pdf}}, em 259 para \raisebox{-2.00bp}{\includegraphics{eq/q67.pdf}} e em 263 para \raisebox{-2.00bp}{\includegraphics{eq/q68.pdf}}. Apenas o intervalo de 02 exclui zero. As três razões partilham frequências. Somar as contagens como se fossem testes independentes exageraria a evidência.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Roxburgh e Vorontsov (2013) · razoes\_base.csv · incertezas.csv · diagnostics.py\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{15}\par}
+\clearpage
+\pdfbookmark[1]{16  A correção exterior muda o modelo preferido?}{p16}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad SUPERFÍCIE\hfill HIPÓTESE 16}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A correção exterior muda o modelo preferido?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se o erro nas frequências for dominado por uma fase superficial, uma correção estimada com dipolos deverá melhorar também modos de outros graus.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Os modos de baixo grau atravessam as camadas superficiais com geometrias semelhantes. A mesma perturbação afeta mais os modos de menor inércia. Usámos a forma de Ball e Gizon, \raisebox{-2.00bp}{\includegraphics{eq/q70.pdf}}, com \raisebox{-3.00bp}{\includegraphics{eq/q71.pdf}} e a inércia normalizada do GYRE.}\hfill\coluna{Método}{Ajustámos dois coeficientes por modelo por mínimos quadrados sem pesos aos 14 dipolos BiSON de ordens 12 a 25. Somámos a correção às previsões de 27 modos GOLF de graus 0, 2 e 3, excluídos do ajuste. Todos estão dentro da banda de treino. A tabela mostra RMS em µHz.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h16.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & Original & Corrigido & Grau 0 & Grau 2 & Grau 3\\\midrule M1 & 2,735 & 0,212 & 0,236 & 0,171 & 0,224\\
+M2 & 2,066 & 0,662 & 0,715 & 0,673 & 0,593\\
+M3 & 3,652 & 0,206 & 0,190 & 0,113 & 0,279\\
+M4 & 5,740 & 0,447 & 0,401 & 0,383 & 0,540\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M2 apresenta menor erro antes da correção e M1 depois. A transferência para os três graus favorece M1 dentro do par de composição. M3 fica próximo de M1, mas a diferença de protocolos evolutivos impede atribuir essa proximidade à rotação. A correção é empírica.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Ball e Gizon (2014), A\&A 568, A123 · Broomhall et al. (2009) · superficie\_base.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{16}\par}
+\clearpage
+\pdfbookmark[1]{17  A inversão depende de uma única ordem?}{p17}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad SUPERFÍCIE\hfill HIPÓTESE 17}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A inversão depende de uma única ordem?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma preferência estável deverá sobreviver a alterações da banda de treino, à remoção de ordens e a perturbações dos dois catálogos.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{O termo cúbico cresce depressa com a frequência. Os dipolos de maior ordem podem por isso determinar grande parte da correção. Além disso, os erros de ajuste dos modos vizinhos são correlacionados.}\hfill\coluna{Método}{Repetimos o ajuste com dez dipolos, de 14 a 23. Omitimos à vez cada dipolo de treino ou cada grupo observado de três modos. Em 300 repetições, combinámos erros gaussianos independentes com os desvios publicados pelo BiSON e vetores centrados do GOLF. A tabela dá a diferença M1 menos M2 em µHz e os percentis simulados.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h17.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Treino & Medida & P2,5 & P97,5 & M1 melhor\\\midrule Original & 0,670 & 0,608 & 0,726 & 0/300\\
+12–25 & −0,450 & −0,464 & −0,392 & 300/300\\
+14–23 & −0,386 & −0,395 & −0,335 & 300/300\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}A mudança de preferência persiste nas duas bandas. Omitir uma ordem de teste também mantém a vantagem de M1. As repetições pressupõem a mesma lei de superfície e não incluem um desvio sistemático entre as épocas dos instrumentos. A contagem não é uma probabilidade de M1 ser verdadeiro.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}robustness.py · repeticoes.csv · omissoes.csv · incertezas.csv · controlo independente por QR em check.py\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{17}\par}
+\clearpage
+\pdfbookmark[1]{18  Quanto do contraste pode a correção absorver?}{p18}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad SUPERFÍCIE\hfill HIPÓTESE 18}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Quanto do contraste pode a correção absorver?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Duas estruturas físicas diferentes podem gerar uma diferença de frequências quase toda representável pela mesma função usada para corrigir a superfície.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Se \raisebox{-1.00bp}{\includegraphics{eq/q72.pdf}} é o vetor de diferenças entre modelos e \raisebox{-0.00bp}{\includegraphics{eq/q73.pdf}} contém as duas funções de superfície, \raisebox{-1.00bp}{\includegraphics{eq/q74.pdf}} é a projeção de mínimos quadrados. A componente perpendicular é o que esta correção não consegue imitar. Uma projeção grande indica ambiguidade na origem física do sinal.}\hfill\coluna{Método}{Usámos apenas as 27 previsões teóricas de cada modelo, agrupadas por ordem e por grau 0, 2 e 3. Construímos a base com as inércias e frequências de M1 e depois de M2. Medimos a fração da soma dos quadrados removida. Aqui a projeção é estimada e avaliada nos mesmos pontos.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h18.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Base & RMS total (µHz) & RMS restante (µHz) & Fração removida\\\midrule M1 & 3,569 & 0,478 & 98,21\%\\
+M2 & 3,569 & 0,462 & 98,32\%\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Mais de 98\% da norma quadrática é representável por dois termos suaves. Isso não localiza 98\% da diferença à superfície. Justifica cruzar a validação de frequências com a inversão da velocidade do som e com \raisebox{-2.00bp}{\includegraphics{eq/q69.pdf}}, que impõem restrições diferentes à estrutura.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}projecao.csv · modos na ordem de superficie\_base.csv · diagnóstico geométrico sem ajuste a observações\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{18}\par}
+\clearpage
+\pdfbookmark[1]{19  Pode o vento travar mais e a superfície rodar mais?}{p19}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ROTAÇÃO SOLAR\hfill HIPÓTESE 19}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Pode o vento travar mais e a superfície rodar mais?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Um acoplamento interno eficiente pode manter a superfície em rotação mais rápida mesmo quando o vento remove mais momento angular total.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{O vento trava o envelope. Se o interior ficar desacoplado, conserva uma reserva de momento angular enquanto a superfície abranda. Se houver transporte para fora, o envelope pode sustentar uma rotação maior e continuar sujeito a uma travagem intensa.}\hfill\coluna{Método}{Partimos do mesmo precursor GS98, com período imposto de oito dias e a mesma lei de vento. M3 inclui transporte hidrodinâmico. Em M4 ativámos os termos químico e angular de Spruit–Tayler. Comparámos o primeiro registo após o reinício com o último. As unidades de momento angular são as do gráfico.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h19.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule Modelo & J inicial & J final & Perda & Período final (d)\\\midrule M3 & 6,107 & 5,185 & 15,1\% & 51,15\\
+M4 & 6,107 & 2,107 & 65,5\% & 26,94\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M4 perde quase dois terços do momento angular inicial e termina com uma superfície cerca de 1,9 vezes mais rápida do que M3. O momento angular total e a rotação do envelope medem regiões diferentes. O contraste testa a prescrição conjunta para este vento e este estado inicial.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Spruit (2002) · inlist de M3 e M4 · history.data · vento em engine/rotation\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{19}\par}
+\clearpage
+\pdfbookmark[1]{20  Qual dos interiores se aproxima da rotação solar?}{p20}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ROTAÇÃO SOLAR\hfill HIPÓTESE 20}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Qual dos interiores se aproxima da rotação solar?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont O transporte adicional de M4 deve reduzir a rotação diferencial na região radiativa acessível às inversões solares.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{As inversões heliossísmicas indicam rotação aproximadamente uniforme em grande parte da zona radiativa. Adotámos 430 nHz como escala sideral de referência. Os modos observados medem integrais ponderadas da rotação e têm sensibilidade limitada ao centro.}\hfill\coluna{Método}{Interpolámos a frequência angular dividida por \raisebox{-1.00bp}{\includegraphics{eq/q75.pdf}} em 401 pontos equidistantes de 0,25 a 0,65 raios estelares. Medimos a média e o RMS dos desvios a 430 nHz. A linha pontilhada é uma referência constante. A região sombreada identifica o domínio da comparação.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h20.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Em nHz & Centro & Média radiativa & RMS face a 430\\\midrule M3 & 2250,8 & 1296,2 & 888,7\\
+M4 & 1105,4 & 460,2 & 34,7\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M4 reduz o desvio de cerca de 889 para 35 nHz. A rotação central ainda ultrapassa 1100 nHz. O bom resultado na região sombreada não autoriza extrapolar uma rotação rígida até ao centro nem identifica o mecanismo de transporte. Os 401 pontos não são medições independentes.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Perfis MESA · solar.profile e modelos\_base.csv · referência aproximada da região radiativa, Howe (2009)\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{20}\par}
+\clearpage
+\pdfbookmark[1]{21  O GOLF distingue rotação de alargamento dos picos?}{p21}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ROTAÇÃO SOLAR\hfill HIPÓTESE 21}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O GOLF distingue rotação de alargamento dos picos?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont O desdobramento das componentes azimutais deverá melhorar o ajuste mesmo permitindo que cada modo tenha largura própria.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Em primeira ordem, \raisebox{-2.00bp}{\includegraphics{eq/q76.pdf}}. No disco integrado só algumas componentes têm visibilidade apreciável. Quando se sobrepõem, aumentar a largura pode imitar parte do desdobramento. Aqui \raisebox{-1.00bp}{\includegraphics{eq/q77.pdf}} é sinódico, no referencial do observador.}\hfill\coluna{Método}{Ajustámos um desdobramento comum aos modos não radiais e repetimos com valor nulo. O ganho é o dobro da redução do custo logarítmico. Simulámos 300 espectros sem rotação e 300 com 400 nHz para a largura comum por par. Noutro teste, libertámos um valor por grau em 150 simulações de taxa única.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h21.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule Largura & Desdobramento (nHz) & Ganho\\\midrule Comum por par & 395,36 & 233,66\\
+Uma por modo & 371,40 & 90,37\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Nenhum dos 300 casos nulos atingiu o ganho do primeiro ajuste. A mudança de largura desloca o resultado em 24 nHz, contra 12,3 nHz de dispersão simulada. Por grau obtivemos 422, 371 e 402 nHz. Em 63 de 150 simulações a amplitude foi pelo menos tão grande. Há sinal de rotação, mas a diferença entre graus é inconclusiva.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}larguras.csv · graus.csv · mc.csv · simulações com janela de quatro dias excluídos\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{21}\par}
+\clearpage
+\pdfbookmark[1]{22  O GOLF prefere a forma do perfil de M4?}{p22}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ROTAÇÃO SOLAR\hfill HIPÓTESE 22}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O GOLF prefere a forma do perfil de M4?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se o espectro distinguir a dependência da rotação com a profundidade, M4 deverá conservar a vantagem quando ambos puderem ajustar a amplitude.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Cada modo mede a rotação com uma ponderação radial própria. Uma diferença quase constante entre desdobramentos pode resultar apenas da velocidade global. Aplicámos \raisebox{-3.00bp}{\includegraphics{eq/q78.pdf}} em nHz, com a correção orbital feita depois de multiplicar a previsão sideral por \raisebox{-3.00bp}{\includegraphics{eq/q79.pdf}}.}\hfill\coluna{Método}{Ajustámos os 18 pares de modos com \raisebox{-3.00bp}{\includegraphics{eq/q80.pdf}} ou com um fator comum livre. Cruzámos quatro canais, duas máscaras e duas escolhas de largura. Um custo negativo na diferença favorece M3. A coluna principal usa C1–PM2 com corte e uma largura por par, tal como os fatores indicados.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h22.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Escala & Principal & Mínimo & Máximo & q de M3 & q de M4\\\midrule Fixa & 100,979 & 99,562 & 112,786 & 1,000 & 1,000\\
+Livre & −0,273 & −0,453 & −0,202 & 0,702 & 0,945\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Com velocidades previstas, M4 vence em todas as variantes. Uma previsão constante de 397 nHz melhora ainda o custo principal de M4 em 1,69. Com escala livre, M3 passa ligeiramente à frente. As médias ajustadas ficam em 398,79 e 398,56 nHz. A preferência inicial depende sobretudo da amplitude. As 16 variantes reutilizam a mesma observação.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}rotation\_base.csv · ordem do ficheiro por canal, máscara e largura · custo igual ao negativo do logaritmo da verosimilhança aproximada\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{22}\par}
+\clearpage
+\pdfbookmark[1]{23  Recuperamos o modelo quando sabemos a resposta?}{p23}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ROTAÇÃO SOLAR\hfill HIPÓTESE 23}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Recuperamos o modelo quando sabemos a resposta?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Se os 183 dias forem suficientes para identificar a forma dos desdobramentos, a escolha entre M3 e M4 deve superar claramente o acaso mesmo a igual amplitude média.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Um espectro simulado permite conhecer a resposta correta. Manter a mesma realização de ruído ao trocar a rotação isola o efeito da troca de modelo. A simulação testa o poder do método para os perfis de linha e visibilidades adotados.}\hfill\coluna{Método}{Gerámos 100 pares com as previsões originais e ajustámos ambos os modelos com escala fixa ou livre. Depois igualámos as médias sinódicas a 395,36 nHz antes de gerar 200 pares adicionais, ajustados com escala livre. Aplicámos a máscara de quatro dias. Contámos apenas qual dos dois modelos teve menor custo.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h23.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Experiência & Verdade M3 & Verdade M4 & Acerto global\\\midrule Escala fixa & 100/100 & 100/100 & 100,00\%\\
+Escala livre & 66/100 & 49/100 & 57,50\%\\
+Médias iguais & 96/200 & 117/200 & 53,25\%\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Quando a diferença de velocidade é removida, acertamos em 213 de 400 espectros. Os pares partilham ruído, pelo que não são 400 ensaios independentes. Neste protocolo, a forma por si só discrimina pouco. O resultado não demonstra equivalência física nem constitui uma deteção do mecanismo de Spruit–Tayler.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}injections.csv e same\_amplitude.csv · comparação binária pelo sinal de delta · excluída a terceira hipótese uniforme\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{23}\par}
+\clearpage
+\pdfbookmark[1]{24  As ordens baixas do BiSON confirmam a tendência?}{p24}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad ROTAÇÃO SOLAR\hfill HIPÓTESE 24}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries As ordens baixas do BiSON confirmam a tendência?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma velocidade global excessiva em M3 deverá refletir-se também em modos de ordem mais baixa medidos por outro instrumento.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A profundidade de retorno varia com a frequência e o grau. Comparar outra banda muda a ponderação da rotação. Os desdobramentos siderais do GYRE têm de ser convertidos para o referencial sinódico antes da comparação.}\hfill\coluna{Método}{Calculámos a média simples das oito previsões por grau de \raisebox{-1.00bp}{\includegraphics{eq/q81.pdf}} a 15, sem reajustar a rotação. Subtraímos uma frequência orbital anual. Comparamos com os valores publicados por Howe et al. e as respetivas incertezas assimétricas. Não reproduzimos a ponderação do ajuste original.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h24.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Em nHz & BiSON & M3 & M4\\\midrule 1º grau & 399,3 & 575,9 & 417,5\\
+2º grau & 400,3 & 567,2 & 413,6\\
+3º grau & 403,5 & 558,5 & 410,1\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}M3 excede as três referências em mais de 150 nHz. M4 fica sistematicamente acima, por cerca de 7 a 18 nHz. A comparação externa reforça a preferência pela escala de rotação de M4 e revela um desvio residual. A média por grau não basta para reconstruir o perfil radial.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}Howe et al. (2023), MNRAS 526, 1447 · doi 10.1093/mnras/stad2753 · howe\_splitting.csv\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{24}\par}
+\clearpage
+\pdfbookmark[1]{25  Os modelos preveem períodos g distinguíveis?}{p25}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad MODOS DE GRAVIDADE\hfill HIPÓTESE 25}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries Os modelos preveem períodos g distinguíveis?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont A estrutura da região radiativa deve deixar uma assinatura no espaçamento em período dos modos de gravidade dipolares.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{A força restauradora é a flutuabilidade. A altas ordens, o espaçamento em período é aproximadamente inverso a \raisebox{-4.00bp}{\includegraphics{eq/q82.pdf}}, com \raisebox{-1.00bp}{\includegraphics{eq/q83.pdf}} a frequência angular de Brunt–Väisälä na cavidade. O peso das regiões profundas difere do dos modos acústicos.}\hfill\coluna{Método}{Corremos o GYRE numa grelha inversa de 25 a 110~µHz{}. Para os 11 modos de grau 1 e ordem −15 a −25 calculámos \raisebox{-1.00bp}{\includegraphics{eq/q84.pdf}}. Ajustámos o declive de P com o módulo da ordem e medimos os extremos dos dez intervalos. Usámos frequências centrais.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h25.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Modelo & Declive (s) & Mínimo (s) & Máximo (s)\\\midrule M1 & 1491,83 & 1472,20 & 1503,40\\
+M2 & 1509,97 & 1494,37 & 1518,12\\
+M3 & 1492,94 & 1474,43 & 1504,91\\
+M4 & 1496,65 & 1479,61 & 1519,45\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Os declives de M1 e M2 diferem em cerca de 18 s, os de M3 e M4 em menos de 4 s. São diferenças entre previsões teóricas. Sem identificação observacional destes modos e sem um teste de convergência específico, não se pode concluir que sejam detetáveis.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}GYRE · spectra de M1 a M4, diretórios g\_normal · modelos\_base.csv, coluna periodgap\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{25}\par}
+\clearpage
+\pdfbookmark[1]{26  E se o núcleo rodasse duas vezes mais depressa?}{p26}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad SENSIBILIDADE CENTRAL\hfill HIPÓTESE 26}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries E se o núcleo rodasse duas vezes mais depressa?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont A mesma alteração da rotação abaixo de 0,08 raios solares deve deslocar muito mais os desdobramentos dos modos g do que os dos modos p.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Em primeira ordem o desdobramento é uma integral da rotação ponderada pelo núcleo de sensibilidade do modo. Se duplicarmos a velocidade apenas numa região de um modelo inicialmente uniforme, o aumento relativo mede a fração desse peso na região alterada.}\hfill\coluna{Método}{Mantivemos fixa a estrutura de M1. Em cópias do perfil para o GYRE impusemos 430 nHz em toda a estrela ou 860 nHz no interior de \raisebox{-2.00bp}{\includegraphics{eq/q85.pdf}} e 430 nHz fora. Comparámos desdobramentos siderais de grau 1 nas ordens 15–23 e −15 a −25. A tabela mostra médias e o peso relativo médio.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h26.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Tipo & Modos & Uniforme (nHz) & Degrau (nHz) & Variação (nHz) & Peso\\\midrule p & 9 & 427,89 & 429,03 & 1,14 & 0,27\%\\
+g & 11 & 217,22 & 305,36 & 88,14 & 40,58\%\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}O deslocamento acústico médio é muito inferior à dispersão de uma medição global de rotação com o GOLF. Os modos g responderiam muito mais. O degrau é uma experiência de sensibilidade em equilíbrio fixo. Não fizemos evoluir um núcleo rápido nem medimos a rotação central do Sol.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}nucleo.csv · spectra/M1 · p\_rigid, p\_inner, g\_rigid, g\_inner · escalas verticais diferentes\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{26}\par}
+\clearpage
+\pdfbookmark[1]{27  O ajuste distingue três perfis com a mesma média?}{p27}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad IDENTIFICAÇÃO DA ROTAÇÃO\hfill HIPÓTESE 27}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries O ajuste distingue três perfis com a mesma média?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Ao permitir um desdobramento constante, o método pode confundi-lo com o de um modelo evolutivo. A semelhança deve ser testada com a mesma amplitude média.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Se o desdobramento variar pouco de modo para modo, ajustar uma escala comum torna os perfis quase indistinguíveis. Um desdobramento constante é um controlo empírico. Mesmo uma estrela em rotação rígida pode ter desdobramentos diferentes devido à resposta de cada modo.}\hfill\coluna{Método}{Usámos 200 realizações de ruído. Em cada uma injetámos sucessivamente M3, M4 e um desdobramento constante e ajustámos as três alternativas, com escala livre. Escolhemos o menor custo. Para medir a incerteza de Monte Carlo reamostrámos os triplos completos 20 mil vezes, com reposição.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h27.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Perfil injetado & Acertos em 200 & Taxa & Escolha mais frequente\\\midrule M3 & 84 & 42,0\% & M3\\
+M4 & 45 & 22,5\% & Constante\\
+Constante & 114 & 57,0\% & Constante\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}O método identificou 243 dos 600 espectros, ou 40,50\%. Os percentis 2,5 e 97,5 da taxa de acerto são 38,50\% e 42,50\%. A escolha equiprovável daria um terço em média. M4 só é identificado em 45 dos 200 casos em que foi injetado. Estes testes medem a capacidade de classificação sob o ruído simulado e não identificam o mecanismo físico no Sol.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}same\_amplitude.csv · confusao.csv · acerto\_conjunto.csv · semente de reamostragem 17122026\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{27}\par}
+\clearpage
+\pdfbookmark[1]{28  A correção melhora também os intervalos radiais?}{p28}
+{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad SÍNTESE ACÚSTICA\hfill HIPÓTESE 28}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}
+{\fontsize{19}{22}\selectfont\bfseries A correção melhora também os intervalos radiais?\par}\vspace{4pt}
+\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont Uma correção calibrada apenas com dipolos deve reproduzir melhor os intervalos entre modos radiais se captar uma fase exterior comum aos dois graus.}}\endgroup\par
+\vskip 7pt\noindent\coluna{Fundamento físico}{Um erro aditivo constante nas frequências desaparece nas diferenças. A alteração num intervalo mede a variação da correção entre ordens vizinhas. Uma média correta pode ainda ocultar erros de sinais opostos. Por isso comparamos também o RMS dos oito resíduos individuais.}\hfill\coluna{Método}{Aplicámos a correção de Ball e Gizon da hipótese 16 aos nove modos radiais reservados. Subtraímos os intervalos GOLF de ordens 15 a 23 e contámos quantos erros diminuíram em módulo. As quatro colunas numéricas estão em µHz. O desvio é relativo à média GOLF de 134,305 µHz.}\par
+\vskip 10pt\noindent\includegraphics[width=\linewidth]{figuras/h28.pdf}\par
+\sect{Resultados}
+{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.22}\setlength\tabcolsep{3pt}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Modelo & Média corrigida & Desvio & RMS inicial & RMS final & Melhorias\\\midrule M1 & 134,390 & 0,086 & 0,778 & 0,244 & 7/8\\
+M2 & 134,549 & 0,244 & 0,698 & 0,388 & 5/8\\
+M3 & 134,344 & 0,039 & 0,821 & 0,236 & 7/8\\
+M4 & 134,240 & −0,065 & 0,915 & 0,313 & 7/8\\\bottomrule\end{tabular*}\par}
+\par\sect{Interpretação}Em M1, o excesso médio passa de 0,704 para 0,086 µHz. Apenas o intervalo 17–18 piora em M1. O RMS diminuiu em 300 de 300 perturbações conjuntas de BiSON e GOLF. Os percentis 2,5 e 97,5 do desvio médio são 0,057 e 0,115 µHz. O som e as razões favorecem M1 face a M2. A escala de rotação favorece M4 face a M3 sem identificar o mecanismo de transporte.\par
+\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}intervalos\_corrigidos.csv · separacao\_corrigida.csv · modelos\_base.csv · pares de física distintos, sem classificação conjunta dos quatro modelos\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{28}\par}
+\end{document}

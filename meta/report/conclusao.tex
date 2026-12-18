@@ -1,23 +1,25 @@
-\pg{11}{O que se pode concluir sobre o modelo solar?}{CONCLUSÕES E REFERÊNCIAS}{
-\noindent\textbf{A escolha depende da pergunta física.} Se o objetivo é reproduzir a estrutura interna determinada pela heliossismologia, a comparação das duas misturas com atmosfera de Eddington favorece GS98. Se o único critério for a proximidade dos nove centros radiais antes de qualquer correção, AGSS09 tem vantagem. O desacordo entre estes testes mostra por que é necessário declarar de antemão o critério de escolha.
+\pg{12}{Que composição descreve melhor o interior solar?}{CONCLUSÕES E REFERÊNCIAS}{
+\noindent\textbf{Escolhemos M1, com a mistura GS98.} A velocidade do som, as razões de separações e a previsão de graus que ficaram fora do ajuste favorecem a mesma estrutura. O aparente desacordo surge quando comparamos as frequências adiabáticas diretamente com os centros observados.
 \vspace{7pt}{\color{rulegray}\hrule height .6pt}}
-\head{11.1\quad Resultado do projeto}
-Selecionámos M1 pela velocidade do som, depois de calibrar as duas misturas em luminosidade, raio e abundância superficial. A previsão adiabática é 135,008~\uHz{}, contra $134{,}305\pm0{,}015$~\uHz{} no GOLF. O excesso de 0,704~\uHz{} corresponde a 0,524\% do valor observado. A discrepância excede a dispersão estatística estimada e as variações produzidas pela troca de série ou pela máscara testada. Também não desaparece com a malha mais fina.
+\head{12.1\quad O que explica a inversão}
+M1 prevê uma separação radial média de 135,008~\uHz{} face a $134{,}305\pm0{,}015$~\uHz{} no GOLF. O desvio de 0,704~\uHz{} corresponde a 0,524\% do valor observado. O primeiro centro está a apenas 0,12~\uHz{} da observação e o último já apresenta um excesso de 5,51~\uHz{}. É esta diferença entre extremos que determina o erro da média.
 
-Este desvio tem estrutura. À medida que a ordem aumenta, M1 passa de um acordo de 0,12~\uHz{} no primeiro centro para um excesso de 5,51~\uHz{} no último. Uma correção estimada com outros modos reduz o desvio da média para 0,086~\uHz{}. É plausível que a representação das camadas exteriores contribua para a discrepância. A localização precisa dessa contribuição continua em aberto.
+O modelo M2 tem centros adiabáticos mais próximos do GOLF e um erro no perfil da velocidade do som cerca de duas vezes maior. A vantagem nos centros perde-se quando estimamos o desvio dependente da frequência com dipolos do BiSON. A lei de dois termos reduz o excesso na média de M1 para 0,086~\uHz{}. O sinal da preferência resiste às três leis. O valor preciso do erro depende da prescrição.
 
-O controlo ajustado à média esclarece o que se perderia ao escolher por um único número. Ao somar os oito intervalos, eliminam-se sete centros. A comparação deve conservar os centros, os intervalos individuais e o perfil do som, pois respondem a perguntas distintas.
+O ajuste pode absorver parte de um erro interior. Por isso, o seu melhor resultado é a previsão de outros graus, apoiada pelo perfil do som e pelas razões. Não conseguimos localizar toda a discrepância nas camadas superficiais.
 
-\head{11.2\quad O alcance das duas comparações}
-No par rotacional, M4 aproxima-se do desdobramento observado apesar de reproduzir pior os centros. Um termo de transporte pode melhorar a distribuição do momento angular sem corrigir os erros nas camadas exteriores. A preferência por M4 face a M3 não identifica de forma única o mecanismo físico.
+\head{12.2\quad O alcance da escolha}
+\input{alcance}
+O BiSON observado durante 8640 dias e o GOLF de 1996 diferem em duração, janela, instrumento e método de ajuste. A interpolação para a atividade observada quase não muda a comparação. Isolar o efeito da época exigiria séries simultâneas tratadas com o mesmo estimador em fases distintas do ciclo.
 
-Usámos MESA r24.08.1 e GYRE 7.2.1. Em M1 e M2, face à configuração distribuída, ativámos difusão, fixámos a rede pp e CNO alargada e omitimos a extensão explícita do núcleo convectivo. Em M3 e M4 retomámos o mesmo estado à entrada na sequência principal. As comparações quantitativas são internas a cada par.
+\head{12.3\quad Uma questão distinta nos mesmos picos}
+Os desdobramentos favorecem um acoplamento mais forte entre interior e envelope em M4 face a M3. O modelo de desdobramento constante ajusta ainda melhor. Estes dados não distinguem de forma única o mecanismo de transporte nem medem a rotação do núcleo.
 
-A prioridade seguinte é variar separadamente o passo temporal e a resolução espacial em cada par. Só depois poderemos quantificar a estabilidade das pequenas diferenças entre modelos.
+Usámos MESA r24.08.1 e GYRE 7.2.1. As tabelas que acompanham o artigo separam os resultados de cada evolução, cada lei de superfície e cada referência observacional.
 \newpage
 \head{Referências e proveniência dos dados}
-{\fontsize{9.5}{10.6}\selectfont\setlength\parskip{2.0pt}
-\noindent As referências incluem ligações às publicações.
+{\fontsize{9.0}{9.9}\selectfont\setlength\parskip{1.5pt}
+
 
 \par\noindent\textbf{Enunciado e dados.} D. Capelo, \textit{Helioseismology with MESA and GYRE}, §§1.1, 2.3–2.4 e 3.1–3.2. Pacote da disciplina 2026–2027, com quatro séries GOLF e perfil de Basu. O cabeçalho do guião conserva a indicação 2025/2026.
 \head{Física e modelos}
@@ -40,7 +42,12 @@ A prioridade seguinte é variar separadamente o passo temporal e a resolução e
 \bref{García, R. A. et al. (2005)}{Calibração e interrupções. A\&A, 442, 385, §§2.1 e 2.4.}{10.1051/0004-6361:20052779}
 \bref{Lazrek, M. et al. (1997)}{Frequências de referência do GOLF. Solar Phys., 175, 227.}{10.1023/A:1004942929956}
 \bref{Appourchaux, T. et al. (1998)}{Ajuste de espectros heliossísmicos. A\&AS, 132, 107.}{10.1051/aas:1998441}
-\bref{Broomhall, A.-M. et al. (2009)}{Frequências BiSON de Sol calmo. MNRAS, 396, L100, tabela 3.}{10.1111/j.1745-3933.2009.00672.x}
+\bref{Broomhall, A.-M. et al. (2009)}{Frequências BiSON. MNRAS, 396, L100, tabelas 1 a 3.}{10.1111/j.1745-3933.2009.00672.x}
 \bref{Broomhall, A.-M. et al. (2011)}{Dependência da separação com a banda e o estimador. MNRAS, 413, 2978.}{10.1111/j.1365-2966.2011.18375.x}
 \bref{Ball, W. H. e Gizon, L. (2014)}{Correção de superfície de dois termos. A\&A, 568, A123, equação 4.}{10.1051/0004-6361/201424325}
+\bref{Iglesias, C. A. e Rogers, F. J. (1996)}{Updated OPAL Opacities. ApJ, 464, 943.}{10.1086/177381}
+\bref{Badnell, N. R. et al. (2005)}{Opacidades OP. MNRAS, 360, 458.}{10.1111/j.1365-2966.2005.08991.x}
+\bref{Kjeldsen, H., Bedding, T. e Christensen-Dalsgaard, J. (2008)}{Correção empírica de superfície. ApJ, 683, L175.}{10.1086/591667}
+\bref{Bétrisey, J. et al. (2025)}{Atividade e razões de separações. A\&A, 699, L9, tabela B.1.}{10.1051/0004-6361/202555930}
+\par\noindent\href{https://www.spaceweather.gc.ca/solar_flux_data/daily_flux_values/F107_1996_2007.txt}{\textbf{Natural Resources Canada}}. Fluxo solar diário a 10,7~cm, arquivo de 1996 a 2007, colunas observada e ajustada.
 }

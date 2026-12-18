@@ -10,14 +10,22 @@ from matplotlib.colors import LinearSegmentedColormap
 out=Path(sys.argv[2]).resolve()
 out.mkdir(parents=True,exist_ok=False)
 (out/'figuras').mkdir()
-for f in [*(META/'report').glob('STIX*.ttf'),META/'report/LICENSE_STIX']:shutil.copy2(f,out/f.name)
+template = META/'report'
+if (template/'main.tex').is_file():
+    pre = (template/'main.tex').read_text().split(r'\hypersetup', 1)[0]
+else:
+    # The portable archive carries the exact preamble and fonts of this edition.
+    template = META.parent/'caderno'
+    pre = (template/'hipoteses.tex').read_text().split('\n'+r'\DeclareFontFamily{OMX}', 1)[0]
+for f in [*template.glob('STIX*.ttf'),template/'LICENSE_STIX']:shutil.copy2(f,out/f.name)
 T=out/'hipoteses.tex'
-pre=(META/'report/main.tex').read_text()
-pre=pre[:pre.index(r'\hypersetup')].replace('margin=16.5mm,top=20mm,bottom=19mm','margin=19mm,top=19mm,bottom=19mm')
+pre=pre.replace('margin=16.5mm,top=20mm,bottom=19mm','margin=19mm,top=19mm,bottom=19mm')
+pre=pre.replace('11pt,a4paper','10pt,a4paper').replace('[portuges]','[portuguese]')
 T.write_text(pre+r'''
 \DeclareFontFamily{OMX}{lmex}{}
 \DeclareFontShape{OMX}{lmex}{m}{n}{<->cmex10}{}
 \DeclareMathSizes{9}{10}{7}{5}
+\DeclareMathSizes{11.3}{10}{7}{5}
 \definecolor{clay}{HTML}{AD4929}
 \definecolor{pale}{HTML}{EAF4F2}
 \definecolor{mist}{HTML}{F0F4F7}
@@ -34,9 +42,13 @@ T.write_text(pre+r'''
 \newcommand{\uHz}{\ensuremath{\mu\mathrm{Hz}}}
 \newcommand{\dn}{\ensuremath{\Delta\nu}}
 \newcommand{\dd}{\mathrm{d}}
-\newcommand{\sect}[1]{\par\addvspace{6pt}{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\nobreak}
+\newcommand{\sect}[1]{\par\addvspace{9pt}{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\nobreak}
 \begin{document}
 \color{ink}
+\fontsize{11.3}{14.4}\selectfont
+\newcommand{\coluna}[2]{\begin{minipage}[t]{0.478\linewidth}%
+\setlength\emergencystretch{1.8em}\fontsize{11.3}{14.4}\selectfont
+{\color{sea}\fontsize{12}{14}\selectfont\bfseries #1}\par\vspace{4pt}#2\par\end{minipage}}
 ''')
 index=[]
 def add(s):
@@ -50,25 +62,27 @@ def tab(labels,rows):
     def row(l):
         assert len(l)==n
         return ' & '.join(str(v) for v in l)+r'\\'
-    return ('\n'+r'{\small\renewcommand\arraystretch{1.11}\setlength\tabcolsep{3pt}'+rules+r'\toprule '+row(labels)+r'\midrule '+'\n'.join(row(t) for t in rows)+r'\bottomrule\end{tabular*}\par}'+'\n')
+    return ('\n'+r'{\fontsize{10}{12}\selectfont\renewcommand\arraystretch{1.31}\setlength\tabcolsep{3pt}'+rules+r'\toprule '+row(labels)+r'\midrule '+'\n'.join(row(t) for t in rows)+r'\bottomrule\end{tabular*}\par}'+'\n')
 def page(no,area,title,hyp,theory,method,result,comment,src,graph=True):
     if graph:save()
     tag='%02d'%no
     index.append(dict(page=no,area=area,title=title,source=src))
     if len(index)>1:add(r'\clearpage')
     add(r'\pdfbookmark[1]{'+tag+'  '+title+r'}{p'+tag+'}')
-    add(r'{\small\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad '+area.upper()+r'\hfill HIPÓTESE '+tag+r'}\par{\color{rulegray}\hrule height .65pt}\vspace{8pt}')
+    add(r'{\fontsize{10}{12}\selectfont\color{sea}\bfseries HELIOSSISMOLOGIA SOLAR\quad / \quad '+area.upper()+r'\hfill HIPÓTESE '+tag+r'}\par{\vskip 3pt\color{rulegray}\hrule height .65pt}\vspace{8pt}')
     add(r'{\fontsize{19}{22}\selectfont\bfseries '+title+r'\par}\vspace{4pt}')
     add(r'\begingroup\setlength\fboxsep{7pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{\fontsize{10.95}{14}\selectfont '+hyp+r'}}\endgroup\par')
-    add(r'\sect{Fundamento físico}'+theory+r'\par\sect{Como testámos}'+method+r'\par')
-    if graph:add(r'\vskip 6pt\noindent\includegraphics[width=\linewidth]{figuras/h'+tag+r'.pdf}\par')
+    add(r'\vskip 7pt\noindent\coluna{Fundamento físico}{'+theory+r'}\hfill\coluna{Método}{'+method+r'}\par')
+    if graph:add(r'\vskip 13pt\noindent\includegraphics[width=\linewidth]{figuras/h'+tag+r'.pdf}\par')
     add(r'\sect{Resultados}'+result+r'\par\sect{Interpretação}'+comment+r'\par')
-    add(r'\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}'+src.replace('_',r'\_')+r'\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\hfill 17 de dezembro de 2026\qquad \color{sea}\textbf{'+tag+r'}\par}')
+    add(r'\vfill{\color{rulegray}\hrule height .5pt}\vskip 3pt{\fontsize{9}{10.6}\selectfont\color{dim}'+src.replace('_',r'\_')+r'\par\vskip 2pt \textbf{Astrolab}\enspace ·\enspace Telmo Viana Vaz\enspace ·\enspace MESA r24.08.1 e GYRE 7.2.1\hfill 18 de dezembro de 2026\qquad \color{sea}\textbf{'+tag+r'}\par}')
 def end():
     add(r'\end{document}')
     with (out/'indice.csv').open('x') as stream:
         w=csv.DictWriter(stream,fieldnames=index[0]);w.writeheader()
-        w.writerows([{**v,'source':v['source'].replace('\\uHz','µHz')} for v in index])
+        def plain(s):
+            return s.replace(r'\uHz','µHz').replace(r'\&','&').replace(r'\%','%')
+        w.writerows([{**v, 'source':plain(v['source']), 'title':plain(v['title'])} for v in index])
 navy='#183449';green='#00776D';red='#B34720';blue='#3761A1';sand='#9D6820';grey='#637A89';light='#D6E4E6';violet='#784C8E'
 colors=dict(M1=green,M2=red,M3=blue,M4=violet)
 plt.rcParams.update({'font.size':9,'axes.spines.right':False,'axes.spines.top':False,'axes.spines.left':False,
@@ -78,11 +92,11 @@ plt.rcParams.update({'font.size':9,'axes.spines.right':False,'axes.spines.top':F
     'legend.frameon':False,'legend.fontsize':8.3,'legend.columnspacing':.85,'legend.handlelength':1.45,'legend.handletextpad':.4,
     'lines.linewidth':1.65,'lines.markersize':4.5,'pdf.fonttype':42,'xtick.major.size':2,'ytick.major.size':0})
 def comma(x,_):return f'{x:g}'.replace('.',',').replace('-','−')
-def plot(no,t1,t2=None,height=2.18):
+def plot(no,t1,t2=None,height=2.9):
     global fig,number
     number=no
     fig,ax=plt.subplots(1,1+int(t2 is not None),figsize=(6.76,height),layout='constrained')
-    fig.set_constrained_layout_pads(w_pad=.04,h_pad=.035,wspace=.04,hspace=.025)
+    fig.set_constrained_layout_pads(w_pad=.05,h_pad=.055,wspace=.04,hspace=.025)
     for a,t in zip(np.atleast_1d(ax),[t1,t2]):
         a.set_title(t)
         a.xaxis.set_major_formatter(FuncFormatter(comma))

@@ -1,0 +1,16 @@
+base [{'channel': 1, 'mask': 'cut4', 'single': 1, 'free': 0, 'template': 'M3', 'nll': np.float64(16880.210017898535), 'scale': 1.0, 'synodic_nHz': np.float64(581.6616314793711), 'edge': 0}, {'channel': 1, 'mask': 'cut4', 'single': 1, 'free': 0, 'template': 'M4', 'nll': np.float64(16779.230948179033), 'scale': 1.0, 'synodic_nHz': np.float64(423.3706101939978), 'edge': 0}, {'channel': 1, 'mask': 'cut4', 'single': 1, 'free': 0, 'template': 'const', 'nll': np.float64(16777.54260803791), 'scale': 1.0, 'synodic_nHz': np.float64(397.00000000000006), 'edge': 0}, {'channel': 1, 'mask': 'cut4', 'single': 1, 'free': 1, 'template': 'M3', 'nll': np.float64(16776.924600342158), 'scale': np.float64(0.7018530326319339), 'synodic_nHz': np.float64(398.7932727359893), 'edge': 0}, {'channel': 1, 'mask': 'cut4', 'single': 1, 'free': 1, 'template': 'M4', 'nll': np.float64(16777.197132213187), 'scale': np.float64(0.9454701476219199), 'synodic_nHz': np.float64(398.5563265682588), 'edge': 0}, {'channel': 1, 'mask': 'cut4', 'single': 1, 'free': 1, 'template': 'const', 'nll': np.float64(16777.53391643118), 'scale': np.float64(0.9961680209641274), 'synodic_nHz': np.float64(395.3572762345684), 'edge': 0}]
+paired recoveries 10
+paired recoveries 20
+paired recoveries 30
+paired recoveries 40
+paired recoveries 50
+paired recoveries 60
+paired recoveries 70
+paired recoveries 80
+paired recoveries 90
+paired recoveries 100
+M3 0 100 0
+M3 1 66 0
+M4 0 100 0
+M4 1 49 0
+AST-20261217T160459-77e559

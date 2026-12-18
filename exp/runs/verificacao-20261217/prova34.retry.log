@@ -1,0 +1,12 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: caderno.tex:52: Underfull \hbox (badness 1735) in paragraph at lines 52--52
+warning: caderno.tex:263: Underfull \hbox (badness 1097) in paragraph at lines 263--263
+note: Rerunning TeX because "caderno.out" changed ...
+warning: caderno.tex:52: Underfull \hbox (badness 1735) in paragraph at lines 52--52
+warning: caderno.tex:263: Underfull \hbox (badness 1097) in paragraph at lines 263--263
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: Writing `exp/runs/verificacao-20261217/prova34/caderno.log` (24.4169921875 KiB)
+note: Writing `exp/runs/verificacao-20261217/prova34/caderno.pdf` (956.1865234375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)

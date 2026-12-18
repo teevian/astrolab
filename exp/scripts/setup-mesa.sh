@@ -81,6 +81,9 @@ fi
 
 # Pin an official native ARM SDK. Reuse a pre-existing SDK when explicitly supplied.
 SDK_ROOT="${ASTROLAB_SDK_DIR:-/Applications/mesasdk}"
+if [[ -z "${ASTROLAB_SDK_DIR:-}" && -f "$ROOT/.local/mesasdk/bin/mesasdk_init.sh" ]]; then
+    SDK_ROOT="$ROOT/.local/mesasdk"
+fi
 if [[ ! -f "$SDK_ROOT/bin/mesasdk_init.sh" ]]; then
     if [[ "$SDK_ROOT" != /Applications/mesasdk ]]; then
         echo "O SDK indicado em ASTROLAB_SDK_DIR não existe: $SDK_ROOT" >&2

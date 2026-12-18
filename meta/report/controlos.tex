@@ -1,31 +1,29 @@
-\pg{10}{Que conclusões resistem aos controlos?}{TESTES DE SENSIBILIDADE}{
-\figx{evolucao}{8}{A luminosidade e a temperatura efetiva coincidem quase exatamente no fim das duas evoluções por construção. Os perfis de hidrogénio e hélio são previsões. O consumo de hidrogénio pela fusão é mais pronunciado no centro.}}
-\head{10.1\quad O papel da difusão}
-Para justificar a inclusão da difusão em ambos os pares, comparámos dois cálculos auxiliares GS98 calibrados separadamente para a mesma idade, luminosidade, raio e razão superficial de metais para hidrogénio. Ao longo da evolução, a sedimentação de hélio e metais altera a composição da zona convectiva e o gradiente na sua base. A tabela mostra o efeito conjunto da difusão e da recalibração.
-
+\pg{10}{O que muda quando recalibramos o Sol?}{RESOLUÇÃO E OPACIDADES}{
 \tstart
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
 \toprule
-Controlo & $Y_s$ & $r_{\rm cz}/R$ & RMS de $c_s$\\\midrule
-N, sem difusão & 0,2602 & 0,7349 & 0,586\%\\
-D, com difusão & 0,2427 & 0,7209 & 0,257\%\\
-D, refinado & 0,2427 & 0,7210 & 0,199\%\\\bottomrule
+&\multicolumn{2}{c}{$10^4 \max_i |F_i|$}&\multicolumn{2}{c}{$E_c$ (\%)}&\multicolumn{2}{c}{$10^3 E_{02}$}&\multicolumn{2}{c}{RMS direto (\uHz)}&\multicolumn{2}{c}{RMS corrigido (\uHz)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Tratamento & M1 & M2 & M1 & M2 & M1 & M2 & M1 & M2 & M1 & M2\\\midrule
+\pares
+\bottomrule
 \end{tabular*}\tend
-\capx{Tabela 10}{Os dois cálculos D partem do mesmo precursor. No refinamento diminuíram simultaneamente o passo máximo e o coeficiente da malha.}
+\capx{Tabela 11}{O primeiro par de colunas mede o desvio máximo aos três alvos solares em unidades de $10^{-4}$. O limite é 1,50 nesta escala. $E_c$ mede o erro relativo da velocidade do som e $E_{02}$ o erro RMS de $r_{02}$ face ao GOLF. As últimas quatro colunas usam os mesmos 27 centros, com a correção de dois termos ajustada ao BiSON de Sol calmo em cada estrutura.}}
+\head{10.1\quad Dois efeitos de uma mudança de malha}
+Ao alterar a resolução a parâmetros fixos, a estrela chega à idade solar com outro raio e outra luminosidade. Parte da variação espectral pode vir dessa mudança global. Para comparar soluções do mesmo problema de calibração, voltámos a ajustar $Y_{\rm ini}$, $Z_{\rm ini}$ e $\alpha_{\rm MLT}$ nas duas misturas.
 
-Nas oito ordens 16 a 23, a inclusão de difusão reduz o erro RMS de $r_{02}$ de 0,00339 para 0,00189. O perfil do som, a profundidade convectiva e as razões apontam na mesma direção. Este contraste foi estabelecido para GS98.
+Refinámos uma dimensão de cada vez. Na primeira experiência, reduzimos o coeficiente da malha de 1 para 0,70 e conservámos o passo máximo de 100 milhões de anos. Na segunda, reduzimos esse limite para 50 milhões de anos com a malha de referência. O MESA pode escolher passos menores em qualquer das duas experiências.
 
-\head{10.2\quad Estrutura e dinâmica}
-Entre as duas resoluções de D, os perfis de velocidade do som diferem em 0,102\% RMS. As diferenças de M3 e M4 relativamente a D são menores, 0,019 e 0,055\%. Não podemos atribuir com segurança estas pequenas variações acústicas à física do transporte.
+Aplicámos o método de Broyden da secção 2 a partir dos resíduos a parâmetros fixos. Cada tentativa repete a evolução até 4,57 mil milhões de anos. Mantivemos a tolerância de $1{,}5\times10^{-4}$ e um limite de sete evoluções novas por caso. Nenhuma frequência entrou na calibração.
+\head{10.2\quad O que resiste ao refinamento}
+\input{resolucao}
 \newpage
-\head{10.3\quad Interrupção do GOLF}
-Nos dias 12 e 13 de setembro, a correlação dos dois fotomultiplicadores de C1 na banda acústica passou de um valor de referência de 0,986 para 0,066 e $-0,068$. Para avaliar o efeito desse episódio, comparámos os centros com e sem máscara e repetimos a exclusão em 43 blocos de quatro dias fora da perturbação.
+\head{10.3\quad Opacidade a composição fixa}
+A composição afeta o transporte radiativo através de $\kappa$. Se a diferença entre as duas misturas depender da tabela de opacidades, a escolha feita na secção 3 pode mudar mesmo que os alvos de calibração permaneçam idênticos.
 
-Na série C1–PM2, o deslocamento RMS dos 36 centros foi de 10,89~nHz. O menor dos 43 controlos foi 14,10~nHz. A mudança do desdobramento foi de apenas 0,35~nHz. A anomalia é visível nos dados diários, mas não produziu uma deslocação invulgar destes estimadores. A comparação é descritiva, pois os cortes partilham a maior parte das amostras.
+Substituímos as tabelas OP (Badnell et al., 2005) pelas OPAL (Iglesias e Rogers, 1996) de alta temperatura, do tipo 1. No MESA usámos os prefixos \textit{gs98} e \textit{a09}, conforme a mistura. Mantivemos as tabelas de baixa temperatura de cada mistura, a atmosfera de Eddington, a difusão e a resolução de referência. Em cada evolução igualámos $Z_{\rm base}$ a $Z_{\rm ini}$.
 
-\head{10.4\quad O núcleo pode rodar mais depressa?}
-O ajuste separado por grau dá 421,8, 371,0 e 402,4~nHz para $\ell=1,2,3$. Em 63 de 150 simulações com desdobramento comum, a diferença entre o máximo e o mínimo foi pelo menos tão grande. A dispersão entre graus não basta para inferir rotação diferencial.
-
-Num ensaio auxiliar mantivemos fixa uma estrutura GS98 com difusão e impusemos rotação de 430~nHz em frequência cíclica. Duplicámos depois essa taxa apenas abaixo de $0{,}078R$. A média dos desdobramentos dos nove dipolos acústicos mudou 0,76~nHz. Para onze dipolos de gravidade com $|n|=15$ a 25, a alteração prevista foi de 83,38~nHz.
-
-A diferença resulta dos pesos radiais na integral da secção 9. Os modos de gravidade sondariam a região perturbada com maior sensibilidade. Este ensaio é uma previsão teórica sobre uma estrutura auxiliar. Não identificámos modos de gravidade no GOLF.
+A passagem de OP para OPAL a parâmetros fixos mede a resposta da estrutura à troca da tabela. A comparação após calibração inclui o reajuste necessário para recuperar o Sol atual.
+Para distinguir estes efeitos, comparámos também nós comuns das tabelas. Definimos $u=\log_{10}\rho-3\log_{10}T+18$ em unidades cgs. Para $X=0{,}70$ e $Z=0{,}02$, no nó $(\log_{10}T,u)=(6{,}70,-1{,}50)$, próximo das condições a $0{,}4R$, a opacidade aumenta 2,09\% nas duas misturas. Em $(6{,}35,-1{,}75)$, perto de $0{,}7R$, varia $-0{,}46\%$ em GS98 e coincide à precisão da tabela em AGSS09. Estes nós ilustram a variação local sem reproduzir a interpolação do MESA.
+\head{10.4\quad O contraste entre misturas}
+\input{opacidade}

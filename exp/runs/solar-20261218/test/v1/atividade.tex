@@ -1,0 +1,46 @@
+\pg{09}{Quanto depende o resultado da superfície e da época?}{INCERTEZAS SISTEMÁTICAS}{
+\figx{atividade}{7}{O erro é calculado em graus que ficaram fora do ajuste. A ordenação muda quando corrigimos a superfície e mantém-se nas três leis. À direita, fluxo diário ajustado a 1 UA, às 20~UTC, de Natural Resources Canada. A faixa assinala os quatro dias excluídos do GOLF.}}
+\head{9.1\quad Três leis, os mesmos dipolos}
+Se uma lei favorecer M1 apenas por ter mais parâmetros, a vantagem pode perder-se na previsão. Repetimos a secção 7 com o termo cúbico isolado, $a_3x^3/I$, e com $a x^{4{,}9}$, inspirado em Kjeldsen et al. (2008). Nesta última variante fixámos a escala de densidade em um e ajustámos só a amplitude. Mantivemos os mesmos 14 dipolos de Sol calmo e os mesmos pesos.
+
+Para testar a escolha da lei antes de usar o GOLF, retirámos um dipolo de cada vez e previmos a sua frequência com os outros treze. A tabela compara esse erro com o da transferência para os outros graus.
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Dipolo omitido}&\multicolumn{2}{c}{GOLF, 27 modos}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Lei & M1 & M2 & M1 & M2\\\midrule
+Dois termos &0,209&1,092&0,212&0,662\\
+Cúbica &0,306&2,330&0,330&2,269\\
+Potência &0,502&2,371&0,469&2,265\\\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 9}{Erros RMS em \uHz{}. As duas leis de um parâmetro pioram a previsão direta de M2 nos modos reservados.}
+
+O intervalo entre prescrições mede sensibilidade sistemática. Em M1 a largura é 0,257~\uHz{} e em M2 chega a 1,606~\uHz{}. O excesso na separação média radial varia entre 0,086 e 0,190~\uHz{} em M1 e entre 0,244 e 0,494 em M2. Só a forma de dois termos acomoda bem os dipolos dos dois modelos em relação às alternativas.
+
+\head{9.2\quad Quanto pesa o ruído?}
+Reajustámos as leis em 300 realizações dos centros GOLF, perturbando os dipolos BiSON com erros gaussianos independentes segundo o catálogo. Cada par de modelos recebeu as mesmas perturbações. Com dois termos, os percentis 16 e 84 da diferença de RMS entre M2 e M1 foram 0,416 e 0,449~\uHz{}. O sinal manteve-se em todas as realizações. Esta dispersão é condicional ao modelo espectral e às covariâncias assumidas.
+\newpage
+\head{9.3\quad O BiSON à atividade do GOLF}
+O catálogo BiSON cobre 8640 dias de 1985 a 2008. Broomhall et al. (2009) publicaram o ajuste original e dois conjuntos corrigidos para diferentes níveis de atividade. Usámos o fluxo rádio a 10,7~cm como indicador. Uma unidade de fluxo solar (sfu) corresponde a $10^{-22}\,\mathrm{W\,m^{-2}\,Hz^{-1}}$. Nos 179 dias úteis de 1996, a média foi 71,99~sfu. Para cada modo interpolámos
+\[
+ \nu(F)=\nu_{64}+\frac{F-64}{118-64}(\nu_{118}-\nu_{64}).
+\]
+Isto estima o efeito médio da atividade com a relação publicada. As três listas partilham a mesma série longa.
+\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+BiSON & RMS 36 & \med{} & RMS 27, M1\\\midrule
+Original &0,201&134,360&0,256\\
+64 sfu &0,143&134,346&0,212\\
+71,99 sfu &0,148&134,349&0,215\\
+118 sfu &0,219&134,365&0,267\\\bottomrule
+\end{tabular*}\tend
+\capx{Tabela 10}{Em \uHz{}, diferença direta dos 36 centros face ao GOLF, separação radial BiSON e erro de M1 após reajustar os dois termos aos dipolos de cada lista.}
+
+Ao passar de 64 para 71,99~sfu, os centros mudam 0,021~\uHz{} RMS. A distância ao GOLF aumenta ligeiramente. Usar o fluxo sem correção orbital dá 70,45~sfu e um RMS de 0,147~\uHz{}. A atividade estimada não explica a diferença residual. A duração, a janela e o ajuste dos picos também diferem entre instrumentos.
+
+\head{9.4\quad Duas janelas de atividade semelhante}
+Dividimos o GOLF em dois blocos de 91 dias, de 11 de abril a 10 de julho e de 12 de julho a 10 de outubro. Aplicámos o corte de setembro e outro na mesma posição em junho. Repetimos a transformada e o ajuste dos 36 centros com 87 dias úteis por bloco.
+
+As médias foram 72,00 e 71,96~sfu. A interpolação prevê uma alteração RMS de 0,00011~\uHz{}. Medimos 0,253~\uHz{} em C1–PM2 e entre 0,253 e 0,263~\uHz{} nas quatro séries. Estas janelas mostram a variabilidade da medição a atividade quase constante. O contraste é insuficiente para medir a resposta ao ciclo solar.

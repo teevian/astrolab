@@ -1,0 +1,54 @@
+&constants
+/
+&model
+  model_type = 'EVOL'
+  file = 'solar.mesa'
+  file_format = 'MESA'
+/
+&mode
+  l = 0
+  m = 0
+/
+&mode
+  l = 1
+  m = 0
+/
+&mode
+  l = 2
+  m = 0
+/
+&mode
+  l = 3
+  m = 0
+/
+&osc
+  outer_bound = 'JCD'
+/
+&num
+  diff_scheme = 'COLLOC_GL6'
+/
+&scan
+  grid_type = 'LINEAR'
+  freq_min = 1000
+  freq_max = 5000
+  freq_min_units = 'UHZ'
+  freq_max_units = 'UHZ'
+  n_freq = 500
+/
+&rot
+  coriolis_method = 'NULL'
+  Omega_rot_source = 'MODEL'
+/
+&grid
+  w_osc = 5.
+  w_exp = 1.
+/
+&ad_output
+  summary_file = 'freqs_summary.txt'
+  summary_file_format = 'TXT'
+  summary_item_list = 'l,m,n_pg,n_p,n_g,freq,dfreq_rot,beta'
+  freq_units = 'UHZ'
+  freq_frame = 'INERTIAL'
+/
+&nad_output
+/

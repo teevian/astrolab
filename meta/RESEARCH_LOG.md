@@ -6551,3 +6551,4093 @@ As entradas retrospetivas reconstituem trabalhos anteriores a partir dos ficheir
 - `exp/runs/ensaio-20261217/resultados/incertezas.csv` — SHA-256 `4573cc5f405b14641464466c0c7f5dbd66b73c71486234fdbe5a4b9d3c19fb6f`
 
 - `exp/runs/ensaio-20261217/resultados/rotation_malha.csv` — SHA-256 `572a62a57757cf556f4cac9a957ef865c88f36d1073efe5470fbacc9749f2888`
+
+## AST-20261217T152719-9c5de2 — Regressão GOLF com versões Python diferentes
+
+**Registo:** 2026-12-17T15:27:19+00:00 · **Tipo:** software · **Estado:** failed
+
+**Motivo:** Testar a nova instalação sem alterar a referência.
+
+**Método e parâmetros:** Python 3.14, NumPy 2.4.4 e SciPy 1.17.1. Comando verify e a tolerância original.
+
+**Resultado e limitações:** 16 de 109 parâmetros ultrapassaram 1e-5 no primeiro ajuste. Desvio máximo de 4,88e-5 no vetor. Ambiente descartado para ciência e preservado separadamente.
+
+**Impacto no artigo:** A discrepância do otimizador impede usar este ensaio como reprodução.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/verificacao-20261217/python.txt` — SHA-256 `56a46b7400c41f98e98624792e95cb8b11fa5b48e41d0e2534ab1f479cabaa68`
+
+- `exp/runs/verificacao-20261217/verify.log` — SHA-256 `67659abbf35c22df49bd7e1823d9468560a72a63d9c65c0f765016f16d8277cf`
+
+- `exp/observations/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+## AST-20261217T152719-39a18c — Instalação local do SDK ARM e ambiente Python de referência
+
+**Registo:** 2026-12-17T15:27:19+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Reproduzir os cálculos após a transferência dos dados para outro Mac.
+
+**Método e parâmetros:** Pacote de Zenodo 20598224 com MD5 2e72f36face25328bfc5d8c11cfdd662 confirmado. pkgutil assinalou assinatura inválida. Extração local sem executar os scripts de instalação do pacote. Compilação de teste com gfortran 15.2.0. Python 3.9.6, NumPy 2.0.2, SciPy 1.13.1 e Matplotlib 3.9.4.
+
+**Resultado e limitações:** O teste verify original terminou com sucesso sem alterar tolerâncias. O SDK local tem prioridade na ausência de ASTROLAB_SDK_DIR. MESA ainda por compilar.
+
+**Impacto no artigo:** Mantêm-se os critérios da campanha original. Ainda sem nova evolução.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/mesa-env.before.sh` — SHA-256 `25fcda52276f9b4969536c2d8c39b3823576056f88b35771c91c2eda4148026e`
+
+- `exp/mesa-env.sh` — SHA-256 `2d2c12b79947cecd5e8280bb0e71feead8b59d2c9530613a9fb0c569b25ac47d`
+
+- `.local/mesasdk/bin/mesasdk_init.sh` — SHA-256 `1096a67389b8370234af18f1957973f9cd51b702bbb748d5daafb3f7c1fd4ce8`
+
+- `/Users/teevian/Downloads/mesasdk-aarch64-macos-26.6.1.pkg` — SHA-256 `dbd3a528fc4cab4bfd99973c938e19956071b691da73d5f9fbf8dfe0afa0140a`
+
+- `exp/requirements.txt` — SHA-256 `0a31b176702a608b08dba03874b636bc63c494dd51840ece77ad7e070629bd31`
+
+- `exp/runs/verificacao-20261217/versions.txt` — SHA-256 `3a012124f6b6178834c28160bbd1328cf81e5a67bc8dfd05461a0ea93caf40af`
+
+- `exp/runs/verificacao-20261217/verify39.log` — SHA-256 `936eed18e2a84e7740efd972c179eaa95cc48c776f9e75bbabd99c1814c7b3a3`
+
+- `exp/study/SHA256SUMS` — SHA-256 `56e3db6fa0ce7e1696b245a04f65b0409eb3cc9ecd42a136108dd5d767dd3077`
+
+## AST-20261217T152859-f1fbb7 — Nova campanha independente de M1 a M4 neste Mac
+
+**Registo:** 2026-12-17T15:28:59+00:00 · **Tipo:** method · **Estado:** planned
+
+**Motivo:** Reproduzir os quatro cálculos pedidos e completar os testes de resolução que ficaram incompletos.
+
+**Método e parâmetros:** Construir os motores de estrutura e rotação. Duas threads por modelo de base. Controlos individuais com uma thread, malha 0,70 ou 0,55 e teto temporal 50 ou 12,5 Myr. GOLF recalculado em pasta separada.
+
+**Resultado e limitações:** Configurados os caminhos de saída exclusivos. Nenhuma evolução nova concluída nesta fase.
+
+**Impacto no artigo:** Verificar a estabilidade das comparações dentro de cada par. Variação entre duas resoluções não prova convergência.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/campaign.py` — SHA-256 `ea2a6f57cee87e3d5deacb2783a711e1b1f22b260c08b83f46ca18ce14d352ea`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/models/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/models/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/models/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/models/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/models/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/models/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/models/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/engine/precursor/solar.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+## AST-20261217T153253-d610e6 — Astrolab · golf
+
+**Registo:** 2026-12-17T15:32:53+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Verificar ou reproduzir o estudo consolidado.
+
+**Método e parâmetros:** golf em exp/runs/golf-t2yv3pt9
+
+**Resultado e limitações:** Execução concluída em diretório novo.
+
+**Impacto no artigo:** A referência do artigo mantém-se congelada até revisão.
+
+**Ficheiros no momento do registo:**
+
+- `exp/study/SHA256SUMS` — SHA-256 `56e3db6fa0ce7e1696b245a04f65b0409eb3cc9ecd42a136108dd5d767dd3077`
+
+- `exp/analysis/acoustic.py` — SHA-256 `7ca12a157baa23c29d0dc0ca61c829dc3c05de7e6adffffd4b00159369970db0`
+
+- `exp/analysis/article_check.py` — SHA-256 `72218e83b44fa7de4092136dcdf202356e58e9ae9b72478bd61c95e79340d302`
+
+- `exp/analysis/article_figures.py` — SHA-256 `da0a6e0e5cea8ccdc8716699a53975fbab90157b5d02f8a8d8e7331b0997a9e3`
+
+- `exp/analysis/calibration.py` — SHA-256 `d06543d8d5ed690ff4d5f84770d7f44be1701211aed7d27e0226adf71dc2cd47`
+
+- `exp/analysis/compare_solar.py` — SHA-256 `9e0f0ea49ef11bc71d816a852089058ca71b22541c107f79e0845cf604bad19e`
+
+- `exp/analysis/diagnostics.py` — SHA-256 `8709796f789a6f297eec501a533dd4e73c971af3420a97a8921c012cdef56cee`
+
+- `exp/analysis/golf.py` — SHA-256 `32cebe5b97c329b25dc60be8e37b27515d0bbe477754f89dc5d972625dafcf6e`
+
+- `exp/analysis/inject.py` — SHA-256 `bf2e66179ce02499db45c6196300f50f441afedab4aa157cd38d17534bf257eb`
+
+- `exp/analysis/manifest.py` — SHA-256 `0fb89f614a49cb0ce162bb70978ac4fce67a96ebaec95669f4daf8ed75c7a342`
+
+- `exp/analysis/observations.py` — SHA-256 `59a0ea3dcd5ca9455df6979f42858c24de4452ab06414e60909e423b324cda5d`
+
+- `exp/analysis/paths.py` — SHA-256 `eddb5c5d16507dabe5b1863ec6220077f41fef071fe26443b1cc197a49aa26bd`
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/golf-t2yv3pt9/obs/common.csv` — SHA-256 `5e9a2519af8b4627d8b9d3f94f0099851febdb23ac65b3164e80b205aaa33394`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `exp/runs/golf-t2yv3pt9/obs/days.csv` — SHA-256 `998d7cafa054a9557fc837b770700b0c05dd3f4c8f8e4c5640f8d8235fcf3e01`
+
+- `exp/runs/golf-t2yv3pt9/obs/audit.csv` — SHA-256 `6cb85c9cebbb637b00007092e6080243ef839a379066ec21470823b0d5c974de`
+
+- `exp/runs/golf-t2yv3pt9/obs/fits.csv` — SHA-256 `77147cc5ba61705d9fbed973348d10301d7c3d0ed79143db9b65076eb94514d4`
+
+- `exp/runs/golf-t2yv3pt9/obs/catalog.csv` — SHA-256 `cdab824a89c7d6753ae27b0bb45726799d5511113b58fbb6f04cb19e2cebde93`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc.csv` — SHA-256 `750090a5d56612000ec2084b6fa56565c15dfd86a3ee71294b3cedfe3ee20bfb`
+
+## AST-20261217T153335-708eb9 — GOLF · autocorrelação, exclusões, larguras e graus
+
+**Registo:** 2026-12-17T15:33:35+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Testar a robustez das medições e da identificação da rotação.
+
+**Método e parâmetros:** GOLF C1–PM2, catálogos novos. FFT, 43 cortes, covariância de 300 recuperações, autocorrelação 2–3,5 mHz; 150 simulações com taxa única de 400 nHz.
+
+**Resultado e limitações:** Testes terminados. As ordenadas de potência são correlacionadas pela janela e as contagens condicionais ao modelo de picos.
+
+**Impacto no artigo:** Separar seleção de canal, medição dos centros, erro estatístico e sensibilidade às larguras.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/observation.py` — SHA-256 `95cf1cbd889df40f732469409c8aec6fe8a2f8f93fa1cac7c412f1b59f629898`
+
+- `exp/analysis/hipoteses/rotation.py` — SHA-256 `d3bfac0c51e179b71fd632300573f49bc4b8fbe060c36d871fd63090bef5329d`
+
+- `exp/analysis/golf.py` — SHA-256 `32cebe5b97c329b25dc60be8e37b27515d0bbe477754f89dc5d972625dafcf6e`
+
+- `exp/runs/golf-t2yv3pt9/obs/audit.csv` — SHA-256 `6cb85c9cebbb637b00007092e6080243ef839a379066ec21470823b0d5c974de`
+
+- `exp/runs/golf-t2yv3pt9/obs/catalog.csv` — SHA-256 `cdab824a89c7d6753ae27b0bb45726799d5511113b58fbb6f04cb19e2cebde93`
+
+- `exp/runs/golf-t2yv3pt9/obs/common.csv` — SHA-256 `5e9a2519af8b4627d8b9d3f94f0099851febdb23ac65b3164e80b205aaa33394`
+
+- `exp/runs/golf-t2yv3pt9/obs/days.csv` — SHA-256 `998d7cafa054a9557fc837b770700b0c05dd3f4c8f8e4c5640f8d8235fcf3e01`
+
+- `exp/runs/golf-t2yv3pt9/obs/fits.csv` — SHA-256 `77147cc5ba61705d9fbed973348d10301d7c3d0ed79143db9b65076eb94514d4`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc.csv` — SHA-256 `750090a5d56612000ec2084b6fa56565c15dfd86a3ee71294b3cedfe3ee20bfb`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/golf-t2yv3pt9/obs/primary.npz` — SHA-256 `75666614bf55a5becae42617fb7aa3d19f45357ba8ba697e144f9f2d9222e4f5`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib1_pm1_960411_961010.dat` — SHA-256 `158e6f05bf3802d4d557a38132d11372617cd89e6a5e384d3357192879b1a3e2`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib1_pm2_960411_961010.dat` — SHA-256 `9299fe4f4c8a807c4df46f5d53f48134e994f04deff1b0564d28ea76496e2d1a`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib2_pm1_960411_961010.dat` — SHA-256 `25e50587a05841be14cc08cdb9f030dbb560f16eb59bfa94be42444f9065e58a`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib2_pm2_960411_961010.dat` — SHA-256 `77a488feafd10178a92bfb25c13af009dd4ce402828210be173cb0e627c75ec6`
+
+- `exp/runs/verificacao-20261217/resultados/mascaras.csv` — SHA-256 `d8bdba77bba45c97cd0e8f1cb7711bd76a65fd83fd33eb71f5603ad37986e447`
+
+- `exp/runs/verificacao-20261217/resultados/correlation.csv` — SHA-256 `3ce6e59aef446655c6b74142c96be55ec98b2d3cee521646c56f4f570add04c8`
+
+- `exp/runs/verificacao-20261217/resultados/covariance.csv` — SHA-256 `664616796b1b6647ae73b98364b8bf20a9e6b55bb3cba92385518ddab02d0961`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos.csv` — SHA-256 `5f27309592fccc350e2356918815523c9c80c9d3b3b3d8d1bf13dfb77f3a2bfe`
+
+- `exp/runs/verificacao-20261217/resultados/acf.csv` — SHA-256 `4d4e635f88b4efb666f9892feb48f529cf1f3474ac8c8edbee9311aa1000d679`
+
+- `exp/runs/verificacao-20261217/resultados/picos_acf.csv` — SHA-256 `5eecec279f78893b60dfa4971b56a93bc54b895a212dffe0cc0443ba86d25973`
+
+- `exp/runs/verificacao-20261217/resultados/larguras.csv` — SHA-256 `adb374fc09c8ead87988302bb6c70024b3c1be0429d6f25a83f27ec8514205d2`
+
+- `exp/runs/verificacao-20261217/resultados/graus.csv` — SHA-256 `6ba48717b1e30fc7ab35251322571871a929f01b55845b64b92129ea23e12705`
+
+## AST-20261217T153336-073771 — Preparação do caderno e dos testes complementares
+
+**Registo:** 2026-12-17T15:33:36+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Tornar reproduzível o livro de hipóteses, incorporar as páginas 10 a 27 e testar a identificação a três perfis e o efeito nos oito intervalos.
+
+**Método e parâmetros:** Ligar o módulo more ao gerador, duas colunas para física e método, português e classe de 10 pontos com corpo explícito. Usar o SDK extraído no projeto no instalador. Acrescentar extended.py e validation.py.
+
+**Resultado e limitações:** Prova preliminar de 27 páginas compilada por Tectonic sobre a campanha anterior. As páginas de resolução e os novos testes estão preparados. Resultados da repetição por verificar.
+
+**Impacto no artigo:** Caderno independente do artigo principal. A prova de paginação não é uma nova simulação.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/book.before.py` — SHA-256 `c6cc9f2bf989cff3970c3d6ced47ffbef392dd57f4b2e48d175a42dba6d363b7`
+
+- `exp/runs/verificacao-20261217/make_book.before.py` — SHA-256 `345510fbfab046e087b5b6b321a1f057d9a0743187d281b4c15aec40e292e524`
+
+- `exp/runs/verificacao-20261217/mesa-env.before.sh` — SHA-256 `25fcda52276f9b4969536c2d8c39b3823576056f88b35771c91c2eda4148026e`
+
+- `exp/runs/verificacao-20261217/more.before.py` — SHA-256 `7bed65da5aa5c8e55e678494b662024d6fd635da5427ad565d4d55a546a81cef`
+
+- `exp/runs/verificacao-20261217/setup-mesa.before.sh` — SHA-256 `2a94b583c15056caafe339b52df2c5dc7989d268b8be7738a17dcfc7fe8ae1c2`
+
+- `exp/runs/verificacao-20261217/observed.py` — SHA-256 `87057093334bcf40275dfef65e03be45a91d8e49bd196abea40002b5301ff324`
+
+- `exp/runs/verificacao-20261217/structure.py` — SHA-256 `76b7b474cd890ab2047208e0566ae6394f219835e563dde4c7d1cfd2f72a969c`
+
+- `exp/scripts/setup-mesa.sh` — SHA-256 `0460ee6092b08a11a944be1a2c6b6cd8b0c9aec1de66ce1957b810592eb411a3`
+
+- `exp/analysis/hipoteses/more.py` — SHA-256 `7f619d4b7f4d3522b3ea98553f9d89e759248e2ae42d5813b9542800486fea68`
+
+- `exp/analysis/hipoteses/make_book.py` — SHA-256 `46ff14fee596780067827e9ed46e55c312536419e2678010bae24c4835316c87`
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `96995d9a679eb905fa07038e9568e77cadbd32cbacd2847151e42bbaed832b59`
+
+- `exp/analysis/hipoteses/structure.py` — SHA-256 `1e4e5aa8ffd375b30e5b07ccac3a43b29168e3df963bd2897493ea2ee92e5617`
+
+- `exp/analysis/hipoteses/observed.py` — SHA-256 `25a900f967a7c5951c99162405819a73895167b2fb91e04eed3a98aa5e259273`
+
+- `exp/analysis/hipoteses/extended.py` — SHA-256 `10a9a561187699d3696e9d681350c55c4b5a2d310216259f42af906f484fbd77`
+
+- `exp/analysis/hipoteses/validation.py` — SHA-256 `f4cd4c93d40861451786f92a745ddc2b5222e1af07c04690f6c92c81625cc331`
+
+- `exp/analysis/hipoteses/equations.py` — SHA-256 `083e83d07355faed0f165f6d4c2b26907b42049c140e897e7cfae64e2668eb75`
+
+- `exp/runs/ensaio-20261217/qa-DdP3/book/indice.csv` — SHA-256 `b9a5dd703f02ecd95d27698db71c419e5a173270478401a4e4b2a26bb47ce93d`
+
+- `meta/report/main.tex` — SHA-256 `cc95e7802386e4355e4096737419f655efe2420672dbf4b60527b009b95a37e2`
+
+## AST-20261217T153439-b29c44 — Critérios para aceitar os perfis e espectros do caderno
+
+**Registo:** 2026-12-17T15:34:39+00:00 · **Tipo:** method · **Estado:** planned
+
+**Motivo:** Impedir que uma execução parcial seja incluída e verificar se os cálculos transferidos são reprodutíveis.
+
+**Método e parâmetros:** Verificação das 12 variantes, idades finais, massas, históricos e modos únicos, precursor, hashes GOLF e entradas alteradas. Limite de 1e-6 microHz na comparação dos catálogos de base com a campanha anterior.
+
+**Resultado e limitações:** Rotina de auditoria preparada. Aplicação pendente das execuções.
+
+**Impacto no artigo:** Associar as grandezas publicadas à sua execução exata.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/audit_run.py` — SHA-256 `7444e81758bab62056cd3a5b2986c3ce91a46ebfdd47979c619201602996c363`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/runs/ensaio-20261217/inputs.json` — SHA-256 `231d806fabb5fca64b5a400d01e69f07a9e408c2607402ded225fc42533d762d`
+
+- `exp/runs/verificacao-20261217/versions.txt` — SHA-256 `3a012124f6b6178834c28160bbd1328cf81e5a67bc8dfd05461a0ea93caf40af`
+
+## AST-20261217T154425-803acb — MESA r24.08.1 e GYRE 7.2.1 compilados localmente
+
+**Registo:** 2026-12-17T15:44:25+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Instalar as versões do estudo e permitir novas evoluções.
+
+**Método e parâmetros:** Descarga do arquivo oficial Zenodo 13353788. MD5 75418c76ad48783cdb8a2cfdc8be020f confirmado. SDK ARM 26.6.1 local. Instalação MESA com OMP_NUM_THREADS=5 e testes ativos, seguida de make -j4 install FRONTENDS=yes TOOLS=no IFACES=yes no GYRE.
+
+**Resultado e limitações:** Instalador confirmou sucesso. Executável GYRE criado. O lançador encontra ambos. Avisos de rpath duplicado e limitação de sysctl no ambiente. Não se alterou a instalação global.
+
+**Impacto no artigo:** Versões Fortran mantidas. Apenas os novos registos de evolução comprovam o funcionamento com as quatro configurações.
+
+**Ficheiros no momento do registo:**
+
+- `/Users/teevian/Downloads/mesa-24.08.1.zip` — SHA-256 `bd4a18c6f166c33de093f123960cc9805caf3ac23878cebfaba8baedda6818d6`
+
+- `exp/.local/mesa-24.08.1/data/version_number` — SHA-256 `402c72c799259553d1ec81ee0cbfc64b28e1d176e7bc22bbd8409dcb07796aea`
+
+- `exp/.local/mesa-24.08.1/install` — SHA-256 `d1f71854dbe41c0441e27a5b86f68140f1987c30f325e9b790ec80db9f4db6c0`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre-7.2.1.tar.gz` — SHA-256 `2d7c1742c662cf47e640edae588857b1835262b87101bc9e6333e38085816573`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/runs/verificacao-20261217/mesa-install.log` — SHA-256 `7e5a6767c1b1b3ce75b5279e7ff42ae19e17d94f006fce94f36d575345d46fb4`
+
+- `exp/runs/verificacao-20261217/gyre-install.log` — SHA-256 `f60a9c1755c973b73c775b0a5b5cc548229352bec7ed1ee885f11dfb39225c0f`
+
+- `exp/mesa-env.sh` — SHA-256 `2d2c12b79947cecd5e8280bb0e71feead8b59d2c9530613a9fb0c569b25ac47d`
+
+## AST-20261217T160104-b4bb4c — M3 · repetição MESA e GYRE
+
+**Registo:** 2026-12-17T16:01:04+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Repetir a evolução na instalação local e testar a identidade dos modos.
+
+**Método e parâmetros:** Parâmetros calibrados em exp/models. Duas threads por evolução. M3 e M4 retomam o mesmo precursor. Comparar ordens, graus e valores dos catálogos com study.simulate.
+
+**Resultado e limitações:** completed em 1012.5 s. Sem nova calibração. Pasta runs/verificacao-20261217/base/M3.
+
+**Impacto no artigo:** A análise quantitativa usa apenas modelos que passam o controlo de idade, massa e catálogo.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/campaign.py` — SHA-256 `ea2a6f57cee87e3d5deacb2783a711e1b1f22b260c08b83f46ca18ce14d352ea`
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/runs/verificacao-20261217/base/rotation/star` — SHA-256 `2c6eadcda50be11602eecddcc75603d308419e3cbbdf2ae7cb8a24c2ff36080f`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/runs/verificacao-20261217/base/rotation/build.log` — SHA-256 `b6aea0ecaa10584e6a9883bc9b4bf9a6b4bbec8dc512cf2c60c729ea726fb5d3`
+
+- `exp/runs/verificacao-20261217/base/rotation/src/run.f90` — SHA-256 `d8b483c547cc56c5017fc60c10341c02e4ffa9b4942dc88175fb5968d2a2fe45`
+
+- `exp/runs/verificacao-20261217/base/rotation/src/run_star_extras.f90` — SHA-256 `21928ab29ba748ce3b0c2a3418fea3b60faf05b40f1db23add1f403213f880cf`
+
+- `exp/runs/verificacao-20261217/base/rotation/make/makefile` — SHA-256 `29ed80223a674f99a2c8198f5d945b87942ff0bd6a874312d41318984705dd31`
+
+- `exp/models/M3/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/models/M3/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/models/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/models/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/models/M3/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/models/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mod` — SHA-256 `105bc2c5f85a618bbff6ef47ef613d3836129d98074e1772a78823be374cb2d1`
+
+- `exp/runs/verificacao-20261217/base/M3/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/runs/verificacao-20261217/base/M3/run.log` — SHA-256 `f6d73f2d3e7ea364e6ff8afe8b018a096e960fbd2965aecb70fca17ad04c5a56`
+
+- `exp/runs/verificacao-20261217/base/M3/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/runs/verificacao-20261217/base/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.profile` — SHA-256 `b4910bdf75e50a04bf234dae506c54c38ce571d33097fd0ff28fba8609823dcb`
+
+- `exp/runs/verificacao-20261217/base/M3/gyre.log` — SHA-256 `658a034c0d330b9ca6e8ddc9bc3784bebdd1821b67f0dda2f5bf24938e47e948`
+
+- `exp/runs/verificacao-20261217/base/M3/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/base/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M3/LOGS/history.data` — SHA-256 `9791de6a65273a61fb9965d188b36de8ff3b329d981563a38e3aa0670d32ea55`
+
+## AST-20261217T160105-07f9c5 — M4 · repetição MESA e GYRE
+
+**Registo:** 2026-12-17T16:01:05+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Repetir a evolução na instalação local e testar a identidade dos modos.
+
+**Método e parâmetros:** Parâmetros calibrados em exp/models. Duas threads por evolução. M3 e M4 retomam o mesmo precursor. Comparar ordens, graus e valores dos catálogos com study.simulate.
+
+**Resultado e limitações:** completed em 1013.8 s. Sem nova calibração. Pasta runs/verificacao-20261217/base/M4.
+
+**Impacto no artigo:** A análise quantitativa usa apenas modelos que passam o controlo de idade, massa e catálogo.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/campaign.py` — SHA-256 `ea2a6f57cee87e3d5deacb2783a711e1b1f22b260c08b83f46ca18ce14d352ea`
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/runs/verificacao-20261217/base/rotation/star` — SHA-256 `2c6eadcda50be11602eecddcc75603d308419e3cbbdf2ae7cb8a24c2ff36080f`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/runs/verificacao-20261217/base/rotation/build.log` — SHA-256 `b6aea0ecaa10584e6a9883bc9b4bf9a6b4bbec8dc512cf2c60c729ea726fb5d3`
+
+- `exp/runs/verificacao-20261217/base/rotation/src/run.f90` — SHA-256 `d8b483c547cc56c5017fc60c10341c02e4ffa9b4942dc88175fb5968d2a2fe45`
+
+- `exp/runs/verificacao-20261217/base/rotation/src/run_star_extras.f90` — SHA-256 `21928ab29ba748ce3b0c2a3418fea3b60faf05b40f1db23add1f403213f880cf`
+
+- `exp/runs/verificacao-20261217/base/rotation/make/makefile` — SHA-256 `29ed80223a674f99a2c8198f5d945b87942ff0bd6a874312d41318984705dd31`
+
+- `exp/models/M4/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/models/M4/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/models/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/models/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/models/M4/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/models/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mod` — SHA-256 `fe92cef85e7cf386e4311621bfb4ea2f7612200356ac8a6995036733a254d2df`
+
+- `exp/runs/verificacao-20261217/base/M4/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/runs/verificacao-20261217/base/M4/run.log` — SHA-256 `c83164fc98a673076dc7de95613b1673b293da50f02e08ecfef01e04676ff249`
+
+- `exp/runs/verificacao-20261217/base/M4/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/runs/verificacao-20261217/base/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.profile` — SHA-256 `708af53db78faabfd55e8ec29f02d75660bb73d001a1ca3e81e6da9e52a28fdd`
+
+- `exp/runs/verificacao-20261217/base/M4/gyre.log` — SHA-256 `4c0ae7c5c0495728fdfe52b0460e6aa203172ba8bf78086030ad34d89d6999ce`
+
+- `exp/runs/verificacao-20261217/base/M4/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/base/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M4/LOGS/history.data` — SHA-256 `94dd79d7aa6625b125f8a7209f0268fd1d83577692530ce62e7595c6df843e3e`
+
+## AST-20261217T160246-459e85 — GYRE · M4 · modos p e g
+
+**Registo:** 2026-12-17T16:02:46+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Comparar grelhas, inércias e modos de gravidade em estruturas atuais.
+
+**Método e parâmetros:** Banda p de 1550 a 4100 microHz com 1000 pontos. Banda g dipolar de 25 a 110 microHz em grelha inversa. M1 também com rotação imposta uniforme e com degrau a 0,08 R.
+
+**Resultado e limitações:** Catálogos completos nas ordens selecionadas. O desdobramento é perturbativo. A perturbação em M1 não altera o equilíbrio.
+
+**Impacto no artigo:** As frequências g são previsões, sem identificação observacional.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/spectra.py` — SHA-256 `40ae67bc6c23e29a2df9ae0e4ac8181c9641e0c5196c67f86620773db272fe84`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/runs/verificacao-20261217/base/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/controls/core/pNrigid/gyre.in` — SHA-256 `df5c27402b6967782d43d1521585e671c7aa496ddb918b60382e5961003d7a1b`
+
+- `exp/controls/core/gNrigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/freqs_summary.txt` — SHA-256 `1948e7bba1e3849799b682b1671bf1ca2eb898b6742e1b33b874f52849904bc2`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/gyre.log` — SHA-256 `adb7b5f6d5f580cbe5eeefc87281d9632e0a97b9408813fb80c9f6ddb131c7f4`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/freqs_summary.txt` — SHA-256 `e1a560add5a2cbc7eb5cfc6a60ed989c0cbaf8cd3ab25d281942215c34db7f38`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/gyre.in` — SHA-256 `851b12987f24b8e8e80c2bfb7a1e84e55ebe052afbb4e5a2f1c1ab793680049f`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/gyre.log` — SHA-256 `31297a8dbe824462ae649619a408110612b1102d9d669ef695c889801e0bbfb3`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+## AST-20261217T160247-33e3bd — GYRE · M3 · modos p e g
+
+**Registo:** 2026-12-17T16:02:47+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Comparar grelhas, inércias e modos de gravidade em estruturas atuais.
+
+**Método e parâmetros:** Banda p de 1550 a 4100 microHz com 1000 pontos. Banda g dipolar de 25 a 110 microHz em grelha inversa. M1 também com rotação imposta uniforme e com degrau a 0,08 R.
+
+**Resultado e limitações:** Catálogos completos nas ordens selecionadas. O desdobramento é perturbativo. A perturbação em M1 não altera o equilíbrio.
+
+**Impacto no artigo:** As frequências g são previsões, sem identificação observacional.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/spectra.py` — SHA-256 `40ae67bc6c23e29a2df9ae0e4ac8181c9641e0c5196c67f86620773db272fe84`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/runs/verificacao-20261217/base/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/controls/core/pNrigid/gyre.in` — SHA-256 `df5c27402b6967782d43d1521585e671c7aa496ddb918b60382e5961003d7a1b`
+
+- `exp/controls/core/gNrigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/freqs_summary.txt` — SHA-256 `4e03540f227eaab686cf2b1988e6db0e70f52724b970725a598ecd6190479cdd`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/gyre.log` — SHA-256 `02dfd8d1af6531d5e425e4a11cb96215e6ed78959aef9b9d6e83d9dfc6ab3ce9`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/freqs_summary.txt` — SHA-256 `ab7f73f5136482a870f8b289b6674a9679958d2d8703badaa77a5b48f95fc726`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/gyre.in` — SHA-256 `851b12987f24b8e8e80c2bfb7a1e84e55ebe052afbb4e5a2f1c1ab793680049f`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/gyre.log` — SHA-256 `a52acb76fd44593310f672918bd8202d21f79dc858132e5ba2468f66bce832f3`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+## AST-20261217T160459-77e559 — Desdobramento com amplitude livre · base
+
+**Registo:** 2026-12-17T16:04:59+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Distinguir a taxa média da forma prevista por M3 e M4.
+
+**Método e parâmetros:** Otimização do espectro em 18 pares e 27 modos não radiais com componentes fixas ou fator de escala sideral positivo. Na referência, 100 pares de injeções com a mesma realização de ruído por par, máscara de quatro dias, 2 hipóteses por perfil.
+
+**Resultado e limitações:** Ajustes terminados. Os testes de recuperação são condicionais ao modelo simétrico de picos. Não equivalem a observações independentes.
+
+**Impacto no artigo:** A comparação física com parâmetros fixos é distinta de ajustar posteriormente a amplitude.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/rotation.py` — SHA-256 `d3bfac0c51e179b71fd632300573f49bc4b8fbe060c36d871fd63090bef5329d`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/golf-t2yv3pt9/obs/primary.npz` — SHA-256 `75666614bf55a5becae42617fb7aa3d19f45357ba8ba697e144f9f2d9222e4f5`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_base.csv` — SHA-256 `dd923cd80f9cf126416de7a8493bd0146f6f3cfceb4b1c0f7fbe492d0f509ac8`
+
+- `exp/runs/verificacao-20261217/resultados/injections.csv` — SHA-256 `c811895f8b584f8796cfa817a2613e2310eee7869af45193a721b1ca40181e32`
+
+## AST-20261217T160555-86ff98 — M1 · repetição MESA e GYRE
+
+**Registo:** 2026-12-17T16:05:55+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Repetir a evolução na instalação local e testar a identidade dos modos.
+
+**Método e parâmetros:** Parâmetros calibrados em exp/models. Duas threads por evolução. M3 e M4 retomam o mesmo precursor. Comparar ordens, graus e valores dos catálogos com study.simulate.
+
+**Resultado e limitações:** completed em 1303.9 s. Sem nova calibração. Pasta runs/verificacao-20261217/base/M1.
+
+**Impacto no artigo:** A análise quantitativa usa apenas modelos que passam o controlo de idade, massa e catálogo.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/campaign.py` — SHA-256 `ea2a6f57cee87e3d5deacb2783a711e1b1f22b260c08b83f46ca18ce14d352ea`
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/runs/verificacao-20261217/base/structure/build.log` — SHA-256 `b6aea0ecaa10584e6a9883bc9b4bf9a6b4bbec8dc512cf2c60c729ea726fb5d3`
+
+- `exp/runs/verificacao-20261217/base/structure/src/run.f90` — SHA-256 `d8b483c547cc56c5017fc60c10341c02e4ffa9b4942dc88175fb5968d2a2fe45`
+
+- `exp/runs/verificacao-20261217/base/structure/src/run_star_extras.f90` — SHA-256 `e57dcd4ba55ac0c52722614bbfdc6848fe5f05426f60251e42d892c0df5c2583`
+
+- `exp/runs/verificacao-20261217/base/structure/make/makefile` — SHA-256 `23f0b6d245a3f23eca560175d70a9280e9235ad0b8c9d54d3483bcca3954bcfe`
+
+- `exp/models/M1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/models/M1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/models/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/models/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/models/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mod` — SHA-256 `5c68c09615f04d1dc70267732a151e6deb738b0d083cc973450614ca22654dcf`
+
+- `exp/runs/verificacao-20261217/base/M1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/verificacao-20261217/base/M1/run.log` — SHA-256 `f1210189358152a327cd764ee8bd79d2db0eb1a2374173b514222069908fcfa3`
+
+- `exp/runs/verificacao-20261217/base/M1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.profile` — SHA-256 `e70aa5cbc0c04b7953f7213157b55510ba886c4bb3bd47c647fff0614c4256ad`
+
+- `exp/runs/verificacao-20261217/base/M1/gyre.log` — SHA-256 `3b14466223a659f94561dcdd77a07b64a9f6098e2091a91a32840e6d336c6988`
+
+- `exp/runs/verificacao-20261217/base/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+## AST-20261217T160608-e3aa0f — M2 · repetição MESA e GYRE
+
+**Registo:** 2026-12-17T16:06:08+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Repetir a evolução na instalação local e testar a identidade dos modos.
+
+**Método e parâmetros:** Parâmetros calibrados em exp/models. Duas threads por evolução. M3 e M4 retomam o mesmo precursor. Comparar ordens, graus e valores dos catálogos com study.simulate.
+
+**Resultado e limitações:** completed em 1316.4 s. Sem nova calibração. Pasta runs/verificacao-20261217/base/M2.
+
+**Impacto no artigo:** A análise quantitativa usa apenas modelos que passam o controlo de idade, massa e catálogo.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/campaign.py` — SHA-256 `ea2a6f57cee87e3d5deacb2783a711e1b1f22b260c08b83f46ca18ce14d352ea`
+
+- `exp/analysis/study.py` — SHA-256 `b8e01110d0f6d8582155d2a8c847a37bd70b3f69432dac9b3eef0768a9eff05c`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/runs/verificacao-20261217/base/structure/build.log` — SHA-256 `b6aea0ecaa10584e6a9883bc9b4bf9a6b4bbec8dc512cf2c60c729ea726fb5d3`
+
+- `exp/runs/verificacao-20261217/base/structure/src/run.f90` — SHA-256 `d8b483c547cc56c5017fc60c10341c02e4ffa9b4942dc88175fb5968d2a2fe45`
+
+- `exp/runs/verificacao-20261217/base/structure/src/run_star_extras.f90` — SHA-256 `e57dcd4ba55ac0c52722614bbfdc6848fe5f05426f60251e42d892c0df5c2583`
+
+- `exp/runs/verificacao-20261217/base/structure/make/makefile` — SHA-256 `23f0b6d245a3f23eca560175d70a9280e9235ad0b8c9d54d3483bcca3954bcfe`
+
+- `exp/models/M2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/models/M2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/models/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/models/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/models/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mod` — SHA-256 `92e2a465fa022f6465d490b7f9ffc60ebc8b69464c3e2e86bc8eb61bd5acd672`
+
+- `exp/runs/verificacao-20261217/base/M2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/verificacao-20261217/base/M2/run.log` — SHA-256 `ad5f6166a38787a5973431c11e9d90b0f34109e70b88cdfec00a0a3f37d013c0`
+
+- `exp/runs/verificacao-20261217/base/M2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.profile` — SHA-256 `8ebb8753d47a1f5d4aa1fdd1849a211f150f9477294a485d0883cde36df3407e`
+
+- `exp/runs/verificacao-20261217/base/M2/gyre.log` — SHA-256 `a68466a7ea008ba66c8a60f6926905f8ede05bd12d116791d05dd437fa831424`
+
+- `exp/runs/verificacao-20261217/base/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+## AST-20261217T160824-78a0e1 — GYRE · M2 · modos p e g
+
+**Registo:** 2026-12-17T16:08:24+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Comparar grelhas, inércias e modos de gravidade em estruturas atuais.
+
+**Método e parâmetros:** Banda p de 1550 a 4100 microHz com 1000 pontos. Banda g dipolar de 25 a 110 microHz em grelha inversa. M1 também com rotação imposta uniforme e com degrau a 0,08 R.
+
+**Resultado e limitações:** Catálogos completos nas ordens selecionadas. O desdobramento é perturbativo. A perturbação em M1 não altera o equilíbrio.
+
+**Impacto no artigo:** As frequências g são previsões, sem identificação observacional.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/spectra.py` — SHA-256 `40ae67bc6c23e29a2df9ae0e4ac8181c9641e0c5196c67f86620773db272fe84`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/controls/core/pNrigid/gyre.in` — SHA-256 `df5c27402b6967782d43d1521585e671c7aa496ddb918b60382e5961003d7a1b`
+
+- `exp/controls/core/gNrigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/freqs_summary.txt` — SHA-256 `7b6664ea5e9badbb34d02a9f68b85e897f47f923c110d8a20383eb83526fd342`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/gyre.log` — SHA-256 `a8ff2bf28edbd7482eb427c08bdf7a8b1c59024519c0e5e2f15e5f11ed58c677`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/freqs_summary.txt` — SHA-256 `85d6a76a7d478697ffa97286f39aea4d22fbd6a52d6964355e0ed84c1a1a9aec`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/gyre.in` — SHA-256 `851b12987f24b8e8e80c2bfb7a1e84e55ebe052afbb4e5a2f1c1ab793680049f`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/gyre.log` — SHA-256 `54db2dafed98cf2b3caecdcaf39d1982503b636b958a930585156f2cf6852542`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+## AST-20261217T161042-219857 — Experiência com desdobramento médio igual
+
+**Registo:** 2026-12-17T16:10:42+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Isolar a capacidade de distinguir a forma dos desdobramentos eliminando o contraste de amplitude entre M3 e M4.
+
+**Método e parâmetros:** 200 vetores de ruído comuns por triplo. Mesma média sinódica de referência, diferentes deslocamentos por modo, perfis simétricos comuns, máscara e ajuste de escala sideral livre. Incluir também sinal uniforme.
+
+**Resultado e limitações:** 600 espectros. Mesmos centros, larguras e amplitudes estimados no GOLF. As contagens entre hipóteses são emparelhadas, sem independência entre perfis.
+
+**Impacto no artigo:** Avaliar o poder discriminante dos 183 dias sob este modelo de ruído. Não é uma taxa de sucesso universal.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/shape.py` — SHA-256 `7dbf2494e268ee76a427638a47bd23a8c0d7cea6ded0a93862c4b2fafc01c193`
+
+- `exp/analysis/hipoteses/rotation.py` — SHA-256 `d3bfac0c51e179b71fd632300573f49bc4b8fbe060c36d871fd63090bef5329d`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/resultados/same_amplitude.csv` — SHA-256 `e780d8e0b39b0528c5ad520e0897fd814c219be6f2937c4ed6020dd7778aca9f`
+
+## AST-20261217T161214-231144 — GYRE · M1 · modos p e g
+
+**Registo:** 2026-12-17T16:12:14+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Comparar grelhas, inércias e modos de gravidade em estruturas atuais.
+
+**Método e parâmetros:** Banda p de 1550 a 4100 microHz com 1000 pontos. Banda g dipolar de 25 a 110 microHz em grelha inversa. M1 também com rotação imposta uniforme e com degrau a 0,08 R.
+
+**Resultado e limitações:** Catálogos completos nas ordens selecionadas. O desdobramento é perturbativo. A perturbação em M1 não altera o equilíbrio.
+
+**Impacto no artigo:** As frequências g são previsões, sem identificação observacional.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/spectra.py` — SHA-256 `40ae67bc6c23e29a2df9ae0e4ac8181c9641e0c5196c67f86620773db272fe84`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/controls/core/pNrigid/gyre.in` — SHA-256 `df5c27402b6967782d43d1521585e671c7aa496ddb918b60382e5961003d7a1b`
+
+- `exp/controls/core/gNrigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/controls/core/pNrigid/gyre.in` — SHA-256 `df5c27402b6967782d43d1521585e671c7aa496ddb918b60382e5961003d7a1b`
+
+- `exp/controls/core/pNrigid/gyre.in` — SHA-256 `df5c27402b6967782d43d1521585e671c7aa496ddb918b60382e5961003d7a1b`
+
+- `exp/controls/core/gNrigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/controls/core/gNrigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_inner/freqs_summary.txt` — SHA-256 `28351b3772da444027a5b115e5809084ac416c47b43ff510462ddc01320baafb`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_inner/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_inner/gyre.log` — SHA-256 `86e815105426a68149a5f37f85c15532799c08b374707427b2e315db5b5d8885`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_inner/solar.mesa` — SHA-256 `2f3e1ae28437535f9df2e88fc6a960e2379b0230a73049034e513ccba80efc2e`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/freqs_summary.txt` — SHA-256 `94743a42e7ef7bfd74d12bd6b7ff4e646b2760fcabf5f9b87138a6ed33bbb18c`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/gyre.log` — SHA-256 `5b29e365fc930f72acfae78a0b60cad8b851091e80d68849d2b9b3fa0c54165c`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_rigid/freqs_summary.txt` — SHA-256 `92c322a840b97cc106d023f2b31462f1c5e31f4a2bab0b5aeba5334a99238437`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_rigid/gyre.in` — SHA-256 `4806ee172fcbd02bfeb8262227268f4dcc4c4a8b78b395d99dad47839919d553`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_rigid/gyre.log` — SHA-256 `894bf05fd749cd58aeed29c79652eb3eeb8a0b0e3dcae692126ac9f6de781e38`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_rigid/solar.mesa` — SHA-256 `09f8518235b00c31e7f035ee9f7652f39d3ae2eb1077b4edfae9b99fdf583b7f`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_inner/freqs_summary.txt` — SHA-256 `e523ff3e60662915e2a9863769207b150d90a13e88d5349ef4507506c6f23906`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_inner/gyre.in` — SHA-256 `851b12987f24b8e8e80c2bfb7a1e84e55ebe052afbb4e5a2f1c1ab793680049f`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_inner/gyre.log` — SHA-256 `0bcaaa0bad439efb21c772ed54c2f950a390a1768ffe4fad80dbb5416c5c5f46`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_inner/solar.mesa` — SHA-256 `2f3e1ae28437535f9df2e88fc6a960e2379b0230a73049034e513ccba80efc2e`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/freqs_summary.txt` — SHA-256 `1ae82dca1ae304d52716a4dfc49f39de6e43a9c3b72b7dc87b65785b9a36657a`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/gyre.in` — SHA-256 `851b12987f24b8e8e80c2bfb7a1e84e55ebe052afbb4e5a2f1c1ab793680049f`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/gyre.log` — SHA-256 `d067d112f627fb910fd6a212940e40e08d713ad6b103aef7a4cc5d3f4ee99e7b`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_rigid/freqs_summary.txt` — SHA-256 `aa3654b390e28541ee2a32b25d93ed699e0e26a725b008b67a2488edb4ebc300`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_rigid/gyre.in` — SHA-256 `851b12987f24b8e8e80c2bfb7a1e84e55ebe052afbb4e5a2f1c1ab793680049f`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_rigid/gyre.log` — SHA-256 `5923a352e71d6121d39ef5564298eaf2e54c8b5c4784d62b066d79df87372a91`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_rigid/solar.mesa` — SHA-256 `09f8518235b00c31e7f035ee9f7652f39d3ae2eb1077b4edfae9b99fdf583b7f`
+
+## AST-20261217T161215-884098 — Análise de quatro modelos · base
+
+**Registo:** 2026-12-17T16:12:15+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Recalcular os diagnósticos diretamente dos perfis e espectros da campanha.
+
+**Método e parâmetros:** Basu com PCHIP, 36 centros, razões 16–22 em frequência, coeficientes Ball–Gizon por dipolos BiSON e 27 modos de teste onde há inércias. Rotação sideral e sinódica separadas.
+
+**Resultado e limitações:** Verificações de idade, massa e som concluídas. Os resultados de cada resolução ficam em tabelas distintas.
+
+**Impacto no artigo:** As comparações válidas são internas aos pares. A dispersão entre resoluções não é um intervalo de confiança.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/base/M1/run.log` — SHA-256 `f1210189358152a327cd764ee8bd79d2db0eb1a2374173b514222069908fcfa3`
+
+- `exp/runs/verificacao-20261217/base/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.profile` — SHA-256 `e70aa5cbc0c04b7953f7213157b55510ba886c4bb3bd47c647fff0614c4256ad`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/freqs_summary.txt` — SHA-256 `1ae82dca1ae304d52716a4dfc49f39de6e43a9c3b72b7dc87b65785b9a36657a`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/freqs_summary.txt` — SHA-256 `94743a42e7ef7bfd74d12bd6b7ff4e646b2760fcabf5f9b87138a6ed33bbb18c`
+
+- `exp/models/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/runs/verificacao-20261217/base/M2/run.log` — SHA-256 `ad5f6166a38787a5973431c11e9d90b0f34109e70b88cdfec00a0a3f37d013c0`
+
+- `exp/runs/verificacao-20261217/base/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.profile` — SHA-256 `8ebb8753d47a1f5d4aa1fdd1849a211f150f9477294a485d0883cde36df3407e`
+
+- `exp/runs/verificacao-20261217/base/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/freqs_summary.txt` — SHA-256 `85d6a76a7d478697ffa97286f39aea4d22fbd6a52d6964355e0ed84c1a1a9aec`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/freqs_summary.txt` — SHA-256 `7b6664ea5e9badbb34d02a9f68b85e897f47f923c110d8a20383eb83526fd342`
+
+- `exp/models/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/base/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/runs/verificacao-20261217/base/M3/run.log` — SHA-256 `f6d73f2d3e7ea364e6ff8afe8b018a096e960fbd2965aecb70fca17ad04c5a56`
+
+- `exp/runs/verificacao-20261217/base/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M3/LOGS/history.data` — SHA-256 `9791de6a65273a61fb9965d188b36de8ff3b329d981563a38e3aa0670d32ea55`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.profile` — SHA-256 `b4910bdf75e50a04bf234dae506c54c38ce571d33097fd0ff28fba8609823dcb`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/freqs_summary.txt` — SHA-256 `ab7f73f5136482a870f8b289b6674a9679958d2d8703badaa77a5b48f95fc726`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/freqs_summary.txt` — SHA-256 `4e03540f227eaab686cf2b1988e6db0e70f52724b970725a598ecd6190479cdd`
+
+- `exp/models/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/runs/verificacao-20261217/base/M4/run.log` — SHA-256 `c83164fc98a673076dc7de95613b1673b293da50f02e08ecfef01e04676ff249`
+
+- `exp/runs/verificacao-20261217/base/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M4/LOGS/history.data` — SHA-256 `94dd79d7aa6625b125f8a7209f0268fd1d83577692530ce62e7595c6df843e3e`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.profile` — SHA-256 `708af53db78faabfd55e8ec29f02d75660bb73d001a1ca3e81e6da9e52a28fdd`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/freqs_summary.txt` — SHA-256 `e1a560add5a2cbc7eb5cfc6a60ed989c0cbaf8cd3ab25d281942215c34db7f38`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/freqs_summary.txt` — SHA-256 `1948e7bba1e3849799b682b1671bf1ca2eb898b6742e1b33b874f52849904bc2`
+
+- `exp/models/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+- `meta/student_project-package_26-27/SoundSpeed/basu_09.txt` — SHA-256 `accb9f0df84adf868b139f4a2f746e10bd02cd56290f42b60fec7e270c30cb78`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/analysis/diagnostics.py` — SHA-256 `8709796f789a6f297eec501a533dd4e73c971af3420a97a8921c012cdef56cee`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/resultados/modos_base.csv` — SHA-256 `8e9fdb598ce7e9b8caad8021873a3e270a1cfa758a71e7a40bdb1005b7ed1dad`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_base.csv` — SHA-256 `2818af652068b7769c493dc5c85e0ba93dbede0ac6f31b6e090bdacbdd253226`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_base.csv` — SHA-256 `dd923cd80f9cf126416de7a8493bd0146f6f3cfceb4b1c0f7fbe492d0f509ac8`
+
+- `exp/runs/verificacao-20261217/resultados/som_base.csv` — SHA-256 `b9fe2977238f36ce7ed21039820143f214bcf133458ac033b8cb5530cf745fec`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_base.csv` — SHA-256 `733d3f88933c66beaac40813182f7d9b0a580f24b6b281dc86d67cbe8113bbbf`
+
+## AST-20261217T161216-af3e93 — Transferência entre graus e resposta do núcleo em M1
+
+**Registo:** 2026-12-17T16:12:16+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Quantificar a sensibilidade aos picos individuais e ao núcleo em estruturas recalculadas.
+
+**Método e parâmetros:** 300 vetores centrados de erros GOLF com ruído BiSON gaussiano por dipolo, bandas 12–25 e 14–23, omissão de ordens e projeção em duas funções de superfície. Em M1, duplicar a rotação apenas em r/R < 0,08.
+
+**Resultado e limitações:** Testes efetuados. A simulação ignora a covariância BiSON não fornecida e erros de modelação. A projeção descreve a forma de uma diferença, sem a localizar.
+
+**Impacto no artigo:** Caderno por hipótese. Manter a distinção entre precisão condicional, teste nos graus reservados e previsão de modos g.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/robustness.py` — SHA-256 `a36a04a61ac1a14231ec21d7ac5ec0c7e67aa6592fa198f7bf8284c0d0f2a5f0`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_inner/freqs_summary.txt` — SHA-256 `28351b3772da444027a5b115e5809084ac416c47b43ff510462ddc01320baafb`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/freqs_summary.txt` — SHA-256 `94743a42e7ef7bfd74d12bd6b7ff4e646b2760fcabf5f9b87138a6ed33bbb18c`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_rigid/freqs_summary.txt` — SHA-256 `92c322a840b97cc106d023f2b31462f1c5e31f4a2bab0b5aeba5334a99238437`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_inner/freqs_summary.txt` — SHA-256 `e523ff3e60662915e2a9863769207b150d90a13e88d5349ef4507506c6f23906`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/freqs_summary.txt` — SHA-256 `1ae82dca1ae304d52716a4dfc49f39de6e43a9c3b72b7dc87b65785b9a36657a`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_rigid/freqs_summary.txt` — SHA-256 `aa3654b390e28541ee2a32b25d93ed699e0e26a725b008b67a2488edb4ebc300`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/freqs_summary.txt` — SHA-256 `7b6664ea5e9badbb34d02a9f68b85e897f47f923c110d8a20383eb83526fd342`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/freqs_summary.txt` — SHA-256 `85d6a76a7d478697ffa97286f39aea4d22fbd6a52d6964355e0ed84c1a1a9aec`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/freqs_summary.txt` — SHA-256 `4e03540f227eaab686cf2b1988e6db0e70f52724b970725a598ecd6190479cdd`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/freqs_summary.txt` — SHA-256 `ab7f73f5136482a870f8b289b6674a9679958d2d8703badaa77a5b48f95fc726`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/freqs_summary.txt` — SHA-256 `1948e7bba1e3849799b682b1671bf1ca2eb898b6742e1b33b874f52849904bc2`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/freqs_summary.txt` — SHA-256 `e1a560add5a2cbc7eb5cfc6a60ed989c0cbaf8cd3ab25d281942215c34db7f38`
+
+- `exp/runs/verificacao-20261217/resultados/projecao.csv` — SHA-256 `8c52ae49e4a1140d1d0b445e4d2710c9077258af4b362d0a6e111450dbfdb739`
+
+- `exp/runs/verificacao-20261217/resultados/incertezas.csv` — SHA-256 `4573cc5f405b14641464466c0c7f5dbd66b73c71486234fdbe5a4b9d3c19fb6f`
+
+- `exp/runs/verificacao-20261217/resultados/repeticoes.csv` — SHA-256 `a98fc99dd8cf04e6882146be49a53be8be058819b2c5b46f0739c1799f4ed5db`
+
+- `exp/runs/verificacao-20261217/resultados/omissoes.csv` — SHA-256 `e440f09b611d243c394ffd4f86de866433b8663d6f01e8a5736ef98f06718c9a`
+
+- `exp/runs/verificacao-20261217/resultados/bandas.csv` — SHA-256 `93b0c6c0fd07c8bf8c12589c697c73e1d388ce6e2a3637e4fc738cfffb114a21`
+
+- `exp/runs/verificacao-20261217/resultados/nucleo.csv` — SHA-256 `a0c7b4818359be4d48d48338304b92c9eea8b797221285db20976433abc95f37`
+
+## AST-20261217T161228-8f99df — Separações corrigidas e discriminação a três perfis
+
+**Registo:** 2026-12-17T16:12:28+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Testar a forma dos intervalos radiais depois de corrigir a superfície e incluir um controlo de desdobramento constante.
+
+**Método e parâmetros:** Oito diferenças consecutivas para n=15 a 23. Ajuste aos 14 dipolos BiSON. 300 perturbações conjuntas. Comparação de três previsões em 200 triplos com ruído comum. Reamostragem de triplos 20000 vezes, semente 17122026.
+
+**Resultado e limitações:** Tabelas geradas. A incerteza é condicional ao ajuste e ao ruído simulados. A escolha em espectros sintéticos não é um teste de deteção no Sol.
+
+**Impacto no artigo:** Separar a capacidade de representar os dados da capacidade de identificar a física.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/extended.py` — SHA-256 `10a9a561187699d3696e9d681350c55c4b5a2d310216259f42af906f484fbd77`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/analysis/hipoteses/shape.py` — SHA-256 `7dbf2494e268ee76a427638a47bd23a8c0d7cea6ded0a93862c4b2fafc01c193`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/freqs_summary.txt` — SHA-256 `1ae82dca1ae304d52716a4dfc49f39de6e43a9c3b72b7dc87b65785b9a36657a`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/freqs_summary.txt` — SHA-256 `85d6a76a7d478697ffa97286f39aea4d22fbd6a52d6964355e0ed84c1a1a9aec`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/freqs_summary.txt` — SHA-256 `ab7f73f5136482a870f8b289b6674a9679958d2d8703badaa77a5b48f95fc726`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/freqs_summary.txt` — SHA-256 `e1a560add5a2cbc7eb5cfc6a60ed989c0cbaf8cd3ab25d281942215c34db7f38`
+
+- `exp/runs/verificacao-20261217/resultados/same_amplitude.csv` — SHA-256 `e780d8e0b39b0528c5ad520e0897fd814c219be6f2937c4ed6020dd7778aca9f`
+
+- `exp/runs/verificacao-20261217/resultados/confusao.csv` — SHA-256 `9f6affe2322ebc4beefc0c2753df517e451be0a25d121360e301e0d9bbdd4b29`
+
+- `exp/runs/verificacao-20261217/resultados/acerto_conjunto.csv` — SHA-256 `9b18ec39305bbb33705c609b0f4b69c61cbfc9c132876e424f7eed2675ce94c4`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos_corrigidos.csv` — SHA-256 `a9efc6d29df2aa10716ca20d5c2f116a98d03edefbacc25f2b652e42502156c5`
+
+- `exp/runs/verificacao-20261217/resultados/separacao_corrigida.csv` — SHA-256 `44ec056751503c732407e3a362d6c1dc739aef18a55d710845fce5ce7646e96c`
+
+## AST-20261217T161353-26f390 — Primeira prova da nova análise de base
+
+**Registo:** 2026-12-17T16:13:53+00:00 · **Tipo:** editorial · **Estado:** failed
+
+**Motivo:** Verificar a composição de 28 hipóteses antes de acrescentar os testes de malha e tempo.
+
+**Método e parâmetros:** Tectonic em modo local, 11,3 pt. A nova ordem reúne a classificação e as separações após os testes de sensibilidade.
+
+**Resultado e limitações:** Falta a métrica rm-lmr12 na cache de TeX. Não foi produzido PDF nesta tentativa.
+
+**Impacto no artigo:** Sem impacto nos cálculos. Definir tamanhos matemáticos compatíveis.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `96995d9a679eb905fa07038e9568e77cadbd32cbacd2847151e42bbaed832b59`
+
+- `exp/analysis/hipoteses/more.py` — SHA-256 `6e6c60c2a5cf282d2372c0e6efae45e67f589d7ec7ad387b6091ae72ba9ea0cd`
+
+- `exp/analysis/hipoteses/validation.py` — SHA-256 `9a1531c283e9ace887149a484352b8a571e0454ca81881a980e86d91dc02732e`
+
+- `exp/runs/verificacao-20261217/estudo-base/caderno.tex` — SHA-256 `8a0e00d7d63cf6a13c21b6d88aad3c5fd68221472038f9c64a67c55539b7ff93`
+
+- `exp/runs/verificacao-20261217/estudo-base/caderno.log` — SHA-256 `4771d39bbbace6f450b19e1994cd4cecd8d666aaf435b215f41bafe5dd9bcee9`
+
+- `exp/runs/verificacao-20261217/paginas.log` — SHA-256 `4511dc4b3688833e458e850d3f014460a5a6add396e9f0deabea63ba5f1bb866`
+
+## AST-20261217T161507-481923 — Confirmação das frequências, separações radiais e informação rotacional
+
+**Registo:** 2026-12-17T16:15:07+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Interpretar a nova evolução dos quatro modelos e os testes com observações e ruído.
+
+**Método e parâmetros:** Comparação binária dos quatro solar.mesa e catálogos nativos. Grande separação n=15 a 23 e RMS em 37 raios. Correção por 14 dipolos e validação em 27 modos. Tripletos de 200 campos de ruído comuns e 20000 reamostragens.
+
+**Resultado e limitações:** Todos os perfis e espectros nativos idênticos à referência. Restam diferenças inferiores a 1e-12 nas tabelas numéricas de base da campanha anterior. RMS do som M1/M2 de 0,251 e 0,528 por cento. Excesso médio de M1 diminui de 0,704 para 0,086 microHz, mas o intervalo 17–18 piora. A escala prevista favorece M4. Só 45/200 injeções de M4 são identificadas no teste de três perfis a média igual. Sem deteção do mecanismo magnético.
+
+**Impacto no artigo:** A separação média isolada favorece M2. A informação estrutural distingue M1. A ordem de M3 e M4 depende da liberdade de reescalar a rotação.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/base/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/models/M1/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/models/M2/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/models/M3/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/models/M4/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/models/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/models/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/models/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/models/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/resultados/acerto_conjunto.csv` — SHA-256 `9b18ec39305bbb33705c609b0f4b69c61cbfc9c132876e424f7eed2675ce94c4`
+
+- `exp/runs/verificacao-20261217/resultados/acf.csv` — SHA-256 `4d4e635f88b4efb666f9892feb48f529cf1f3474ac8c8edbee9311aa1000d679`
+
+- `exp/runs/verificacao-20261217/resultados/bandas.csv` — SHA-256 `93b0c6c0fd07c8bf8c12589c697c73e1d388ce6e2a3637e4fc738cfffb114a21`
+
+- `exp/runs/verificacao-20261217/resultados/confusao.csv` — SHA-256 `9f6affe2322ebc4beefc0c2753df517e451be0a25d121360e301e0d9bbdd4b29`
+
+- `exp/runs/verificacao-20261217/resultados/correlation.csv` — SHA-256 `3ce6e59aef446655c6b74142c96be55ec98b2d3cee521646c56f4f570add04c8`
+
+- `exp/runs/verificacao-20261217/resultados/covariance.csv` — SHA-256 `664616796b1b6647ae73b98364b8bf20a9e6b55bb3cba92385518ddab02d0961`
+
+- `exp/runs/verificacao-20261217/resultados/graus.csv` — SHA-256 `6ba48717b1e30fc7ab35251322571871a929f01b55845b64b92129ea23e12705`
+
+- `exp/runs/verificacao-20261217/resultados/incertezas.csv` — SHA-256 `4573cc5f405b14641464466c0c7f5dbd66b73c71486234fdbe5a4b9d3c19fb6f`
+
+- `exp/runs/verificacao-20261217/resultados/injections.csv` — SHA-256 `c811895f8b584f8796cfa817a2613e2310eee7869af45193a721b1ca40181e32`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos.csv` — SHA-256 `5f27309592fccc350e2356918815523c9c80c9d3b3b3d8d1bf13dfb77f3a2bfe`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos_corrigidos.csv` — SHA-256 `a9efc6d29df2aa10716ca20d5c2f116a98d03edefbacc25f2b652e42502156c5`
+
+- `exp/runs/verificacao-20261217/resultados/larguras.csv` — SHA-256 `adb374fc09c8ead87988302bb6c70024b3c1be0429d6f25a83f27ec8514205d2`
+
+- `exp/runs/verificacao-20261217/resultados/mascaras.csv` — SHA-256 `d8bdba77bba45c97cd0e8f1cb7711bd76a65fd83fd33eb71f5603ad37986e447`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/resultados/modos_base.csv` — SHA-256 `8e9fdb598ce7e9b8caad8021873a3e270a1cfa758a71e7a40bdb1005b7ed1dad`
+
+- `exp/runs/verificacao-20261217/resultados/nucleo.csv` — SHA-256 `a0c7b4818359be4d48d48338304b92c9eea8b797221285db20976433abc95f37`
+
+- `exp/runs/verificacao-20261217/resultados/omissoes.csv` — SHA-256 `e440f09b611d243c394ffd4f86de866433b8663d6f01e8a5736ef98f06718c9a`
+
+- `exp/runs/verificacao-20261217/resultados/picos_acf.csv` — SHA-256 `5eecec279f78893b60dfa4971b56a93bc54b895a212dffe0cc0443ba86d25973`
+
+- `exp/runs/verificacao-20261217/resultados/projecao.csv` — SHA-256 `8c52ae49e4a1140d1d0b445e4d2710c9077258af4b362d0a6e111450dbfdb739`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_base.csv` — SHA-256 `2818af652068b7769c493dc5c85e0ba93dbede0ac6f31b6e090bdacbdd253226`
+
+- `exp/runs/verificacao-20261217/resultados/repeticoes.csv` — SHA-256 `a98fc99dd8cf04e6882146be49a53be8be058819b2c5b46f0739c1799f4ed5db`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_base.csv` — SHA-256 `dd923cd80f9cf126416de7a8493bd0146f6f3cfceb4b1c0f7fbe492d0f509ac8`
+
+- `exp/runs/verificacao-20261217/resultados/same_amplitude.csv` — SHA-256 `e780d8e0b39b0528c5ad520e0897fd814c219be6f2937c4ed6020dd7778aca9f`
+
+- `exp/runs/verificacao-20261217/resultados/separacao_corrigida.csv` — SHA-256 `44ec056751503c732407e3a362d6c1dc739aef18a55d710845fce5ce7646e96c`
+
+- `exp/runs/verificacao-20261217/resultados/som_base.csv` — SHA-256 `b9fe2977238f36ce7ed21039820143f214bcf133458ac033b8cb5530cf745fec`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_base.csv` — SHA-256 `733d3f88933c66beaac40813182f7d9b0a580f24b6b281dc86d67cbe8113bbbf`
+
+- `exp/runs/verificacao-20261217/check.log` — SHA-256 `ca15183574a31811467838d7bea1ab60673bb35e4c6090c07378e1fcf588d520`
+
+- `exp/analysis/hipoteses/extended.py` — SHA-256 `10a9a561187699d3696e9d681350c55c4b5a2d310216259f42af906f484fbd77`
+
+- `exp/analysis/hipoteses/check.py` — SHA-256 `b8e90a15c7b996da7c49d5d223e2dc85f67d68b468fce088ca8add486ad203a3`
+
+## AST-20261217T161507-8eb89e — Caderno da campanha de base com 28 hipóteses
+
+**Registo:** 2026-12-17T16:15:07+00:00 · **Tipo:** editorial · **Estado:** completed
+
+**Motivo:** Disponibilizar os resultados dos quatro modelos enquanto avançam os controlos de discretização.
+
+**Método e parâmetros:** Tamanhos matemáticos explícitos para 11,3 pt em Tectonic. Gráficos vetoriais, duas colunas para física e método, um título e hipótese a toda a largura por página. Inspeção da montagem de 28 páginas.
+
+**Resultado e limitações:** Compilação bem sucedida após AST-20261217T161353-26f390. Sem caixas em excesso. As páginas 27 e 28 discutem a matriz de identificação e as separações corrigidas. Controlos de malha e tempo em curso.
+
+**Impacto no artigo:** Documento de base autónomo. O texto principal mantém-se intacto.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/make_book.py` — SHA-256 `46ff14fee596780067827e9ed46e55c312536419e2678010bae24c4835316c87`
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `f851453402dc78945981b9d348556f45d900e867c960c42db4e343677f6fed96`
+
+- `exp/analysis/hipoteses/structure.py` — SHA-256 `1e4e5aa8ffd375b30e5b07ccac3a43b29168e3df963bd2897493ea2ee92e5617`
+
+- `exp/analysis/hipoteses/observed.py` — SHA-256 `25a900f967a7c5951c99162405819a73895167b2fb91e04eed3a98aa5e259273`
+
+- `exp/analysis/hipoteses/more.py` — SHA-256 `6e6c60c2a5cf282d2372c0e6efae45e67f589d7ec7ad387b6091ae72ba9ea0cd`
+
+- `exp/analysis/hipoteses/validation.py` — SHA-256 `9a1531c283e9ace887149a484352b8a571e0454ca81881a980e86d91dc02732e`
+
+- `exp/analysis/hipoteses/equations.py` — SHA-256 `083e83d07355faed0f165f6d4c2b26907b42049c140e897e7cfae64e2668eb75`
+
+- `exp/runs/verificacao-20261217/base28/indice.csv` — SHA-256 `eddc58bd942d2fc9c948d0ed534d7bb6796f919e2cad491b05a990e5a5bbc180`
+
+- `exp/runs/verificacao-20261217/base28/caderno.pdf` — SHA-256 `ace08677a35d72b291f1c1e24dfdb143ab619d97f8436678b42c20a637f50923`
+
+- `exp/runs/verificacao-20261217/base28/caderno.log` — SHA-256 `d68c7980d6d6c9f5522cbf67d5633d966fc15557d4612df6e241c4d57f0a6bff`
+
+- `exp/runs/verificacao-20261217/base28/caderno.tex` — SHA-256 `f906599734bd5cee9218cf114482e31030fa9d9f11b7bf1add3b55319de9b88f`
+
+- `exp/runs/verificacao-20261217/base28/hipoteses.tex` — SHA-256 `375460ff3adae133c16af047fc3d9c79c1c4327aac4b4130868f3d452713089a`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h01.pdf` — SHA-256 `f41ffb73b2a4bcf31b53228dc35e36c408afd9a963d6ab3ad4640f38ffc30ef9`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h02.pdf` — SHA-256 `0e9870f166c7620a733c5f8a5152cc495273b82ff8abf85cc11e41c71f9bc14e`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h03.pdf` — SHA-256 `c45c85ab318f25e85dece449253b3466639f0c8fd6144aee7fdba85bf0183e8a`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h04.pdf` — SHA-256 `fa54074f2f016ac63d6dbdeef993cf283bcc5c116c65a9a44392de14b699f33d`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h05.pdf` — SHA-256 `8ea26817b946eeacc388af9c06bb99cfda32120edfb57400aa37b24e5cb82b11`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h06.pdf` — SHA-256 `42e205a4314d9f1ff6ac5874f6a87c530fb89920a7c112e1d9fd16626e35a256`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h07.pdf` — SHA-256 `ddd47477092fe07ce282a101d55a8e599c3fb995061a4c91d62b6fd7c3cf98ab`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h08.pdf` — SHA-256 `f27e32227825a76387ecc7d044da14444d97e8b909372d47544aa3f17002e17c`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h09.pdf` — SHA-256 `8bf808444a17cae3508139dbf99fc9c6011801f809b1bbcbee05f29500aa3bfe`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h10.pdf` — SHA-256 `15ebdec8dd65666db725267d67e797fecee046c27532f34d38138fdaadba0144`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h11.pdf` — SHA-256 `27a459a1ad76b111fef6358339e17fbd1ba0af882c6eab9ad3def02031c3d8cd`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h12.pdf` — SHA-256 `2fb37ed5738ef0c3d30bebda4334dfa529ae5c560130833c11c286007926a64d`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h13.pdf` — SHA-256 `44f221fad95c5bf9349c98dc306e5799af99dec04ca2c0a18fdabc1ac0d3f78b`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h14.pdf` — SHA-256 `baf4a65dbd47746be2e3b3526639e7d8a32e448356c2d9a9fa9ecc51264dee16`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h15.pdf` — SHA-256 `5f03d33c814e93e5598cf7ed9db7d968cfb09585f3d667e1201733699b257cfa`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h16.pdf` — SHA-256 `f3f80b9bfbfce16b5472815f9ed1c532d1d62953ecea30ff37530091ecb48ada`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h17.pdf` — SHA-256 `8b0c4cda6e30811f0f07509f7da8f9833abb39217421d5109660cba7e27f55a9`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h18.pdf` — SHA-256 `fee978571645fa670ca733f31862f60caeabd51ce1e7e919509c2ec6ecb59b0d`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h19.pdf` — SHA-256 `3a87a703d2e4b3c6f9cee70c0755d956c491eb349443ea1b102824660ff0186c`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h20.pdf` — SHA-256 `387a5ed81b2f0ce84b53e94ea729603c96d5857eeec11b6ee15f90a84661661e`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h21.pdf` — SHA-256 `b1144525793c97c7498ec7343c448a62d8b38f16a4a47540924f7e6a9bfdd033`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h22.pdf` — SHA-256 `3ea90350e3f6366f8585ad32b4f55d57cf51148dd8788028ba59279909e4bf3a`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h23.pdf` — SHA-256 `24c1217e4e307675ac5057467a72600de7adc4aff6a5a70b4cad293782202f7c`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h24.pdf` — SHA-256 `ce8ebbe8da557e56fc4a1b56de2f4decc03cfe82bb93b6394ece9a8fb6bb7e9d`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h25.pdf` — SHA-256 `da3d6f507716b45d46b5eaa237b7305c2cd40f36f176795f1fcd4c7db326296d`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h26.pdf` — SHA-256 `d8d6a3868b36f0df16d71eab256ae7d5ed9d946c45db2979c9978ce597852776`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h27.pdf` — SHA-256 `757f5b61ee51d8e8a88a7513519fdd866118b8de694faf5393b6ee8f6a9699d0`
+
+- `exp/runs/verificacao-20261217/base28/figuras/h28.pdf` — SHA-256 `f7c39ee6ff0ccd29fc10a1ab48b2077d22f83cfb2b9ba09e0ae9b03f16cff6d3`
+
+## AST-20261217T161605-6fcb60 — Arquivo reproduzível do estudo intensivo
+
+**Registo:** 2026-12-17T16:16:05+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Entregar as fontes e ligar os valores a cálculos inspecionáveis.
+
+**Método e parâmetros:** Preparar pacote com LaTeX e gráficos vetoriais, saídas MESA e GYRE, tabelas, código, observações tratadas e verificação SHA-256 após leitura do ZIP.
+
+**Resultado e limitações:** Gerador preparado. A recompilação do artigo será independente do MESA. Repetir a ciência requer os dados originais do projeto privado.
+
+**Impacto no artigo:** Acompanhar o PDF com um arquivo de dados e a sequência de reprodução.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/reproduzir.md` — SHA-256 `19eb0387a950cd7c06eac3cabbc6185c53f8b469dfbd7b0a968b0a95e1da59ad`
+
+- `exp/analysis/hipoteses/package_book.py` — SHA-256 `6a7f21e0d4b231e387d187dd0115113d3a33a9d913926cbaaa3b0c29f093ee15`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+## AST-20261217T164448-86abbf — M3 · teste de malha
+
+**Registo:** 2026-12-17T16:44:48+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** mesh_delta_coeff=.55d0, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 2319.4 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/runs/verificacao-20261217/base/rotation/star` — SHA-256 `2c6eadcda50be11602eecddcc75603d308419e3cbbdf2ae7cb8a24c2ff36080f`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M3/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/models/M3/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/models/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/models/M3/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.mod` — SHA-256 `8c6caa7b1f764229c87507d520029849e892fd92d3edc0a9d598e731c8405cd5`
+
+- `exp/runs/verificacao-20261217/malha/M3/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/runs/verificacao-20261217/malha/M3/run.log` — SHA-256 `30c6ef0e963d72c56400251f68e4af147ade1d5a7d78ddadfa259cdc346fe679`
+
+- `exp/runs/verificacao-20261217/malha/M3/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.mesa` — SHA-256 `4119ff30c7e5a4b7a96a29cd9f63c732527ef906621d12fea10c364dccc4d653`
+
+- `exp/runs/verificacao-20261217/malha/M3/inlist` — SHA-256 `5809787bab407a4ffa5f5fd522e43fc980e8644f75bc8aee391b0f1d10fdadd4`
+
+- `exp/runs/verificacao-20261217/malha/M3/freqs_summary.txt` — SHA-256 `72b4955355b8e7f49d99713ac5ca7134d08225f6ce73209d12cb339eaae8cd1d`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.profile` — SHA-256 `06dfd22047ef951dd1067ffe56c6eb04e27ac9815281b0c8b2e767d3a49e3ac6`
+
+- `exp/runs/verificacao-20261217/malha/M3/gyre.log` — SHA-256 `043d794294fbea69d59f3a330610768283500d4dc096fd978db0a7fe8e503f7e`
+
+- `exp/runs/verificacao-20261217/malha/M3/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/malha/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/malha/M3/LOGS/history.data` — SHA-256 `604d2a39fc4c1f9898fb0737292d7ab5f37e8045fa772f38351a482e03d12355`
+
+## AST-20261217T164708-6bc539 — M1 · teste de tempo
+
+**Registo:** 2026-12-17T16:47:08+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** max_years_for_timestep=5d7, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 2459.2 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/models/M1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/models/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.mod` — SHA-256 `4e84966a565004c1665be4388bf7e78f67a431fcea578143c69caa021a4c5426`
+
+- `exp/runs/verificacao-20261217/tempo/M1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/verificacao-20261217/tempo/M1/run.log` — SHA-256 `3131cefecc537cd7108a68f87bb938ef86e12f06ac1a7932035806f3f92500c5`
+
+- `exp/runs/verificacao-20261217/tempo/M1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.mesa` — SHA-256 `37284f3e01e6d00c3de8314da827766c13208e25456e355bd73294d4be122a2e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/inlist` — SHA-256 `94a777257a61a52769ee247cc9709f3f2ad83cc52ec5bfbc2e62ca93a27faefd`
+
+- `exp/runs/verificacao-20261217/tempo/M1/freqs_summary.txt` — SHA-256 `7ad624cffd38d7a652daeee520c8f406d7f6307ebf9f6f36855630b82493afae`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.profile` — SHA-256 `dfe7623ee49cac93617037bc32475fabbf80ff2b5537023107a23541648877ce`
+
+- `exp/runs/verificacao-20261217/tempo/M1/gyre.log` — SHA-256 `3f5763040cf4355ad8a3bdccb51f662abcf9d2839b62671cac770b8838caf710`
+
+- `exp/runs/verificacao-20261217/tempo/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/LOGS/history.data` — SHA-256 `a6d310cc84abedc733c65b5f6cdeb8d88dbcfaf385c6c512e80101f0e7f3ad5a`
+
+## AST-20261217T164743-0b4762 — M2 · teste de tempo
+
+**Registo:** 2026-12-17T16:47:43+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** max_years_for_timestep=5d7, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 2494.8 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/models/M2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/models/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.mod` — SHA-256 `7b2def26e6edac0b9e2ebbd6ba2d345e92842e06a1e2086cde1dae3a6c65a125`
+
+- `exp/runs/verificacao-20261217/tempo/M2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/verificacao-20261217/tempo/M2/run.log` — SHA-256 `22d3cc89be66a2c9fd5b5639a4cedd4f89a51df51112633b60c14f9ac47d77a6`
+
+- `exp/runs/verificacao-20261217/tempo/M2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.mesa` — SHA-256 `061fcccf82e47171f01b0e40bded1a503c7e600471b8e2e5fbfaca2cf6f6d12f`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/tempo/M2/freqs_summary.txt` — SHA-256 `3bb5e877b28ee8ace26934e13ff5e0c9a2b5f1312f733da2d1fdcd7f5173d891`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.profile` — SHA-256 `2fc892cb3143f907309a65d87c04d376e23bd46895a5dee2e194f3c1a04cdef7`
+
+- `exp/runs/verificacao-20261217/tempo/M2/gyre.log` — SHA-256 `18bb1e02c86640286d3091eaf507accd03cc1ef6efa0302e5f9974e35443d4ed`
+
+- `exp/runs/verificacao-20261217/tempo/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+## AST-20261217T164749-5aedcb — Critério de conclusão do catálogo nativo
+
+**Registo:** 2026-12-17T16:47:49+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Uma consulta de progresso do controlo temporal M2 falhou porque o cronómetro de um grau já estava no registo, mas ainda não existia freqs_summary.txt.
+
+**Método e parâmetros:** Requerer as oito linhas de tempo e 74 ou 116 modos além das seis linhas de cabeçalho antes de lançar espectros auxiliares. Conferir os oito temporizadores na auditoria final.
+
+**Resultado e limitações:** Nenhum resultado parcial foi lido ou usado. A validação anterior de todos os catálogos de base já tinha confirmado as contagens e a igualdade byte a byte. A alteração reforça a condição de espera em futuras execuções.
+
+**Impacto no artigo:** Sem alteração da física ou dos valores das tabelas.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/audit_run.py` — SHA-256 `1139eaa56a9e39fc89bb756ce260efb03846520d2bf03e19568e975ac3941afc`
+
+- `exp/analysis/hipoteses/spectra.py` — SHA-256 `04368b00181c4743d4738bd7312f5309de1581276becb9f07bb0c2c5cef087a0`
+
+- `exp/runs/verificacao-20261217/audit_run.before.py` — SHA-256 `7444e81758bab62056cd3a5b2986c3ce91a46ebfdd47979c619201602996c363`
+
+- `exp/runs/verificacao-20261217/spectra.before.py` — SHA-256 `40ae67bc6c23e29a2df9ae0e4ac8181c9641e0c5196c67f86620773db272fe84`
+
+- `exp/runs/verificacao-20261217/base/M1/gyre.log` — SHA-256 `3b14466223a659f94561dcdd77a07b64a9f6098e2091a91a32840e6d336c6988`
+
+- `exp/runs/verificacao-20261217/base/M2/gyre.log` — SHA-256 `a68466a7ea008ba66c8a60f6926905f8ede05bd12d116791d05dd437fa831424`
+
+- `exp/runs/verificacao-20261217/base/M3/gyre.log` — SHA-256 `658a034c0d330b9ca6e8ddc9bc3784bebdd1821b67f0dda2f5bf24938e47e948`
+
+- `exp/runs/verificacao-20261217/base/M4/gyre.log` — SHA-256 `4c0ae7c5c0495728fdfe52b0460e6aa203172ba8bf78086030ad34d89d6999ce`
+
+- `exp/runs/verificacao-20261217/tempo/M2/gyre.log` — SHA-256 `18bb1e02c86640286d3091eaf507accd03cc1ef6efa0302e5f9974e35443d4ed`
+
+## AST-20261217T165325-a28850 — M2 · teste de malha
+
+**Registo:** 2026-12-17T16:53:25+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** mesh_delta_coeff=.70d0, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 2836.1 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/models/M2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/models/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.mod` — SHA-256 `7ac98872f834b1dada20933fa31a664e77659bac003d2210bd1d09f32b707812`
+
+- `exp/runs/verificacao-20261217/malha/M2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/verificacao-20261217/malha/M2/run.log` — SHA-256 `505004e0949d26afea90f51f0f3eb38353782dbb7dad8ef5cb66a8c8b254a5aa`
+
+- `exp/runs/verificacao-20261217/malha/M2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.mesa` — SHA-256 `b825f2761601293c1c438d4704c5f8b6d0d50ba0c89ae84588413fdb1c66845e`
+
+- `exp/runs/verificacao-20261217/malha/M2/inlist` — SHA-256 `c1e3884e81305dd558cf2c75043bee2054fbf30436cdeee66e6e4abdac7f68e2`
+
+- `exp/runs/verificacao-20261217/malha/M2/freqs_summary.txt` — SHA-256 `c9b657526c3fd2af69de4a8a1437164ca2f17f03aba88e0d241a89367dfcb0da`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.profile` — SHA-256 `07c7340a97caffbac7a043184ace141e385fbb1f491c163dcae2c8717a529c60`
+
+- `exp/runs/verificacao-20261217/malha/M2/gyre.log` — SHA-256 `53072c8a1d0e761bfc5fb5d133fe0d35b8f68fd6eaf7d2abdd0eaf6466b8a398`
+
+- `exp/runs/verificacao-20261217/malha/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M2/LOGS/history.data` — SHA-256 `18eded3c7247d09dc3caa27744ac43bf30284b661a1050f4a887db8674bbf855`
+
+## AST-20261217T165353-812ead — M1 · teste de malha
+
+**Registo:** 2026-12-17T16:53:53+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** mesh_delta_coeff=.70d0, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 2864.1 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/models/M1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/models/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.mod` — SHA-256 `880bca1061c1d34e3d1dc62a21ca11b0abbc0a9c51b89b2d66918a819e29a36e`
+
+- `exp/runs/verificacao-20261217/malha/M1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/verificacao-20261217/malha/M1/run.log` — SHA-256 `9ee5bbe63008a88ba395970c111a5570768009a7b3057ac3b67f99d73024851f`
+
+- `exp/runs/verificacao-20261217/malha/M1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.mesa` — SHA-256 `95489f36915d19cd0079feaaa5fbe24183345b23bcc158aa1b52a7ebcba0abfd`
+
+- `exp/runs/verificacao-20261217/malha/M1/inlist` — SHA-256 `717d74abeb2706b35f12c557c7908bde90dfa4518979874271b3879eedcccdbf`
+
+- `exp/runs/verificacao-20261217/malha/M1/freqs_summary.txt` — SHA-256 `bed425918007ddc76b6e6baf6694febb0dfdc578cbbef32da574403aa6937891`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.profile` — SHA-256 `b4b454a55d366cac39679c1a494bf831c53f1f84efc24664929e55f50fdad182`
+
+- `exp/runs/verificacao-20261217/malha/M1/gyre.log` — SHA-256 `3015701eac3c7b8d24f0665ab5828e62a7d5c8dcf13eef3c515fc0b65ae05e29`
+
+- `exp/runs/verificacao-20261217/malha/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M1/LOGS/history.data` — SHA-256 `7ab85c91255ad67f8fbe0ae169bfd218148e1953adc6919f78e4fde1e98f797b`
+
+## AST-20261217T171425-60b53a — M4 · teste de malha
+
+**Registo:** 2026-12-17T17:14:25+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** mesh_delta_coeff=.55d0, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 1636.8 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/runs/verificacao-20261217/base/rotation/star` — SHA-256 `2c6eadcda50be11602eecddcc75603d308419e3cbbdf2ae7cb8a24c2ff36080f`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M4/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/models/M4/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/models/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/models/M4/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.mod` — SHA-256 `1789cce325adaeacedfa44f9e32a24f28864e55bb8e0b2d7625fe1d510e8c94e`
+
+- `exp/runs/verificacao-20261217/malha/M4/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/runs/verificacao-20261217/malha/M4/run.log` — SHA-256 `9586791ea0d8ad600ffcc890bf0109ccb341f9d0612fe842a258f39b3dc6c1fb`
+
+- `exp/runs/verificacao-20261217/malha/M4/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.mesa` — SHA-256 `e585807bc73beb0342e41265bf7e17309979666ee80f82936107ff8b50058ddf`
+
+- `exp/runs/verificacao-20261217/malha/M4/inlist` — SHA-256 `90474891c0eded3cfea57160474983d523c6f5ac11b4f6cfb3e5ceb36a5f0237`
+
+- `exp/runs/verificacao-20261217/malha/M4/freqs_summary.txt` — SHA-256 `7d61a0e881a0171dcec140131d3f944b7156545b195473b1c06f86dbec45ce6f`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.profile` — SHA-256 `eef0c2f79172fa79d3329553b2e7530c1c68f909e01769b74a13bc43dcaa7191`
+
+- `exp/runs/verificacao-20261217/malha/M4/gyre.log` — SHA-256 `0d07634b981db55e329f36a4f0d9ed5f0fe3fdace27b8d338180d2cef9c73edb`
+
+- `exp/runs/verificacao-20261217/malha/M4/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/malha/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/malha/M4/LOGS/history.data` — SHA-256 `337d74a2850f1c81fa8b42d5065846e86e0678d799edf858ec06036ebc1599da`
+
+## AST-20261217T171426-fb758b — Análise de quatro modelos · malha
+
+**Registo:** 2026-12-17T17:14:26+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Recalcular os diagnósticos diretamente dos perfis e espectros da campanha.
+
+**Método e parâmetros:** Basu com PCHIP, 36 centros, razões 16–22 em frequência, coeficientes Ball–Gizon por dipolos BiSON e 27 modos de teste onde há inércias. Rotação sideral e sinódica separadas.
+
+**Resultado e limitações:** Verificações de idade, massa e som concluídas. Os resultados de cada resolução ficam em tabelas distintas.
+
+**Impacto no artigo:** As comparações válidas são internas aos pares. A dispersão entre resoluções não é um intervalo de confiança.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/runs/verificacao-20261217/malha/M1/inlist` — SHA-256 `717d74abeb2706b35f12c557c7908bde90dfa4518979874271b3879eedcccdbf`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.mesa` — SHA-256 `95489f36915d19cd0079feaaa5fbe24183345b23bcc158aa1b52a7ebcba0abfd`
+
+- `exp/runs/verificacao-20261217/malha/M1/run.log` — SHA-256 `9ee5bbe63008a88ba395970c111a5570768009a7b3057ac3b67f99d73024851f`
+
+- `exp/runs/verificacao-20261217/malha/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M1/LOGS/history.data` — SHA-256 `7ab85c91255ad67f8fbe0ae169bfd218148e1953adc6919f78e4fde1e98f797b`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.profile` — SHA-256 `b4b454a55d366cac39679c1a494bf831c53f1f84efc24664929e55f50fdad182`
+
+- `exp/runs/verificacao-20261217/malha/M1/freqs_summary.txt` — SHA-256 `bed425918007ddc76b6e6baf6694febb0dfdc578cbbef32da574403aa6937891`
+
+- `exp/runs/verificacao-20261217/malha/M2/inlist` — SHA-256 `c1e3884e81305dd558cf2c75043bee2054fbf30436cdeee66e6e4abdac7f68e2`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.mesa` — SHA-256 `b825f2761601293c1c438d4704c5f8b6d0d50ba0c89ae84588413fdb1c66845e`
+
+- `exp/runs/verificacao-20261217/malha/M2/run.log` — SHA-256 `505004e0949d26afea90f51f0f3eb38353782dbb7dad8ef5cb66a8c8b254a5aa`
+
+- `exp/runs/verificacao-20261217/malha/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M2/LOGS/history.data` — SHA-256 `18eded3c7247d09dc3caa27744ac43bf30284b661a1050f4a887db8674bbf855`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.profile` — SHA-256 `07c7340a97caffbac7a043184ace141e385fbb1f491c163dcae2c8717a529c60`
+
+- `exp/runs/verificacao-20261217/malha/M2/freqs_summary.txt` — SHA-256 `c9b657526c3fd2af69de4a8a1437164ca2f17f03aba88e0d241a89367dfcb0da`
+
+- `exp/runs/verificacao-20261217/malha/M3/inlist` — SHA-256 `5809787bab407a4ffa5f5fd522e43fc980e8644f75bc8aee391b0f1d10fdadd4`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.mesa` — SHA-256 `4119ff30c7e5a4b7a96a29cd9f63c732527ef906621d12fea10c364dccc4d653`
+
+- `exp/runs/verificacao-20261217/malha/M3/run.log` — SHA-256 `30c6ef0e963d72c56400251f68e4af147ade1d5a7d78ddadfa259cdc346fe679`
+
+- `exp/runs/verificacao-20261217/malha/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/malha/M3/LOGS/history.data` — SHA-256 `604d2a39fc4c1f9898fb0737292d7ab5f37e8045fa772f38351a482e03d12355`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.profile` — SHA-256 `06dfd22047ef951dd1067ffe56c6eb04e27ac9815281b0c8b2e767d3a49e3ac6`
+
+- `exp/runs/verificacao-20261217/malha/M3/freqs_summary.txt` — SHA-256 `72b4955355b8e7f49d99713ac5ca7134d08225f6ce73209d12cb339eaae8cd1d`
+
+- `exp/runs/verificacao-20261217/malha/M4/inlist` — SHA-256 `90474891c0eded3cfea57160474983d523c6f5ac11b4f6cfb3e5ceb36a5f0237`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.mesa` — SHA-256 `e585807bc73beb0342e41265bf7e17309979666ee80f82936107ff8b50058ddf`
+
+- `exp/runs/verificacao-20261217/malha/M4/run.log` — SHA-256 `9586791ea0d8ad600ffcc890bf0109ccb341f9d0612fe842a258f39b3dc6c1fb`
+
+- `exp/runs/verificacao-20261217/malha/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/malha/M4/LOGS/history.data` — SHA-256 `337d74a2850f1c81fa8b42d5065846e86e0678d799edf858ec06036ebc1599da`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.profile` — SHA-256 `eef0c2f79172fa79d3329553b2e7530c1c68f909e01769b74a13bc43dcaa7191`
+
+- `exp/runs/verificacao-20261217/malha/M4/freqs_summary.txt` — SHA-256 `7d61a0e881a0171dcec140131d3f944b7156545b195473b1c06f86dbec45ce6f`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+- `meta/student_project-package_26-27/SoundSpeed/basu_09.txt` — SHA-256 `accb9f0df84adf868b139f4a2f746e10bd02cd56290f42b60fec7e270c30cb78`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/analysis/diagnostics.py` — SHA-256 `8709796f789a6f297eec501a533dd4e73c971af3420a97a8921c012cdef56cee`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_malha.csv` — SHA-256 `50a8f769f3772037063ee5af6e54816fdf715d9b39f36fcbaaee4bf33adc5f3f`
+
+- `exp/runs/verificacao-20261217/resultados/modos_malha.csv` — SHA-256 `9237f26dafe7a531684529e458784cd408182f6ac812b6a6d126548d2ecfca28`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_malha.csv` — SHA-256 `ad19002ac665ca20f1364c4e251fa2ab4db6212932cb454c9ce4ee30a8bf5062`
+
+- `exp/runs/verificacao-20261217/resultados/som_malha.csv` — SHA-256 `d36b206cae64460d56fa839c0d587e3c0545ed52aa32e0a8eb1143bd4cf30ff5`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_malha.csv` — SHA-256 `67d03ad9f3b3378d6fe09dcece3803da6be8a8c83598b9ff0a8bab2076504232`
+
+## AST-20261217T171433-ab350e — Desdobramento com amplitude livre · malha
+
+**Registo:** 2026-12-17T17:14:33+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Distinguir a taxa média da forma prevista por M3 e M4.
+
+**Método e parâmetros:** Otimização do espectro em 18 pares e 27 modos não radiais com componentes fixas ou fator de escala sideral positivo. Na referência, 100 pares de injeções com a mesma realização de ruído por par, máscara de quatro dias, 2 hipóteses por perfil.
+
+**Resultado e limitações:** Ajustes terminados. Os testes de recuperação são condicionais ao modelo simétrico de picos. Não equivalem a observações independentes.
+
+**Impacto no artigo:** A comparação física com parâmetros fixos é distinta de ajustar posteriormente a amplitude.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/rotation.py` — SHA-256 `d3bfac0c51e179b71fd632300573f49bc4b8fbe060c36d871fd63090bef5329d`
+
+- `exp/runs/verificacao-20261217/malha/M3/freqs_summary.txt` — SHA-256 `72b4955355b8e7f49d99713ac5ca7134d08225f6ce73209d12cb339eaae8cd1d`
+
+- `exp/runs/verificacao-20261217/malha/M4/freqs_summary.txt` — SHA-256 `7d61a0e881a0171dcec140131d3f944b7156545b195473b1c06f86dbec45ce6f`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/golf-t2yv3pt9/obs/primary.npz` — SHA-256 `75666614bf55a5becae42617fb7aa3d19f45357ba8ba697e144f9f2d9222e4f5`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_malha.csv` — SHA-256 `572a62a57757cf556f4cac9a957ef865c88f36d1073efe5470fbacc9749f2888`
+
+## AST-20261217T171743-b41c49 — M3 · teste de tempo
+
+**Registo:** 2026-12-17T17:17:43+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** max_years_for_timestep=1.25d7, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 1974.4 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/runs/verificacao-20261217/base/rotation/star` — SHA-256 `2c6eadcda50be11602eecddcc75603d308419e3cbbdf2ae7cb8a24c2ff36080f`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M3/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/models/M3/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/models/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/models/M3/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.mod` — SHA-256 `f13aee05af9126efda7e46526e87f0ba890e745c5aa8a28b940d51f89d7187aa`
+
+- `exp/runs/verificacao-20261217/tempo/M3/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/runs/verificacao-20261217/tempo/M3/run.log` — SHA-256 `dc74c75f3eeb4e1647122ab8eae50dd2c4de40669747771d51940239b08acbd2`
+
+- `exp/runs/verificacao-20261217/tempo/M3/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.mesa` — SHA-256 `0c7b8b97a2ccb85266411e82168d577a8f982f23b7840101362c509ba763189c`
+
+- `exp/runs/verificacao-20261217/tempo/M3/inlist` — SHA-256 `c1f49b7bb06d4969eae8dd425b2e622a570f0678bdafdaaca043a846c4c14687`
+
+- `exp/runs/verificacao-20261217/tempo/M3/freqs_summary.txt` — SHA-256 `245cf397feac253b81b15765e0b704279fce3fdfe8f0f861de643774f9fbbdc7`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.profile` — SHA-256 `5ca93979710e78d4e248efe9596d94f8332abf2a3d7109cbfa964b1c6a0b627f`
+
+- `exp/runs/verificacao-20261217/tempo/M3/gyre.log` — SHA-256 `a0be9f25f14c5817a9facdf75414a689b804c17016cc422b289f87077986c295`
+
+- `exp/runs/verificacao-20261217/tempo/M3/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/tempo/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/tempo/M3/LOGS/history.data` — SHA-256 `bb8f4a89fa52ccea94b55e04d8c221b7f881089c5dd54cbfe4dcd5ea62644968`
+
+## AST-20261217T171927-b53127 — M4 · teste de tempo
+
+**Registo:** 2026-12-17T17:19:27+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Distinguir a dependência espacial da sensibilidade ao teto temporal.
+
+**Método e parâmetros:** max_years_for_timestep=1.25d7, MESA e GYRE com uma thread. Manter as entradas físicas e o precursor nos rotativos.
+
+**Resultado e limitações:** completed em 1902.9 s. Sem recalibração. O passo efetivo é adaptativo.
+
+**Impacto no artigo:** Controlo de discretização para o caderno de hipóteses.
+
+**Ficheiros no momento do registo:**
+
+- `exp/models/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/runs/verificacao-20261217/base/rotation/star` — SHA-256 `2c6eadcda50be11602eecddcc75603d308419e3cbbdf2ae7cb8a24c2ff36080f`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/analysis/hipoteses/refine.py` — SHA-256 `ad32d99ef4d294d1968cefae62748f449fff9757971d9a0ddd0a0c891c32ecd3`
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/models/M4/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/models/M4/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/models/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/models/M4/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.mod` — SHA-256 `db775d6dad690c878c56298a5d7726ca04676206b78db3d225f12c5d0af1f102`
+
+- `exp/runs/verificacao-20261217/tempo/M4/history_columns.list` — SHA-256 `23df3ecf64cc1629f9916ec88a71858cc499562ddb2fb44ef8c03c37ae3378af`
+
+- `exp/runs/verificacao-20261217/tempo/M4/run.log` — SHA-256 `610b0c99b522d99b68038e70c3e984cdb2f746d0dfcd5410551f975e5790c375`
+
+- `exp/runs/verificacao-20261217/tempo/M4/profile_columns.list` — SHA-256 `b6277ed567759e386b82b85ed6b0ec81f6aa0fbc86da61ec56d77808bee7c981`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.mesa` — SHA-256 `a820cfca9c76e43e2db6d07c204b852c764ec3d292aa882a67c922ac0cd85d19`
+
+- `exp/runs/verificacao-20261217/tempo/M4/inlist` — SHA-256 `e41ccdc1439872edfdd64b760792b2b26bbdb55c60eb3cab83d967bf38c6b6fc`
+
+- `exp/runs/verificacao-20261217/tempo/M4/freqs_summary.txt` — SHA-256 `5697b8739f84a6bf98fafaa04fbedbba92d3f140957d732675dd954d18ba263e`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.profile` — SHA-256 `a9180ba28732825a62ab9bf65409d7be3c15fb0ae0b9ac0e51b7f8924f086714`
+
+- `exp/runs/verificacao-20261217/tempo/M4/gyre.log` — SHA-256 `8f94edbe12fa66dc27e56f429a670dc61c43108e73f0e5c05c74350fb69c3094`
+
+- `exp/runs/verificacao-20261217/tempo/M4/initial.mod` — SHA-256 `da3d904b5197ee6a82f4496e0ba8a565c5d6088092aa8511cfc7611f618c4f85`
+
+- `exp/runs/verificacao-20261217/tempo/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/tempo/M4/LOGS/history.data` — SHA-256 `cf43221a786b585b5a09be386aec248da2f2406b9eecebf1622c73a1d29d9619`
+
+## AST-20261217T171938-c711e4 — Análise de quatro modelos · tempo
+
+**Registo:** 2026-12-17T17:19:38+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Recalcular os diagnósticos diretamente dos perfis e espectros da campanha.
+
+**Método e parâmetros:** Basu com PCHIP, 36 centros, razões 16–22 em frequência, coeficientes Ball–Gizon por dipolos BiSON e 27 modos de teste onde há inércias. Rotação sideral e sinódica separadas.
+
+**Resultado e limitações:** Verificações de idade, massa e som concluídas. Os resultados de cada resolução ficam em tabelas distintas.
+
+**Impacto no artigo:** As comparações válidas são internas aos pares. A dispersão entre resoluções não é um intervalo de confiança.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/runs/verificacao-20261217/tempo/M1/inlist` — SHA-256 `94a777257a61a52769ee247cc9709f3f2ad83cc52ec5bfbc2e62ca93a27faefd`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.mesa` — SHA-256 `37284f3e01e6d00c3de8314da827766c13208e25456e355bd73294d4be122a2e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/run.log` — SHA-256 `3131cefecc537cd7108a68f87bb938ef86e12f06ac1a7932035806f3f92500c5`
+
+- `exp/runs/verificacao-20261217/tempo/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/LOGS/history.data` — SHA-256 `a6d310cc84abedc733c65b5f6cdeb8d88dbcfaf385c6c512e80101f0e7f3ad5a`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.profile` — SHA-256 `dfe7623ee49cac93617037bc32475fabbf80ff2b5537023107a23541648877ce`
+
+- `exp/runs/verificacao-20261217/tempo/M1/freqs_summary.txt` — SHA-256 `7ad624cffd38d7a652daeee520c8f406d7f6307ebf9f6f36855630b82493afae`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.mesa` — SHA-256 `061fcccf82e47171f01b0e40bded1a503c7e600471b8e2e5fbfaca2cf6f6d12f`
+
+- `exp/runs/verificacao-20261217/tempo/M2/run.log` — SHA-256 `22d3cc89be66a2c9fd5b5639a4cedd4f89a51df51112633b60c14f9ac47d77a6`
+
+- `exp/runs/verificacao-20261217/tempo/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.profile` — SHA-256 `2fc892cb3143f907309a65d87c04d376e23bd46895a5dee2e194f3c1a04cdef7`
+
+- `exp/runs/verificacao-20261217/tempo/M2/freqs_summary.txt` — SHA-256 `3bb5e877b28ee8ace26934e13ff5e0c9a2b5f1312f733da2d1fdcd7f5173d891`
+
+- `exp/runs/verificacao-20261217/tempo/M3/inlist` — SHA-256 `c1f49b7bb06d4969eae8dd425b2e622a570f0678bdafdaaca043a846c4c14687`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.mesa` — SHA-256 `0c7b8b97a2ccb85266411e82168d577a8f982f23b7840101362c509ba763189c`
+
+- `exp/runs/verificacao-20261217/tempo/M3/run.log` — SHA-256 `dc74c75f3eeb4e1647122ab8eae50dd2c4de40669747771d51940239b08acbd2`
+
+- `exp/runs/verificacao-20261217/tempo/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/tempo/M3/LOGS/history.data` — SHA-256 `bb8f4a89fa52ccea94b55e04d8c221b7f881089c5dd54cbfe4dcd5ea62644968`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.profile` — SHA-256 `5ca93979710e78d4e248efe9596d94f8332abf2a3d7109cbfa964b1c6a0b627f`
+
+- `exp/runs/verificacao-20261217/tempo/M3/freqs_summary.txt` — SHA-256 `245cf397feac253b81b15765e0b704279fce3fdfe8f0f861de643774f9fbbdc7`
+
+- `exp/runs/verificacao-20261217/tempo/M4/inlist` — SHA-256 `e41ccdc1439872edfdd64b760792b2b26bbdb55c60eb3cab83d967bf38c6b6fc`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.mesa` — SHA-256 `a820cfca9c76e43e2db6d07c204b852c764ec3d292aa882a67c922ac0cd85d19`
+
+- `exp/runs/verificacao-20261217/tempo/M4/run.log` — SHA-256 `610b0c99b522d99b68038e70c3e984cdb2f746d0dfcd5410551f975e5790c375`
+
+- `exp/runs/verificacao-20261217/tempo/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/tempo/M4/LOGS/history.data` — SHA-256 `cf43221a786b585b5a09be386aec248da2f2406b9eecebf1622c73a1d29d9619`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.profile` — SHA-256 `a9180ba28732825a62ab9bf65409d7be3c15fb0ae0b9ac0e51b7f8924f086714`
+
+- `exp/runs/verificacao-20261217/tempo/M4/freqs_summary.txt` — SHA-256 `5697b8739f84a6bf98fafaa04fbedbba92d3f140957d732675dd954d18ba263e`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+- `meta/student_project-package_26-27/SoundSpeed/basu_09.txt` — SHA-256 `accb9f0df84adf868b139f4a2f746e10bd02cd56290f42b60fec7e270c30cb78`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/analysis/diagnostics.py` — SHA-256 `8709796f789a6f297eec501a533dd4e73c971af3420a97a8921c012cdef56cee`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_tempo.csv` — SHA-256 `a580bbeda3841977994798e9749af0ffdd64315c9951d32ace799410e4d137c4`
+
+- `exp/runs/verificacao-20261217/resultados/modos_tempo.csv` — SHA-256 `1738aa7952e99a8f14757e03bc8bc1c755f193f715312a635449313f20ceeca6`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_tempo.csv` — SHA-256 `2bcd611640387ad9020263765803e684948f527ce947c928fa4fdfdb0df4ee47`
+
+- `exp/runs/verificacao-20261217/resultados/som_tempo.csv` — SHA-256 `20c8e2ac02145fbe5a1e9dc210edbc080fb92fafc513e99070ffdb91d412be1d`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_tempo.csv` — SHA-256 `f951eedc0c01434d34e7342e5c6c36de9be02b3dde86376ec0e21fc8d9ab28f5`
+
+## AST-20261217T171942-92ee63 — Desdobramento com amplitude livre · tempo
+
+**Registo:** 2026-12-17T17:19:42+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Distinguir a taxa média da forma prevista por M3 e M4.
+
+**Método e parâmetros:** Otimização do espectro em 18 pares e 27 modos não radiais com componentes fixas ou fator de escala sideral positivo. Na referência, 100 pares de injeções com a mesma realização de ruído por par, máscara de quatro dias, 2 hipóteses por perfil.
+
+**Resultado e limitações:** Ajustes terminados. Os testes de recuperação são condicionais ao modelo simétrico de picos. Não equivalem a observações independentes.
+
+**Impacto no artigo:** A comparação física com parâmetros fixos é distinta de ajustar posteriormente a amplitude.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/rotation.py` — SHA-256 `d3bfac0c51e179b71fd632300573f49bc4b8fbe060c36d871fd63090bef5329d`
+
+- `exp/runs/verificacao-20261217/tempo/M3/freqs_summary.txt` — SHA-256 `245cf397feac253b81b15765e0b704279fce3fdfe8f0f861de643774f9fbbdc7`
+
+- `exp/runs/verificacao-20261217/tempo/M4/freqs_summary.txt` — SHA-256 `5697b8739f84a6bf98fafaa04fbedbba92d3f140957d732675dd954d18ba263e`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/golf-t2yv3pt9/obs/primary.npz` — SHA-256 `75666614bf55a5becae42617fb7aa3d19f45357ba8ba697e144f9f2d9222e4f5`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_tempo.csv` — SHA-256 `297a87fcddfc19d2fd564f515ed91998048ca0dd75b95dc2c98e55d069879097`
+
+## AST-20261217T171943-565a73 — Auditoria dos doze cálculos solares
+
+**Registo:** 2026-12-17T17:19:43+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Evitar a mistura de conjuntos incompletos e de valores anteriores.
+
+**Método e parâmetros:** Verificar versões, ficheiros, idades, massas, chaves de modos, dois extremos radiais, igualdade dos perfis usados pelo GYRE, precursor, alterações de parâmetros e catálogo GOLF.
+
+**Resultado e limitações:** Verificações concluídas. Os desvios de frequência são máximos absolutos em relação à base arquivada, não limites de erro físico.
+
+**Impacto no artigo:** Os controlos de malha e tempo ficam identificados separadamente.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/audit_run.py` — SHA-256 `1139eaa56a9e39fc89bb756ce260efb03846520d2bf03e19568e975ac3941afc`
+
+- `exp/runs/golf-t2yv3pt9/obs/catalog.csv` — SHA-256 `cdab824a89c7d6753ae27b0bb45726799d5511113b58fbb6f04cb19e2cebde93`
+
+- `exp/runs/golf-l0i6iw58/obs/catalog.csv` — SHA-256 `cdab824a89c7d6753ae27b0bb45726799d5511113b58fbb6f04cb19e2cebde93`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc.csv` — SHA-256 `750090a5d56612000ec2084b6fa56565c15dfd86a3ee71294b3cedfe3ee20bfb`
+
+- `exp/runs/golf-l0i6iw58/obs/mc.csv` — SHA-256 `750090a5d56612000ec2084b6fa56565c15dfd86a3ee71294b3cedfe3ee20bfb`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `exp/runs/golf-l0i6iw58/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.profile` — SHA-256 `e70aa5cbc0c04b7953f7213157b55510ba886c4bb3bd47c647fff0614c4256ad`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mod` — SHA-256 `5c68c09615f04d1dc70267732a151e6deb738b0d083cc973450614ca22654dcf`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.mesa` — SHA-256 `d7386c1acbf4e962095af9c881af2527b8a65c0a1007684f2aa449fe118caf4c`
+
+- `exp/runs/verificacao-20261217/base/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/verificacao-20261217/base/M1/run.log` — SHA-256 `f1210189358152a327cd764ee8bd79d2db0eb1a2374173b514222069908fcfa3`
+
+- `exp/runs/verificacao-20261217/base/M1/gyre.log` — SHA-256 `3b14466223a659f94561dcdd77a07b64a9f6098e2091a91a32840e6d336c6988`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/gyre.log` — SHA-256 `d067d112f627fb910fd6a212940e40e08d713ad6b103aef7a4cc5d3f4ee99e7b`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/freqs_summary.txt` — SHA-256 `1ae82dca1ae304d52716a4dfc49f39de6e43a9c3b72b7dc87b65785b9a36657a`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/gyre.log` — SHA-256 `5b29e365fc930f72acfae78a0b60cad8b851091e80d68849d2b9b3fa0c54165c`
+
+- `exp/runs/verificacao-20261217/spectra/M1/g_normal/freqs_summary.txt` — SHA-256 `94743a42e7ef7bfd74d12bd6b7ff4e646b2760fcabf5f9b87138a6ed33bbb18c`
+
+- `exp/runs/mesa-1ldkqzlh/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.profile` — SHA-256 `8ebb8753d47a1f5d4aa1fdd1849a211f150f9477294a485d0883cde36df3407e`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mod` — SHA-256 `92e2a465fa022f6465d490b7f9ffc60ebc8b69464c3e2e86bc8eb61bd5acd672`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.mesa` — SHA-256 `05298e58a628fe18e7bace6ed5f63c24e656d7d52e742c76be7ed05c1a3867cb`
+
+- `exp/runs/verificacao-20261217/base/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+- `exp/runs/verificacao-20261217/base/M2/run.log` — SHA-256 `ad5f6166a38787a5973431c11e9d90b0f34109e70b88cdfec00a0a3f37d013c0`
+
+- `exp/runs/verificacao-20261217/base/M2/gyre.log` — SHA-256 `a68466a7ea008ba66c8a60f6926905f8ede05bd12d116791d05dd437fa831424`
+
+- `exp/runs/verificacao-20261217/base/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/gyre.log` — SHA-256 `54db2dafed98cf2b3caecdcaf39d1982503b636b958a930585156f2cf6852542`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/freqs_summary.txt` — SHA-256 `85d6a76a7d478697ffa97286f39aea4d22fbd6a52d6964355e0ed84c1a1a9aec`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/gyre.log` — SHA-256 `a8ff2bf28edbd7482eb427c08bdf7a8b1c59024519c0e5e2f15e5f11ed58c677`
+
+- `exp/runs/verificacao-20261217/spectra/M2/g_normal/freqs_summary.txt` — SHA-256 `7b6664ea5e9badbb34d02a9f68b85e897f47f923c110d8a20383eb83526fd342`
+
+- `exp/runs/mesa-e_6g_6eq/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.profile` — SHA-256 `b4910bdf75e50a04bf234dae506c54c38ce571d33097fd0ff28fba8609823dcb`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mod` — SHA-256 `105bc2c5f85a618bbff6ef47ef613d3836129d98074e1772a78823be374cb2d1`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.mesa` — SHA-256 `2aeac648c2b644b06d63cb4da520a4f49e622d1c3d8f267e574c71f304e3dc8f`
+
+- `exp/runs/verificacao-20261217/base/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/runs/verificacao-20261217/base/M3/LOGS/history.data` — SHA-256 `9791de6a65273a61fb9965d188b36de8ff3b329d981563a38e3aa0670d32ea55`
+
+- `exp/runs/verificacao-20261217/base/M3/run.log` — SHA-256 `f6d73f2d3e7ea364e6ff8afe8b018a096e960fbd2965aecb70fca17ad04c5a56`
+
+- `exp/runs/verificacao-20261217/base/M3/gyre.log` — SHA-256 `658a034c0d330b9ca6e8ddc9bc3784bebdd1821b67f0dda2f5bf24938e47e948`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/gyre.log` — SHA-256 `a52acb76fd44593310f672918bd8202d21f79dc858132e5ba2468f66bce832f3`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/freqs_summary.txt` — SHA-256 `ab7f73f5136482a870f8b289b6674a9679958d2d8703badaa77a5b48f95fc726`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/gyre.log` — SHA-256 `02dfd8d1af6531d5e425e4a11cb96215e6ed78959aef9b9d6e83d9dfc6ab3ce9`
+
+- `exp/runs/verificacao-20261217/spectra/M3/g_normal/freqs_summary.txt` — SHA-256 `4e03540f227eaab686cf2b1988e6db0e70f52724b970725a598ecd6190479cdd`
+
+- `exp/runs/mesa-yzwb5626/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.profile` — SHA-256 `708af53db78faabfd55e8ec29f02d75660bb73d001a1ca3e81e6da9e52a28fdd`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mod` — SHA-256 `fe92cef85e7cf386e4311621bfb4ea2f7612200356ac8a6995036733a254d2df`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.mesa` — SHA-256 `8694ceaecfe367455beb1a61aaee9ba891f16f1c23a457a51b3084dcd3950be6`
+
+- `exp/runs/verificacao-20261217/base/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/base/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/runs/verificacao-20261217/base/M4/LOGS/history.data` — SHA-256 `94dd79d7aa6625b125f8a7209f0268fd1d83577692530ce62e7595c6df843e3e`
+
+- `exp/runs/verificacao-20261217/base/M4/run.log` — SHA-256 `c83164fc98a673076dc7de95613b1673b293da50f02e08ecfef01e04676ff249`
+
+- `exp/runs/verificacao-20261217/base/M4/gyre.log` — SHA-256 `4c0ae7c5c0495728fdfe52b0460e6aa203172ba8bf78086030ad34d89d6999ce`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/gyre.log` — SHA-256 `31297a8dbe824462ae649619a408110612b1102d9d669ef695c889801e0bbfb3`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/freqs_summary.txt` — SHA-256 `e1a560add5a2cbc7eb5cfc6a60ed989c0cbaf8cd3ab25d281942215c34db7f38`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/gyre.log` — SHA-256 `adb7b5f6d5f580cbe5eeefc87281d9632e0a97b9408813fb80c9f6ddb131c7f4`
+
+- `exp/runs/verificacao-20261217/spectra/M4/g_normal/freqs_summary.txt` — SHA-256 `1948e7bba1e3849799b682b1671bf1ca2eb898b6742e1b33b874f52849904bc2`
+
+- `exp/runs/mesa-8z1nt56x/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.profile` — SHA-256 `b4b454a55d366cac39679c1a494bf831c53f1f84efc24664929e55f50fdad182`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.mod` — SHA-256 `880bca1061c1d34e3d1dc62a21ca11b0abbc0a9c51b89b2d66918a819e29a36e`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.mesa` — SHA-256 `95489f36915d19cd0079feaaa5fbe24183345b23bcc158aa1b52a7ebcba0abfd`
+
+- `exp/runs/verificacao-20261217/malha/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M1/inlist` — SHA-256 `717d74abeb2706b35f12c557c7908bde90dfa4518979874271b3879eedcccdbf`
+
+- `exp/runs/verificacao-20261217/malha/M1/LOGS/history.data` — SHA-256 `7ab85c91255ad67f8fbe0ae169bfd218148e1953adc6919f78e4fde1e98f797b`
+
+- `exp/runs/verificacao-20261217/malha/M1/run.log` — SHA-256 `9ee5bbe63008a88ba395970c111a5570768009a7b3057ac3b67f99d73024851f`
+
+- `exp/runs/verificacao-20261217/malha/M1/gyre.log` — SHA-256 `3015701eac3c7b8d24f0665ab5828e62a7d5c8dcf13eef3c515fc0b65ae05e29`
+
+- `exp/runs/verificacao-20261217/malha/M1/freqs_summary.txt` — SHA-256 `bed425918007ddc76b6e6baf6694febb0dfdc578cbbef32da574403aa6937891`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.profile` — SHA-256 `07c7340a97caffbac7a043184ace141e385fbb1f491c163dcae2c8717a529c60`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.mod` — SHA-256 `7ac98872f834b1dada20933fa31a664e77659bac003d2210bd1d09f32b707812`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.mesa` — SHA-256 `b825f2761601293c1c438d4704c5f8b6d0d50ba0c89ae84588413fdb1c66845e`
+
+- `exp/runs/verificacao-20261217/malha/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/malha/M2/inlist` — SHA-256 `c1e3884e81305dd558cf2c75043bee2054fbf30436cdeee66e6e4abdac7f68e2`
+
+- `exp/runs/verificacao-20261217/malha/M2/LOGS/history.data` — SHA-256 `18eded3c7247d09dc3caa27744ac43bf30284b661a1050f4a887db8674bbf855`
+
+- `exp/runs/verificacao-20261217/malha/M2/run.log` — SHA-256 `505004e0949d26afea90f51f0f3eb38353782dbb7dad8ef5cb66a8c8b254a5aa`
+
+- `exp/runs/verificacao-20261217/malha/M2/gyre.log` — SHA-256 `53072c8a1d0e761bfc5fb5d133fe0d35b8f68fd6eaf7d2abdd0eaf6466b8a398`
+
+- `exp/runs/verificacao-20261217/malha/M2/freqs_summary.txt` — SHA-256 `c9b657526c3fd2af69de4a8a1437164ca2f17f03aba88e0d241a89367dfcb0da`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.profile` — SHA-256 `06dfd22047ef951dd1067ffe56c6eb04e27ac9815281b0c8b2e767d3a49e3ac6`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.mod` — SHA-256 `8c6caa7b1f764229c87507d520029849e892fd92d3edc0a9d598e731c8405cd5`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.mesa` — SHA-256 `4119ff30c7e5a4b7a96a29cd9f63c732527ef906621d12fea10c364dccc4d653`
+
+- `exp/runs/verificacao-20261217/malha/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/malha/M3/inlist` — SHA-256 `5809787bab407a4ffa5f5fd522e43fc980e8644f75bc8aee391b0f1d10fdadd4`
+
+- `exp/runs/verificacao-20261217/malha/M3/LOGS/history.data` — SHA-256 `604d2a39fc4c1f9898fb0737292d7ab5f37e8045fa772f38351a482e03d12355`
+
+- `exp/runs/verificacao-20261217/malha/M3/run.log` — SHA-256 `30c6ef0e963d72c56400251f68e4af147ade1d5a7d78ddadfa259cdc346fe679`
+
+- `exp/runs/verificacao-20261217/malha/M3/gyre.log` — SHA-256 `043d794294fbea69d59f3a330610768283500d4dc096fd978db0a7fe8e503f7e`
+
+- `exp/runs/verificacao-20261217/malha/M3/freqs_summary.txt` — SHA-256 `72b4955355b8e7f49d99713ac5ca7134d08225f6ce73209d12cb339eaae8cd1d`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.profile` — SHA-256 `eef0c2f79172fa79d3329553b2e7530c1c68f909e01769b74a13bc43dcaa7191`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.mod` — SHA-256 `1789cce325adaeacedfa44f9e32a24f28864e55bb8e0b2d7625fe1d510e8c94e`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.mesa` — SHA-256 `e585807bc73beb0342e41265bf7e17309979666ee80f82936107ff8b50058ddf`
+
+- `exp/runs/verificacao-20261217/malha/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/malha/M4/inlist` — SHA-256 `90474891c0eded3cfea57160474983d523c6f5ac11b4f6cfb3e5ceb36a5f0237`
+
+- `exp/runs/verificacao-20261217/malha/M4/LOGS/history.data` — SHA-256 `337d74a2850f1c81fa8b42d5065846e86e0678d799edf858ec06036ebc1599da`
+
+- `exp/runs/verificacao-20261217/malha/M4/run.log` — SHA-256 `9586791ea0d8ad600ffcc890bf0109ccb341f9d0612fe842a258f39b3dc6c1fb`
+
+- `exp/runs/verificacao-20261217/malha/M4/gyre.log` — SHA-256 `0d07634b981db55e329f36a4f0d9ed5f0fe3fdace27b8d338180d2cef9c73edb`
+
+- `exp/runs/verificacao-20261217/malha/M4/freqs_summary.txt` — SHA-256 `7d61a0e881a0171dcec140131d3f944b7156545b195473b1c06f86dbec45ce6f`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_malha.csv` — SHA-256 `50a8f769f3772037063ee5af6e54816fdf715d9b39f36fcbaaee4bf33adc5f3f`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.profile` — SHA-256 `dfe7623ee49cac93617037bc32475fabbf80ff2b5537023107a23541648877ce`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.mod` — SHA-256 `4e84966a565004c1665be4388bf7e78f67a431fcea578143c69caa021a4c5426`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.mesa` — SHA-256 `37284f3e01e6d00c3de8314da827766c13208e25456e355bd73294d4be122a2e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/inlist` — SHA-256 `94a777257a61a52769ee247cc9709f3f2ad83cc52ec5bfbc2e62ca93a27faefd`
+
+- `exp/runs/verificacao-20261217/tempo/M1/LOGS/history.data` — SHA-256 `a6d310cc84abedc733c65b5f6cdeb8d88dbcfaf385c6c512e80101f0e7f3ad5a`
+
+- `exp/runs/verificacao-20261217/tempo/M1/run.log` — SHA-256 `3131cefecc537cd7108a68f87bb938ef86e12f06ac1a7932035806f3f92500c5`
+
+- `exp/runs/verificacao-20261217/tempo/M1/gyre.log` — SHA-256 `3f5763040cf4355ad8a3bdccb51f662abcf9d2839b62671cac770b8838caf710`
+
+- `exp/runs/verificacao-20261217/tempo/M1/freqs_summary.txt` — SHA-256 `7ad624cffd38d7a652daeee520c8f406d7f6307ebf9f6f36855630b82493afae`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.profile` — SHA-256 `2fc892cb3143f907309a65d87c04d376e23bd46895a5dee2e194f3c1a04cdef7`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.mod` — SHA-256 `7b2def26e6edac0b9e2ebbd6ba2d345e92842e06a1e2086cde1dae3a6c65a125`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.mesa` — SHA-256 `061fcccf82e47171f01b0e40bded1a503c7e600471b8e2e5fbfaca2cf6f6d12f`
+
+- `exp/runs/verificacao-20261217/tempo/M2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+- `exp/runs/verificacao-20261217/tempo/M2/run.log` — SHA-256 `22d3cc89be66a2c9fd5b5639a4cedd4f89a51df51112633b60c14f9ac47d77a6`
+
+- `exp/runs/verificacao-20261217/tempo/M2/gyre.log` — SHA-256 `18bb1e02c86640286d3091eaf507accd03cc1ef6efa0302e5f9974e35443d4ed`
+
+- `exp/runs/verificacao-20261217/tempo/M2/freqs_summary.txt` — SHA-256 `3bb5e877b28ee8ace26934e13ff5e0c9a2b5f1312f733da2d1fdcd7f5173d891`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.profile` — SHA-256 `5ca93979710e78d4e248efe9596d94f8332abf2a3d7109cbfa964b1c6a0b627f`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.mod` — SHA-256 `f13aee05af9126efda7e46526e87f0ba890e745c5aa8a28b940d51f89d7187aa`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.mesa` — SHA-256 `0c7b8b97a2ccb85266411e82168d577a8f982f23b7840101362c509ba763189c`
+
+- `exp/runs/verificacao-20261217/tempo/M3/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/tempo/M3/inlist` — SHA-256 `c1f49b7bb06d4969eae8dd425b2e622a570f0678bdafdaaca043a846c4c14687`
+
+- `exp/runs/verificacao-20261217/tempo/M3/LOGS/history.data` — SHA-256 `bb8f4a89fa52ccea94b55e04d8c221b7f881089c5dd54cbfe4dcd5ea62644968`
+
+- `exp/runs/verificacao-20261217/tempo/M3/run.log` — SHA-256 `dc74c75f3eeb4e1647122ab8eae50dd2c4de40669747771d51940239b08acbd2`
+
+- `exp/runs/verificacao-20261217/tempo/M3/gyre.log` — SHA-256 `a0be9f25f14c5817a9facdf75414a689b804c17016cc422b289f87077986c295`
+
+- `exp/runs/verificacao-20261217/tempo/M3/freqs_summary.txt` — SHA-256 `245cf397feac253b81b15765e0b704279fce3fdfe8f0f861de643774f9fbbdc7`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.profile` — SHA-256 `a9180ba28732825a62ab9bf65409d7be3c15fb0ae0b9ac0e51b7f8924f086714`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.mod` — SHA-256 `db775d6dad690c878c56298a5d7726ca04676206b78db3d225f12c5d0af1f102`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.mesa` — SHA-256 `a820cfca9c76e43e2db6d07c204b852c764ec3d292aa882a67c922ac0cd85d19`
+
+- `exp/runs/verificacao-20261217/tempo/M4/gyre.in` — SHA-256 `7fe933fc9b4d61fe7aae53e6af5127e6a0c9639030617286ae6a7b7168ee5849`
+
+- `exp/runs/verificacao-20261217/tempo/M4/inlist` — SHA-256 `e41ccdc1439872edfdd64b760792b2b26bbdb55c60eb3cab83d967bf38c6b6fc`
+
+- `exp/runs/verificacao-20261217/tempo/M4/LOGS/history.data` — SHA-256 `cf43221a786b585b5a09be386aec248da2f2406b9eecebf1622c73a1d29d9619`
+
+- `exp/runs/verificacao-20261217/tempo/M4/run.log` — SHA-256 `610b0c99b522d99b68038e70c3e984cdb2f746d0dfcd5410551f975e5790c375`
+
+- `exp/runs/verificacao-20261217/tempo/M4/gyre.log` — SHA-256 `8f94edbe12fa66dc27e56f429a670dc61c43108e73f0e5c05c74350fb69c3094`
+
+- `exp/runs/verificacao-20261217/tempo/M4/freqs_summary.txt` — SHA-256 `5697b8739f84a6bf98fafaa04fbedbba92d3f140957d732675dd954d18ba263e`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_tempo.csv` — SHA-256 `a580bbeda3841977994798e9749af0ffdd64315c9951d32ace799410e4d137c4`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_base.csv` — SHA-256 `dd923cd80f9cf126416de7a8493bd0146f6f3cfceb4b1c0f7fbe492d0f509ac8`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_malha.csv` — SHA-256 `572a62a57757cf556f4cac9a957ef865c88f36d1073efe5470fbacc9749f2888`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_tempo.csv` — SHA-256 `297a87fcddfc19d2fd564f515ed91998048ca0dd75b95dc2c98e55d069879097`
+
+- `exp/runs/verificacao-20261217/resultados/auditoria.csv` — SHA-256 `9181e8121c7434048feb427cc760cf76a2e0c517027eda4bfd77e9e5415b20d8`
+
+## AST-20261217T172026-3b25f4 — Estabilidade das inferências ao refinar a malha e o passo temporal
+
+**Registo:** 2026-12-17T17:20:26+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Distinguir a dependência numérica do contraste entre as prescrições físicas.
+
+**Método e parâmetros:** Comparar as 12 evoluções auditadas. Sem recalibração. Os controlos usam uma thread e as evoluções de base duas. Repetir a comparação de custos na série C1–PM2 com corte de quatro dias.
+
+**Resultado e limitações:** M1 tem o menor RMS nos três diagnósticos estruturais e nas três configurações. A grande separação de M1 varia +0,0544 microHz com malha fina e +0,0330 microHz com teto temporal reduzido, face a 0,0149 microHz de dispersão condicional GOLF. M4 prevê desdobramento sinódico médio de 423,37, 418,07 e 425,93 nHz. Com passo curto, custo M3 menos M4 de 103,602 fixo ou -0,315 livre. Não é uma demonstração de convergência.
+
+**Impacto no artigo:** Hipóteses 29 a 31. A preferência de composição persiste. O sinal de transporte resulta sobretudo da escala de rotação e limita-se à comparação entre os dois modelos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_malha.csv` — SHA-256 `50a8f769f3772037063ee5af6e54816fdf715d9b39f36fcbaaee4bf33adc5f3f`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_tempo.csv` — SHA-256 `a580bbeda3841977994798e9749af0ffdd64315c9951d32ace799410e4d137c4`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_base.csv` — SHA-256 `dd923cd80f9cf126416de7a8493bd0146f6f3cfceb4b1c0f7fbe492d0f509ac8`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_malha.csv` — SHA-256 `572a62a57757cf556f4cac9a957ef865c88f36d1073efe5470fbacc9749f2888`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_tempo.csv` — SHA-256 `297a87fcddfc19d2fd564f515ed91998048ca0dd75b95dc2c98e55d069879097`
+
+- `exp/runs/verificacao-20261217/resultados/auditoria.csv` — SHA-256 `9181e8121c7434048feb427cc760cf76a2e0c517027eda4bfd77e9e5415b20d8`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos.csv` — SHA-256 `5f27309592fccc350e2356918815523c9c80c9d3b3b3d8d1bf13dfb77f3a2bfe`
+
+- `exp/runs/verificacao-20261217/audit.log` — SHA-256 `67e695c696a42f287c524213a8acf96a0d9d4161a46a6ebc8d7705e26d028a7d`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/analysis/hipoteses/validation.py` — SHA-256 `b561fb2cd1f50825e1877527ba2e218eacb30f200bdb359c2556347bf5c6e46c`
+
+- `exp/analysis/hipoteses/more.py` — SHA-256 `8a820b0ceb654c00f79b6ec74d99a9221489ae939f1b4cde86dff945814381f8`
+
+## AST-20261218T003055-38ccf1 — Raio final, média e forma dos intervalos radiais
+
+**Registo:** 2026-12-18T00:30:55+00:00 · **Tipo:** method · **Estado:** planned
+
+**Motivo:** Retomar o caderno após os 12 cálculos e separar a variação da escala de densidade e a melhoria da forma dos oito intervalos.
+
+**Método e parâmetros:** Revisão exploratória do conjunto já observado. Comparar a separação multiplicada por (R/R solar)^(3/2), os três alvos de calibração e a decomposição do erro quadrático. Conservar emparelhadas as 300 perturbações GOLF e BiSON nas duas bandas de treino e nas três resoluções.
+
+**Resultado e limitações:** Os 299 ficheiros da campanha com hash registado conferem. Auditoria em memória de 1140 frequências e controlo por QR confirmados. Os primeiros cálculos exploratórios sugerem que retirar a média enfraquece a distinção M1–M2 em malha fina. Verificar com novo cálculo e conservar tabelas, código e caderno anterior.
+
+**Impacto no artigo:** Extensão exploratória do caderno. Sem nova calibração ou alteração do artigo de referência.
+
+**Ficheiros no momento do registo:**
+
+- `meta/CONTEXTO_ASTRA.txt` — SHA-256 `60a28b3b83e66c89e313f745331806a5a0b7295f6b91bf37cb3d077942266141`
+
+- `exp/runs/verificacao-20261217/antes-20261218/book.py` — SHA-256 `f851453402dc78945981b9d348556f45d900e867c960c42db4e343677f6fed96`
+
+- `exp/runs/verificacao-20261217/antes-20261218/make_book.py` — SHA-256 `46ff14fee596780067827e9ed46e55c312536419e2678010bae24c4835316c87`
+
+- `exp/runs/verificacao-20261217/antes-20261218/more.py` — SHA-256 `8a820b0ceb654c00f79b6ec74d99a9221489ae939f1b4cde86dff945814381f8`
+
+- `exp/runs/verificacao-20261217/antes-20261218/observed.py` — SHA-256 `25a900f967a7c5951c99162405819a73895167b2fb91e04eed3a98aa5e259273`
+
+- `exp/runs/verificacao-20261217/antes-20261218/package_book.py` — SHA-256 `6a7f21e0d4b231e387d187dd0115113d3a33a9d913926cbaaa3b0c29f093ee15`
+
+- `exp/runs/verificacao-20261217/antes-20261218/reproduzir.md` — SHA-256 `19eb0387a950cd7c06eac3cabbc6185c53f8b469dfbd7b0a968b0a95e1da59ad`
+
+- `exp/runs/verificacao-20261217/antes-20261218/structure.py` — SHA-256 `1e4e5aa8ffd375b30e5b07ccac3a43b29168e3df963bd2897493ea2ee92e5617`
+
+- `exp/runs/verificacao-20261217/antes-20261218/validation.py` — SHA-256 `b561fb2cd1f50825e1877527ba2e218eacb30f200bdb359c2556347bf5c6e46c`
+
+- `exp/runs/verificacao-20261217/artigo/caderno.pdf` — SHA-256 `28160db981bc0393223ce659bad4b985d94515e690fd7a834378ad59647d46c0`
+
+- `exp/runs/verificacao-20261217/resultados/auditoria.csv` — SHA-256 `9181e8121c7434048feb427cc760cf76a2e0c517027eda4bfd77e9e5415b20d8`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_malha.csv` — SHA-256 `50a8f769f3772037063ee5af6e54816fdf715d9b39f36fcbaaee4bf33adc5f3f`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_tempo.csv` — SHA-256 `a580bbeda3841977994798e9749af0ffdd64315c9951d32ace799410e4d137c4`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos_corrigidos.csv` — SHA-256 `a9efc6d29df2aa10716ca20d5c2f116a98d03edefbacc25f2b652e42502156c5`
+
+- `exp/runs/verificacao-20261217/resultados/separacao_corrigida.csv` — SHA-256 `44ec056751503c732407e3a362d6c1dc739aef18a55d710845fce5ce7646e96c`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/analysis/hipoteses/check.py` — SHA-256 `b8e90a15c7b996da7c49d5d223e2dc85f67d68b468fce088ca8add486ad203a3`
+
+- `exp/analysis/hipoteses/extended.py` — SHA-256 `10a9a561187699d3696e9d681350c55c4b5a2d310216259f42af906f484fbd77`
+
+- `exp/analysis/hipoteses/robustness.py` — SHA-256 `a36a04a61ac1a14231ec21d7ac5ec0c7e67aa6592fa198f7bf8284c0d0f2a5f0`
+
+- `exp/analysis/hipoteses/audit_run.py` — SHA-256 `1139eaa56a9e39fc89bb756ce260efb03846520d2bf03e19568e975ac3941afc`
+
+## AST-20261218T003150-10e17b — Escala de densidade e padrão dos intervalos radiais
+
+**Registo:** 2026-12-18T00:31:50+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Quantificar que parte da sensibilidade à resolução acompanha o raio e separar o efeito da média na correção de superfície.
+
+**Método e parâmetros:** Doze estruturas. Homologia a massa fixa. Teste dos três alvos só em M1 e M2. Decomposição exata do erro quadrático médio em oito intervalos. QR, bandas 12–25 e 14–23, 300 vetores GOLF centrados e erros BiSON gaussianos independentes com semente 20261217, comuns às seis comparações.
+
+**Resultado e limitações:** Verificadas as identidades, a covariância dos oito intervalos, as dispersões e os percentis de base. Não há inércias nos catálogos nativos dos controlos rotativos. A análise da forma nesses modelos limita-se à banda principal de base. Não houve recalibração.
+
+**Impacto no artigo:** Hipóteses 32–34 do caderno. A comparação por homologia é descritiva e as recuperações são condicionais ao ruído adotado.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/inputs.json` — SHA-256 `cdc6d0f5d75af3419d82ba2132f8f32608e9e8eb6bee477fee31c8f8351c64df`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/radial.py` — SHA-256 `892defe3364c64f901c2137513790ac04ccf45d64cedd9d5a6dc31abe1128adb`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/analysis/calibration.py` — SHA-256 `d06543d8d5ed690ff4d5f84770d7f44be1701211aed7d27e0226adf71dc2cd47`
+
+- `exp/analysis/golf.py` — SHA-256 `32cebe5b97c329b25dc60be8e37b27515d0bbe477754f89dc5d972625dafcf6e`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+- `meta/baseres/sun/dados/GOLF_Lazrek1997.csv` — SHA-256 `3315a84fa8e1eea2cb831f3446a38d073b05dbc0405b753cfc03d17f53d1522d`
+
+- `exp/runs/verificacao-20261217/resultados/covariance.csv` — SHA-256 `664616796b1b6647ae73b98364b8bf20a9e6b55bb3cba92385518ddab02d0961`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos_corrigidos.csv` — SHA-256 `a9efc6d29df2aa10716ca20d5c2f116a98d03edefbacc25f2b652e42502156c5`
+
+- `exp/runs/verificacao-20261217/resultados/separacao_corrigida.csv` — SHA-256 `44ec056751503c732407e3a362d6c1dc739aef18a55d710845fce5ce7646e96c`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/spectra/M1/p_normal/freqs_summary.txt` — SHA-256 `1ae82dca1ae304d52716a4dfc49f39de6e43a9c3b72b7dc87b65785b9a36657a`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/verificacao-20261217/spectra/M2/p_normal/freqs_summary.txt` — SHA-256 `85d6a76a7d478697ffa97286f39aea4d22fbd6a52d6964355e0ed84c1a1a9aec`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+- `exp/runs/verificacao-20261217/spectra/M3/p_normal/freqs_summary.txt` — SHA-256 `ab7f73f5136482a870f8b289b6674a9679958d2d8703badaa77a5b48f95fc726`
+
+- `exp/runs/verificacao-20261217/base/M3/LOGS/history.data` — SHA-256 `9791de6a65273a61fb9965d188b36de8ff3b329d981563a38e3aa0670d32ea55`
+
+- `exp/runs/verificacao-20261217/spectra/M4/p_normal/freqs_summary.txt` — SHA-256 `e1a560add5a2cbc7eb5cfc6a60ed989c0cbaf8cd3ab25d281942215c34db7f38`
+
+- `exp/runs/verificacao-20261217/base/M4/LOGS/history.data` — SHA-256 `94dd79d7aa6625b125f8a7209f0268fd1d83577692530ce62e7595c6df843e3e`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_malha.csv` — SHA-256 `50a8f769f3772037063ee5af6e54816fdf715d9b39f36fcbaaee4bf33adc5f3f`
+
+- `exp/runs/verificacao-20261217/malha/M1/freqs_summary.txt` — SHA-256 `bed425918007ddc76b6e6baf6694febb0dfdc578cbbef32da574403aa6937891`
+
+- `exp/runs/verificacao-20261217/malha/M1/LOGS/history.data` — SHA-256 `7ab85c91255ad67f8fbe0ae169bfd218148e1953adc6919f78e4fde1e98f797b`
+
+- `exp/runs/verificacao-20261217/malha/M2/freqs_summary.txt` — SHA-256 `c9b657526c3fd2af69de4a8a1437164ca2f17f03aba88e0d241a89367dfcb0da`
+
+- `exp/runs/verificacao-20261217/malha/M2/LOGS/history.data` — SHA-256 `18eded3c7247d09dc3caa27744ac43bf30284b661a1050f4a887db8674bbf855`
+
+- `exp/runs/verificacao-20261217/malha/M3/freqs_summary.txt` — SHA-256 `72b4955355b8e7f49d99713ac5ca7134d08225f6ce73209d12cb339eaae8cd1d`
+
+- `exp/runs/verificacao-20261217/malha/M3/LOGS/history.data` — SHA-256 `604d2a39fc4c1f9898fb0737292d7ab5f37e8045fa772f38351a482e03d12355`
+
+- `exp/runs/verificacao-20261217/malha/M4/freqs_summary.txt` — SHA-256 `7d61a0e881a0171dcec140131d3f944b7156545b195473b1c06f86dbec45ce6f`
+
+- `exp/runs/verificacao-20261217/malha/M4/LOGS/history.data` — SHA-256 `337d74a2850f1c81fa8b42d5065846e86e0678d799edf858ec06036ebc1599da`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_tempo.csv` — SHA-256 `a580bbeda3841977994798e9749af0ffdd64315c9951d32ace799410e4d137c4`
+
+- `exp/runs/verificacao-20261217/tempo/M1/freqs_summary.txt` — SHA-256 `7ad624cffd38d7a652daeee520c8f406d7f6307ebf9f6f36855630b82493afae`
+
+- `exp/runs/verificacao-20261217/tempo/M1/LOGS/history.data` — SHA-256 `a6d310cc84abedc733c65b5f6cdeb8d88dbcfaf385c6c512e80101f0e7f3ad5a`
+
+- `exp/runs/verificacao-20261217/tempo/M2/freqs_summary.txt` — SHA-256 `3bb5e877b28ee8ace26934e13ff5e0c9a2b5f1312f733da2d1fdcd7f5173d891`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+- `exp/runs/verificacao-20261217/tempo/M3/freqs_summary.txt` — SHA-256 `245cf397feac253b81b15765e0b704279fce3fdfe8f0f861de643774f9fbbdc7`
+
+- `exp/runs/verificacao-20261217/tempo/M3/LOGS/history.data` — SHA-256 `bb8f4a89fa52ccea94b55e04d8c221b7f881089c5dd54cbfe4dcd5ea62644968`
+
+- `exp/runs/verificacao-20261217/tempo/M4/freqs_summary.txt` — SHA-256 `5697b8739f84a6bf98fafaa04fbedbba92d3f140957d732675dd954d18ba263e`
+
+- `exp/runs/verificacao-20261217/tempo/M4/LOGS/history.data` — SHA-256 `cf43221a786b585b5a09be386aec248da2f2406b9eecebf1622c73a1d29d9619`
+
+- `exp/runs/verificacao-20261217/resultados/escala_raio.csv` — SHA-256 `1f4d977268e91831fe286744f330ca2a19942bef91120d64460081ac0d64397e`
+
+- `exp/runs/verificacao-20261217/resultados/padrao_radial.csv` — SHA-256 `b978e3d610853c5ab18f77294045749a4d43c08021bcfcc7f656a10dbe03eb53`
+
+- `exp/runs/verificacao-20261217/resultados/contraste_radial.csv` — SHA-256 `ca08fb1944576484a6effe8221c7406aebed1cbea50fb3b8b8dcffd32aedfa6d`
+
+- `exp/runs/verificacao-20261217/resultados/ensaios_radiais.csv` — SHA-256 `dda5e7a948373dacff9db60e826f37e8530f1126bdc070f0e0a3a9e8f008ca93`
+
+## AST-20261218T003358-5f88cf — Primeira composição do caderno de 34 hipóteses
+
+**Registo:** 2026-12-18T00:33:58+00:00 · **Tipo:** editorial · **Estado:** failed
+
+**Motivo:** Fechar os três diagnósticos radiais com resultados dos controlos.
+
+**Método e parâmetros:** Gerar TeX e figuras de 34 páginas. Tectonic 0.17.0, apenas recursos locais.
+
+**Resultado e limitações:** Foram gerados índice, texto e gráficos. A cache predefinida do Tectonic não era gravável e a compilação não arrancou. Repetir com uma cópia temporária da cache do projeto.
+
+**Impacto no artigo:** Falha de preparação do motor do caderno, sem alteração dos resultados.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/prova34.build.log` — SHA-256 `9d759351271230b87e5af7060eafb9604092d2b1cd6d788a15bd6a39c30ca8bc`
+
+- `exp/runs/verificacao-20261217/prova34/caderno.tex` — SHA-256 `3e6681993ec924eb502783cdafbefa3705d7cc3d00289cfeadb57b3f82f8e63b`
+
+- `exp/runs/verificacao-20261217/prova34/indice.csv` — SHA-256 `98837aad24675f096c7aede4e243cb586411cd065d7b9db387cb78b0dddbabb2`
+
+- `exp/runs/verificacao-20261217/prova34/hipoteses.tex` — SHA-256 `69c1691a17a62dd2a66f53095e43e72c944f9dd129a6d641af1557e233eeff7d`
+
+- `exp/runs/verificacao-20261217/prova34/cut4_band.npz` — SHA-256 `0718fe0ac7c60cf3a77dd4a0946edf534be6b2a9208fa3f1009975e6204b014d`
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `6dec1f8983bbad291d922ef08e51c6e4c47549ae88825c91bf1e646eeb7645a5`
+
+- `exp/analysis/hipoteses/make_book.py` — SHA-256 `998ad2e36e20744c094a0b05041d339712e85326b0e560b8b3224ecd9a1c6e3b`
+
+- `exp/analysis/hipoteses/structure.py` — SHA-256 `3c7c32fe147b31201968446870215a53e7f2c8fb4ecbb49219569870d29c78c7`
+
+- `exp/analysis/hipoteses/observed.py` — SHA-256 `3f35a8c2c4a7e4185a2772ec0ac4b028df37e54e71a7fde04cec3318e27a3bb8`
+
+- `exp/analysis/hipoteses/more.py` — SHA-256 `4b5ea11f9507fd6c6384f06f8ef718e27d51b4e4aab153d005d8337d2dbb7783`
+
+- `exp/analysis/hipoteses/validation.py` — SHA-256 `b46709191c018fc262b01664622eedfb5db9f22546d79667d10078dbc73d7313`
+
+- `exp/analysis/hipoteses/radial_pages.py` — SHA-256 `3d9e40a89463318b26da5996d28164e6369c07509e9a8243b2da8f21be38a960`
+
+## AST-20261218T003753-b93a74 — Primeiro teste isolado do pacote do caderno
+
+**Registo:** 2026-12-18T00:37:53+00:00 · **Tipo:** software · **Estado:** failed
+
+**Motivo:** Verificar a reprodução fora da árvore de trabalho.
+
+**Método e parâmetros:** Descompactar o arquivo num diretório novo, verificar SHA-256 e usar a opção de leitura --check da auditoria.
+
+**Resultado e limitações:** Os 466 ficheiros conferem. A auditoria parou por ausência do gyre.log da referência histórica de M1. Adicionar os registos dos quatro catálogos históricos e testar novamente.
+
+**Impacto no artigo:** O problema de empacotamento não afeta os números do caderno.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/teste-arquivo.EHw6TM/Astrolab-34.zip` — SHA-256 `53548c41ef8ddeb51ac6471cdd03487eaf197ddb4eec7acdeccf5898650b0ab8`
+
+- `exp/runs/verificacao-20261217/teste-arquivo.EHw6TM/check-files.log` — SHA-256 `2699ad3048e052b38c19b8204c15915f334590fe81e43be476d908d105763018`
+
+- `exp/analysis/hipoteses/package_book.py` — SHA-256 `480d5c32e2bd7b2038c92e740f6da16f098617749df15719d3577da10b5cb8bc`
+
+- `exp/analysis/hipoteses/audit_run.py` — SHA-256 `33d4aab3ca3f0fc4090e4e7be8b89d4728ce74bcb06fb9bf9d36ee8bdfb45b95`
+
+- `exp/analysis/hipoteses/observed.py` — SHA-256 `4a4440eb036db2903edb40aa511bdf135c8b08f2a5cc867d44ed4378d99e15a2`
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `e801b29f93d2624940cd968afe05e6fc26129a39deabc166ed4a03c72139ebd2`
+
+- `exp/runs/verificacao-20261217/reproduzir.md` — SHA-256 `af84969b9a8e4c1090779e620f6b458b633c5e2015bca980f82629fb3bcdab28`
+
+## AST-20261218T003807-816d7d — A melhoria dos intervalos não se reduz à separação média
+
+**Registo:** 2026-12-18T00:38:07+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Interpretar o teste exploratório AST-20261218T003150-10e17b sem confundir a resolução com uma nova calibração.
+
+**Método e parâmetros:** Comparar os desvios a densidade média comum, contar violações da tolerância de 0,00015 em módulo logarítmico e retirar a média dos erros nas ordens 15–23. Contrastar M1 e M2 usando duas bandas de dipolos e as mesmas 300 realizações em cada variante.
+
+**Resultado e limitações:** Em M1, a malha desloca a separação em +54,41 nHz ou −4,31 nHz à escala de raio solar. Os quatro controlos estruturais ficam fora de pelo menos duas tolerâncias. Em M1 de base, 89,5 por cento da queda do erro quadrático médio deve-se à média, mas o RMS centrado também cai de 0,331 para 0,229 microHz. Na banda 12–25, M1 supera M2 em 297, 260 e 276 dos 300 casos, respetivamente na base, malha fina e passo curto. O intervalo central de 95 por cento da diferença abrange zero nos dois controlos, mas não na banda 14–23. As seis comparações partilham as mesmas observações.
+
+**Impacto no artigo:** Hipóteses 32–34. A escolha de M1 pelo som mantém-se. O padrão centrado é menos discriminante e depende da banda. A transformação por homologia não demonstra convergência.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/radial.py` — SHA-256 `892defe3364c64f901c2137513790ac04ccf45d64cedd9d5a6dc31abe1128adb`
+
+- `exp/analysis/hipoteses/radial_pages.py` — SHA-256 `190f33c4c8374f6379ca481ec0930cdfabd114eb3691612c11fb9b71215dbe8a`
+
+- `exp/runs/verificacao-20261217/resultados/escala_raio.csv` — SHA-256 `1f4d977268e91831fe286744f330ca2a19942bef91120d64460081ac0d64397e`
+
+- `exp/runs/verificacao-20261217/resultados/padrao_radial.csv` — SHA-256 `b978e3d610853c5ab18f77294045749a4d43c08021bcfcc7f656a10dbe03eb53`
+
+- `exp/runs/verificacao-20261217/resultados/contraste_radial.csv` — SHA-256 `ca08fb1944576484a6effe8221c7406aebed1cbea50fb3b8b8dcffd32aedfa6d`
+
+- `exp/runs/verificacao-20261217/resultados/ensaios_radiais.csv` — SHA-256 `dda5e7a948373dacff9db60e826f37e8530f1126bdc070f0e0a3a9e8f008ca93`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos_corrigidos.csv` — SHA-256 `a9efc6d29df2aa10716ca20d5c2f116a98d03edefbacc25f2b652e42502156c5`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h32.pdf` — SHA-256 `4413a185669bfbe6acd8474bc9a181c28f3754eb928870f9d375570f407c2da4`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h33.pdf` — SHA-256 `c081e4eb07d38fb017790ec73df4345df7d9d30c64511b2a409d3f9c8dd0a47d`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h34.pdf` — SHA-256 `79274562c04d66c1264ef430dc194895526cd1c8c71e28796fc5a4dc66aa8d38`
+
+## AST-20261218T003852-2692e6 — Caderno de 34 hipóteses com os controlos de resolução e a análise radial
+
+**Registo:** 2026-12-18T00:38:52+00:00 · **Tipo:** editorial · **Estado:** completed
+
+**Motivo:** Fechar o documento autónomo a uma pergunta por página e verificar a versão que segue com os dados.
+
+**Método e parâmetros:** Partir da prova de 31 hipóteses. Acrescentar as páginas 32 a 34, rever a apresentação dos controlos, corrigir o título cortado na figura 29, as marcas de ordem radial, as expressões do tempo acústico e o índice. Tectonic 0.17.0 com cache local. Inspecionar a renderização integral, margens, contornos das 34 figuras, marcadores e correspondência das secções.
+
+**Resultado e limitações:** Após AST-20261218T003358-5f88cf, compilação concluída sem avisos de composição. Confirmadas 34 páginas A4 com 34 entradas no índice, 34 marcadores e 34 figuras. Os ficheiros anteriores foram preservados. O texto interpreta a campanha de 17 de dezembro.
+
+**Impacto no artigo:** Caderno autónomo, com fundamento físico, método, resultados e interpretação por hipótese. Sem alteração do texto do artigo principal.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/verificacao-20261217/artigo/caderno.pdf` — SHA-256 `28160db981bc0393223ce659bad4b985d94515e690fd7a834378ad59647d46c0`
+
+- `exp/runs/verificacao-20261217/artigo/indice.csv` — SHA-256 `860c7bff9ac213b7e2315da8de2547eeb178b2c5f0d7e3e62b4b96f370b7abba`
+
+- `exp/runs/verificacao-20261217/prova34/caderno.pdf` — SHA-256 `e61cd39588d779ecbf7a252e431e95a1b53e4b189ec2cc92f3d84c9d03a01f19`
+
+- `exp/runs/verificacao-20261217/prova34/figuras/h29.pdf` — SHA-256 `671e409a46c2b18dc772198b693b3171b64b73e286e8f4e848dab4dbd88d6ddc`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/book.py` — SHA-256 `6dec1f8983bbad291d922ef08e51c6e4c47549ae88825c91bf1e646eeb7645a5`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/make_book.py` — SHA-256 `998ad2e36e20744c094a0b05041d339712e85326b0e560b8b3224ecd9a1c6e3b`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/more.py` — SHA-256 `4b5ea11f9507fd6c6384f06f8ef718e27d51b4e4aab153d005d8337d2dbb7783`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/observed.py` — SHA-256 `3f35a8c2c4a7e4185a2772ec0ac4b028df37e54e71a7fde04cec3318e27a3bb8`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/radial_pages.py` — SHA-256 `3d9e40a89463318b26da5996d28164e6369c07509e9a8243b2da8f21be38a960`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/structure.py` — SHA-256 `3c7c32fe147b31201968446870215a53e7f2c8fb4ecbb49219569870d29c78c7`
+
+- `exp/runs/verificacao-20261217/prova34/fontes/validation.py` — SHA-256 `b46709191c018fc262b01664622eedfb5db9f22546d79667d10078dbc73d7313`
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `e801b29f93d2624940cd968afe05e6fc26129a39deabc166ed4a03c72139ebd2`
+
+- `exp/analysis/hipoteses/make_book.py` — SHA-256 `998ad2e36e20744c094a0b05041d339712e85326b0e560b8b3224ecd9a1c6e3b`
+
+- `exp/analysis/hipoteses/structure.py` — SHA-256 `a69a35b9aa5207e150081583d88528f160125f37ae1384b45d437c5d4444e01c`
+
+- `exp/analysis/hipoteses/observed.py` — SHA-256 `4a4440eb036db2903edb40aa511bdf135c8b08f2a5cc867d44ed4378d99e15a2`
+
+- `exp/analysis/hipoteses/more.py` — SHA-256 `79c41baefefca3efde4c45a0bddac7457b6ab2c931528cd6490803585806afe1`
+
+- `exp/analysis/hipoteses/validation.py` — SHA-256 `5bd2f6125681dba1645c8c8517a3fe2d258b9d968480c51abd950100d9ca4b00`
+
+- `exp/analysis/hipoteses/radial_pages.py` — SHA-256 `190f33c4c8374f6379ca481ec0930cdfabd114eb3691612c11fb9b71215dbe8a`
+
+- `exp/analysis/hipoteses/equations.py` — SHA-256 `083e83d07355faed0f165f6d4c2b26907b42049c140e897e7cfae64e2668eb75`
+
+- `meta/report/main.tex` — SHA-256 `cc95e7802386e4355e4096737419f655efe2420672dbf4b60527b009b95a37e2`
+
+- `exp/runs/verificacao-20261217/resultados/acerto_conjunto.csv` — SHA-256 `9b18ec39305bbb33705c609b0f4b69c61cbfc9c132876e424f7eed2675ce94c4`
+
+- `exp/runs/verificacao-20261217/resultados/acf.csv` — SHA-256 `4d4e635f88b4efb666f9892feb48f529cf1f3474ac8c8edbee9311aa1000d679`
+
+- `exp/runs/verificacao-20261217/resultados/auditoria.csv` — SHA-256 `9181e8121c7434048feb427cc760cf76a2e0c517027eda4bfd77e9e5415b20d8`
+
+- `exp/runs/verificacao-20261217/resultados/bandas.csv` — SHA-256 `93b0c6c0fd07c8bf8c12589c697c73e1d388ce6e2a3637e4fc738cfffb114a21`
+
+- `exp/runs/verificacao-20261217/resultados/confusao.csv` — SHA-256 `9f6affe2322ebc4beefc0c2753df517e451be0a25d121360e301e0d9bbdd4b29`
+
+- `exp/runs/verificacao-20261217/resultados/contraste_radial.csv` — SHA-256 `ca08fb1944576484a6effe8221c7406aebed1cbea50fb3b8b8dcffd32aedfa6d`
+
+- `exp/runs/verificacao-20261217/resultados/correlation.csv` — SHA-256 `3ce6e59aef446655c6b74142c96be55ec98b2d3cee521646c56f4f570add04c8`
+
+- `exp/runs/verificacao-20261217/resultados/covariance.csv` — SHA-256 `664616796b1b6647ae73b98364b8bf20a9e6b55bb3cba92385518ddab02d0961`
+
+- `exp/runs/verificacao-20261217/resultados/ensaios_radiais.csv` — SHA-256 `dda5e7a948373dacff9db60e826f37e8530f1126bdc070f0e0a3a9e8f008ca93`
+
+- `exp/runs/verificacao-20261217/resultados/escala_raio.csv` — SHA-256 `1f4d977268e91831fe286744f330ca2a19942bef91120d64460081ac0d64397e`
+
+- `exp/runs/verificacao-20261217/resultados/graus.csv` — SHA-256 `6ba48717b1e30fc7ab35251322571871a929f01b55845b64b92129ea23e12705`
+
+- `exp/runs/verificacao-20261217/resultados/incertezas.csv` — SHA-256 `4573cc5f405b14641464466c0c7f5dbd66b73c71486234fdbe5a4b9d3c19fb6f`
+
+- `exp/runs/verificacao-20261217/resultados/injections.csv` — SHA-256 `c811895f8b584f8796cfa817a2613e2310eee7869af45193a721b1ca40181e32`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos.csv` — SHA-256 `5f27309592fccc350e2356918815523c9c80c9d3b3b3d8d1bf13dfb77f3a2bfe`
+
+- `exp/runs/verificacao-20261217/resultados/intervalos_corrigidos.csv` — SHA-256 `a9efc6d29df2aa10716ca20d5c2f116a98d03edefbacc25f2b652e42502156c5`
+
+- `exp/runs/verificacao-20261217/resultados/larguras.csv` — SHA-256 `adb374fc09c8ead87988302bb6c70024b3c1be0429d6f25a83f27ec8514205d2`
+
+- `exp/runs/verificacao-20261217/resultados/mascaras.csv` — SHA-256 `d8bdba77bba45c97cd0e8f1cb7711bd76a65fd83fd33eb71f5603ad37986e447`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_base.csv` — SHA-256 `5c922b8637801fd2258b003ac51e713c6866483617077f454e8212182ad37c02`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_malha.csv` — SHA-256 `50a8f769f3772037063ee5af6e54816fdf715d9b39f36fcbaaee4bf33adc5f3f`
+
+- `exp/runs/verificacao-20261217/resultados/modelos_tempo.csv` — SHA-256 `a580bbeda3841977994798e9749af0ffdd64315c9951d32ace799410e4d137c4`
+
+- `exp/runs/verificacao-20261217/resultados/modos_base.csv` — SHA-256 `8e9fdb598ce7e9b8caad8021873a3e270a1cfa758a71e7a40bdb1005b7ed1dad`
+
+- `exp/runs/verificacao-20261217/resultados/modos_malha.csv` — SHA-256 `9237f26dafe7a531684529e458784cd408182f6ac812b6a6d126548d2ecfca28`
+
+- `exp/runs/verificacao-20261217/resultados/modos_tempo.csv` — SHA-256 `1738aa7952e99a8f14757e03bc8bc1c755f193f715312a635449313f20ceeca6`
+
+- `exp/runs/verificacao-20261217/resultados/nucleo.csv` — SHA-256 `a0c7b4818359be4d48d48338304b92c9eea8b797221285db20976433abc95f37`
+
+- `exp/runs/verificacao-20261217/resultados/omissoes.csv` — SHA-256 `e440f09b611d243c394ffd4f86de866433b8663d6f01e8a5736ef98f06718c9a`
+
+- `exp/runs/verificacao-20261217/resultados/padrao_radial.csv` — SHA-256 `b978e3d610853c5ab18f77294045749a4d43c08021bcfcc7f656a10dbe03eb53`
+
+- `exp/runs/verificacao-20261217/resultados/picos_acf.csv` — SHA-256 `5eecec279f78893b60dfa4971b56a93bc54b895a212dffe0cc0443ba86d25973`
+
+- `exp/runs/verificacao-20261217/resultados/projecao.csv` — SHA-256 `8c52ae49e4a1140d1d0b445e4d2710c9077258af4b362d0a6e111450dbfdb739`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_base.csv` — SHA-256 `2818af652068b7769c493dc5c85e0ba93dbede0ac6f31b6e090bdacbdd253226`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_malha.csv` — SHA-256 `ad19002ac665ca20f1364c4e251fa2ab4db6212932cb454c9ce4ee30a8bf5062`
+
+- `exp/runs/verificacao-20261217/resultados/razoes_tempo.csv` — SHA-256 `2bcd611640387ad9020263765803e684948f527ce947c928fa4fdfdb0df4ee47`
+
+- `exp/runs/verificacao-20261217/resultados/repeticoes.csv` — SHA-256 `a98fc99dd8cf04e6882146be49a53be8be058819b2c5b46f0739c1799f4ed5db`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_base.csv` — SHA-256 `dd923cd80f9cf126416de7a8493bd0146f6f3cfceb4b1c0f7fbe492d0f509ac8`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_malha.csv` — SHA-256 `572a62a57757cf556f4cac9a957ef865c88f36d1073efe5470fbacc9749f2888`
+
+- `exp/runs/verificacao-20261217/resultados/rotation_tempo.csv` — SHA-256 `297a87fcddfc19d2fd564f515ed91998048ca0dd75b95dc2c98e55d069879097`
+
+- `exp/runs/verificacao-20261217/resultados/same_amplitude.csv` — SHA-256 `e780d8e0b39b0528c5ad520e0897fd814c219be6f2937c4ed6020dd7778aca9f`
+
+- `exp/runs/verificacao-20261217/resultados/separacao_corrigida.csv` — SHA-256 `44ec056751503c732407e3a362d6c1dc739aef18a55d710845fce5ce7646e96c`
+
+- `exp/runs/verificacao-20261217/resultados/som_base.csv` — SHA-256 `b9fe2977238f36ce7ed21039820143f214bcf133458ac033b8cb5530cf745fec`
+
+- `exp/runs/verificacao-20261217/resultados/som_malha.csv` — SHA-256 `d36b206cae64460d56fa839c0d587e3c0545ed52aa32e0a8eb1143bd4cf30ff5`
+
+- `exp/runs/verificacao-20261217/resultados/som_tempo.csv` — SHA-256 `20c8e2ac02145fbe5a1e9dc210edbc080fb92fafc513e99070ffdb91d412be1d`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_base.csv` — SHA-256 `733d3f88933c66beaac40813182f7d9b0a580f24b6b281dc86d67cbe8113bbbf`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_malha.csv` — SHA-256 `67d03ad9f3b3378d6fe09dcece3803da6be8a8c83598b9ff0a8bab2076504232`
+
+- `exp/runs/verificacao-20261217/resultados/superficie_tempo.csv` — SHA-256 `f951eedc0c01434d34e7342e5c6c36de9be02b3dde86376ec0e21fc8d9ab28f5`
+
+- `exp/runs/verificacao-20261217/final-20261218.build.log` — SHA-256 `7edfdef619aa9015a0ec684bc9c6310b50a9aea46205ca876e734d9f41ac171b`
+
+- `exp/runs/verificacao-20261217/final-20261218/caderno.pdf` — SHA-256 `ffac1d4f53f34b61c19d9d791978c1116c2c16dc5384efa270cba405a30bff76`
+
+- `exp/runs/verificacao-20261217/final-20261218/caderno.log` — SHA-256 `11baed34f612e4208beca8ffa66d7838203619da2abf6f6ab67f4d61ed77db46`
+
+- `exp/runs/verificacao-20261217/final-20261218/caderno.tex` — SHA-256 `c2c6965c2a9d393ce65d1bda3dae03be8dd703e465456f47bc3f36c699157dae`
+
+- `exp/runs/verificacao-20261217/final-20261218/hipoteses.tex` — SHA-256 `0648f53c2a01bbcfd3cd0e272bbd3e3a984838ddcfe507f8fe3d032806423457`
+
+- `exp/runs/verificacao-20261217/final-20261218/indice.csv` — SHA-256 `3f81a63744667d40599a8b1b0ba5cfa48b4b0ab172f0a030e70f28cfea7bc83e`
+
+- `exp/runs/verificacao-20261217/final-20261218/cut4_band.npz` — SHA-256 `0718fe0ac7c60cf3a77dd4a0946edf534be6b2a9208fa3f1009975e6204b014d`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h01.pdf` — SHA-256 `328a7277cde1db81f514fd972986b2874f10170928fef896e54bf6e90ed44f08`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h02.pdf` — SHA-256 `31d24437030825dd53e88fa26aa79d589c60a26d054fbd1f2dc3a5e3f55ad9ee`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h03.pdf` — SHA-256 `41f2529c067d9d3c29f9b27379fb2b7fc3c6ed9d9f05400a214218907fb4368c`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h04.pdf` — SHA-256 `d0f62bfe2d2b2fab5e4f0a52ee5768a134dad70dfd9430c613197dc09e750738`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h05.pdf` — SHA-256 `76ce542850bc00314c26dad6f4f73ea2752904b550c376164e63183078b1f5e3`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h06.pdf` — SHA-256 `3e1e0f9a6d0d411d1177efd79a460feb7e9d0b6a47acdd210cf9c85548e1c90f`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h07.pdf` — SHA-256 `fea722d42cbf2262c1f7e05a4389807aae9861340d28fd8dac38d0ea5069e703`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h08.pdf` — SHA-256 `c3e58f0e2b6f8b9c664687734165163b2b3a59d11d0dcd7b7127127fe5c4f9bb`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h09.pdf` — SHA-256 `cc7c83cbc85acbf9f7674cea21c893acdc827255296bc26003d9406a6953c34a`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h10.pdf` — SHA-256 `89acbbae6a81c9cdccabfc13ba36beef720f7d7dcc1076a05cae0a7e7cf0828e`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h11.pdf` — SHA-256 `726787626ce23c8326cdd8dd11b1b0273bd3c7c3de31f21f4b0548f85899e1a6`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h12.pdf` — SHA-256 `2e4d01ef4ae8972100e13f7410006e5122bb938a5ba5c3e16bc7ad0eff338e86`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h13.pdf` — SHA-256 `a3f1d4a7b66bedf3af145aed0f2aacc5bd91028fdba3ea7980c03fa104459772`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h14.pdf` — SHA-256 `3aa6a6e83d88fc482e348fb65732b892457fe35917bd5b85ca013b4e34fd8d7a`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h15.pdf` — SHA-256 `ce518e8efc99a049f644e02afa4026045b58dfa3a98dfe2630e7dd12a5359281`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h16.pdf` — SHA-256 `8c5d62971449263267c251339c71985e25bba3e620b30d24365a6e5de4177422`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h17.pdf` — SHA-256 `786b95a017799b91ccf790a073fb6556a77a32612f6d61af60813aae5e8cec65`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h18.pdf` — SHA-256 `55ab742bf778e3d38b341ce00e95878beab08f31cc54aaf050d7c7e47df3a037`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h19.pdf` — SHA-256 `4092122bc7799a6b3fda9426bf5ecc6ba37b519f3813c369db191edcd7de5f99`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h20.pdf` — SHA-256 `d9ade24b422d5a461c9ee80803bd0f9b4e7009e330a5998cb4624ed44a7f41a4`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h21.pdf` — SHA-256 `6c74b68025916f2196e1cfde02dc0490831cdfe27e291fe00126dc52882fbc59`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h22.pdf` — SHA-256 `c1259092a58d9f70ef948e3773aafa03b3851f201bf204365d554bd7c969d4fa`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h23.pdf` — SHA-256 `813593899fc94f285561972212f6160a5d0c9a5ab2e648105df30022ba327763`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h24.pdf` — SHA-256 `657d2da99417cccb214488493fdc69dc643032d0f58e260b24cbad6e1a4e1f8a`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h25.pdf` — SHA-256 `6886e0ef0605ac0cbaead5dd188dfaa22d9cb5b4eee543b9ab9eff2f707a23ec`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h26.pdf` — SHA-256 `67e73a8b22fe96b5b524fc5691ab0f3073277e96c831cac844a73ef2fe1aefdd`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h27.pdf` — SHA-256 `fbd837dccd9aa406bd7f05bf00602b85c38647351d9e9e2c730c7b92511f852e`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h28.pdf` — SHA-256 `39e3077844c7f08bd4356accd4d1f0da7e0c4efabb9fe25b3a64236ce3312fe5`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h29.pdf` — SHA-256 `b8c77530ad8ebb63735053a664ce18b84c47457b7a4bc96afa4cc4c8f9527802`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h30.pdf` — SHA-256 `c0a3a139589290ae15ae9f4dc10744d87fc80ef2766bb92ecdbc0235df63bf28`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h31.pdf` — SHA-256 `cd1bf9fb6d126c6d33631c9d2510f32fc5a257bb92d3a13295b6ae29de34dab7`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h32.pdf` — SHA-256 `4413a185669bfbe6acd8474bc9a181c28f3754eb928870f9d375570f407c2da4`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h33.pdf` — SHA-256 `c081e4eb07d38fb017790ec73df4345df7d9d30c64511b2a409d3f9c8dd0a47d`
+
+- `exp/runs/verificacao-20261217/final-20261218/figuras/h34.pdf` — SHA-256 `79274562c04d66c1264ef430dc194895526cd1c8c71e28796fc5a4dc66aa8d38`
+
+## AST-20261218T003852-287666 — Reprodução autónoma do caderno e dos testes radiais a partir do ZIP
+
+**Registo:** 2026-12-18T00:38:52+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Corrigir a ausência dos registos GYRE históricos em AST-20261218T003753-b93a74 e permitir verificar o estudo sem a instalação de evolução estelar.
+
+**Método e parâmetros:** Conservar caminhos relativos e incluir os quatro gyre.log de referência, dados GOLF tratados, banda de potência de C1–PM2, parâmetros, históricos, perfis, catálogos, fontes, código e instruções. Num diretório isolado verificar SHA-256, audit_run.py --check, check.py e radial.py --check. Regenerar as páginas e equações a partir dos dados, recompilar e comparar as imagens a 1,6 píxeis por ponto.
+
+**Resultado e limitações:** 470 ficheiros verificados. Confirmadas 12 evoluções, 1140 frequências e as tabelas radiais com 1800 comparações emparelhadas. Os dois TeX e o índice são idênticos byte a byte. As 34 páginas reproduzidas são idênticas píxel a píxel nesta escala. O arquivo não distribui as séries originais, o SDK ou o MESA. Repetir a aquisição dos centros GOLF e a campanha completa exige o projeto privado.
+
+**Impacto no artigo:** Arquivo privado verificado, com as entradas e saídas utilizadas no caderno. O manifesto regista os hashes de cada elemento.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/hipoteses/package_book.py` — SHA-256 `6c103bdd70c34ac32d8801fc94f66f7162ac2927c78db6592ecdb1bc02244338`
+
+- `exp/analysis/hipoteses/audit_run.py` — SHA-256 `33d4aab3ca3f0fc4090e4e7be8b89d4728ce74bcb06fb9bf9d36ee8bdfb45b95`
+
+- `exp/analysis/hipoteses/observed.py` — SHA-256 `4a4440eb036db2903edb40aa511bdf135c8b08f2a5cc867d44ed4378d99e15a2`
+
+- `exp/analysis/hipoteses/book.py` — SHA-256 `e801b29f93d2624940cd968afe05e6fc26129a39deabc166ed4a03c72139ebd2`
+
+- `exp/analysis/hipoteses/radial.py` — SHA-256 `892defe3364c64f901c2137513790ac04ccf45d64cedd9d5a6dc31abe1128adb`
+
+- `exp/analysis/hipoteses/check.py` — SHA-256 `b8e90a15c7b996da7c49d5d223e2dc85f67d68b468fce088ca8add486ad203a3`
+
+- `exp/runs/verificacao-20261217/reproduzir.md` — SHA-256 `af84969b9a8e4c1090779e620f6b458b633c5e2015bca980f82629fb3bcdab28`
+
+- `exp/runs/verificacao-20261217/Astrolab-Caderno-34.zip` — SHA-256 `cc4ad2f2039502de462f1c83c3a31be14c3923fbcd4b8dd31e2f9eb81f1e41ca`
+
+- `exp/runs/verificacao-20261217/teste-arquivo.HPBuef/SHA256SUMS` — SHA-256 `c98678d950b82636118d2a6633be67784771f95aed26e4ec69c7a1dd4189cf5a`
+
+- `exp/runs/verificacao-20261217/teste-arquivo.HPBuef/check-files.log` — SHA-256 `4a48c760875f65c0c241bad9fce21b479176c476065da525e092344e7c4bea02`
+
+- `exp/runs/verificacao-20261217/teste-arquivo.HPBuef/replica/caderno.pdf` — SHA-256 `7c9256d308560304369d34cc36991befda88fd9ca4ce493d971cbc5b3c818d50`
+
+- `exp/runs/verificacao-20261217/teste-arquivo.HPBuef/replica/caderno.log` — SHA-256 `11baed34f612e4208beca8ffa66d7838203619da2abf6f6ab67f4d61ed77db46`
+
+- `exp/runs/verificacao-20261217/teste-arquivo.HPBuef/replica/indice.csv` — SHA-256 `3f81a63744667d40599a8b1b0ba5cfa48b4b0ab172f0a030e70f28cfea7bc83e`
+
+- `exp/runs/verificacao-20261217/final-20261218/caderno.pdf` — SHA-256 `ffac1d4f53f34b61c19d9d791978c1116c2c16dc5384efa270cba405a30bff76`
+
+## AST-20261218T110244-a5d822 — Recalibração, opacidades e transferência entre épocas
+
+**Registo:** 2026-12-18T11:02:44+00:00 · **Tipo:** method · **Estado:** planned
+
+**Motivo:** Distinguir erros de estrutura, superfície e observação.
+
+**Método e parâmetros:** Recalibrar malha e tempo para M1 e M2. Substituir OP por gs98 e a09 na base, antes e depois do ajuste, mantendo baixa temperatura. Broyden até sete avaliações por caso. Comparar prescrições de superfície nos modos reservados e atividade entre épocas.
+
+**Resultado e limitações:** Protocolo preparado, cálculos pendentes. Não constitui prova de convergência.
+
+**Impacto no artigo:** Síntese organizada em torno da escolha entre misturas.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/malha/M1/inlist` — SHA-256 `717d74abeb2706b35f12c557c7908bde90dfa4518979874271b3879eedcccdbf`
+
+- `exp/runs/verificacao-20261217/malha/M2/inlist` — SHA-256 `c1e3884e81305dd558cf2c75043bee2054fbf30436cdeee66e6e4abdac7f68e2`
+
+- `exp/runs/verificacao-20261217/tempo/M1/inlist` — SHA-256 `94a777257a61a52769ee247cc9709f3f2ad83cc52ec5bfbc2e62ca93a27faefd`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+## AST-20261218T110742-1b8200 — Atividade de 1996 e três listas de frequências BiSON
+
+**Registo:** 2026-12-18T11:07:42+00:00 · **Tipo:** bibliography · **Estado:** completed
+
+**Motivo:** Distinguir duração da série e nível de atividade.
+
+**Método e parâmetros:** Fluxo diário F10.7 às 20 UTC de 11 de abril a 10 de outubro, https://www.spaceweather.gc.ca/solar_flux_data/daily_flux_values/F107_1996_2007.txt. Extração das tabelas 1 a 3 de Broomhall et al. (2009), n de 12 a 25 e graus 0 a 3.
+
+**Resultado e limitações:** 183 datas consecutivas, 56 modos por tabela. Verificação da tabela 3 contra o catálogo local. As listas provêm da mesma série.
+
+**Impacto no artigo:** Usar os níveis de 64 e 118 sfu como referências de atividade e distinguir a interpolação de uma observação simultânea.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/f107.csv` — SHA-256 `33dd71c702df7a4a9082f59d02bb4bd9e9fb428faf733e97b3e8d0edac1e70b3`
+
+- `exp/runs/solar-20261218/bison.csv` — SHA-256 `8785fa6cba2bc0727ac3fb3f9f5ec55751d12db4f6ff822c6579538da3aa5aa1`
+
+- `exp/analysis/solar/extract.py` — SHA-256 `f36bf73b6f94e3522199f1835fb705c7102ee984df159124d01bff67c8089248`
+
+- `meta/baseres/sun/artigos/Broomhall2009.pdf` — SHA-256 `0f6033a416f61990c1bbfedd448b209b9f07a156af9b71d26a1d4eaed276f2f0`
+
+- `meta/baseres/sun/dados/BiSON_Broomhall2009_quiet.txt` — SHA-256 `cf80c73b54e6d589032ec8e95c680e85cb4c158dca366ff3cde3a8d60d655a7a`
+
+## AST-20261218T110742-ddd69e — Compilação exploratória em cache local
+
+**Registo:** 2026-12-18T11:07:42+00:00 · **Tipo:** execution · **Estado:** failed
+
+**Motivo:** Testar a composição do artigo antes da revisão.
+
+**Método e parâmetros:** Tectonic em modo offline. Ensaios de classe e fontes numa cópia.
+
+**Resultado e limitações:** Faltaram size11.clo e fontes Latin Modern nos primeiros três ensaios. A variante a 10 pt compilou no quarto.
+
+**Impacto no artigo:** Verificar paginação e equações na versão final.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/test/build.log` — SHA-256 `906cdd8d79959f9071642b4a80c75176e02141fa760ffc6a35f0e09943e79f0e`
+
+- `exp/runs/solar-20261218/test/ten.log` — SHA-256 `9b85e3217b5c804d7d806228acfae4fbff7c8fec362ba61d86ddfd8d9871d04b`
+
+- `exp/runs/solar-20261218/test/ten2.log` — SHA-256 `197e4d7f4715846199487a8614e554b2af2e6acb8722110eb49d2695189348ec`
+
+- `exp/runs/solar-20261218/test/ten3.log` — SHA-256 `bb98a3bd51d11589cb228c3c002d661e2653c9323410c1d8822b5ee397affc0a`
+
+- `exp/runs/solar-20261218/draft/main.tex` — SHA-256 `0166f2c679264b5d34267cc92e768f50a68c8363b117d1612abc68b568750ce8`
+
+## AST-20261218T111037-0dfef5 — Transferência entre graus com leis alternativas e teste em duas janelas
+
+**Registo:** 2026-12-18T11:10:37+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Distinguir dependência da prescrição, atividade e variação temporal.
+
+**Método e parâmetros:** Ajustes lineares BG2, BG cúbico e potência 4,9 em dipolos BiSON. Validação por remoção de um dipolo e transferência para 27 modos GOLF. 300 realizações emparelhadas. Duas FFT de 91 dias com 87 úteis em cada série.
+
+**Resultado e limitações:** Os valores de referência foram reproduzidos. RMS de 0,212 a 0,469 em M1 e de 0,662 a 2,269 microHz em M2. A atividade média das duas janelas difere só 0,040 sfu, com diferenças RMS entre centros de 0,253 a 0,263 microHz.
+
+**Impacto no artigo:** Distinguir a amplitude de variação sistemática de uma incerteza probabilística. As janelas não amostram fases opostas do ciclo. A interpolação não fornece novos dados simultâneos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/windows.py` — SHA-256 `2c3158fe0fb53565bef85aef7a6fd30ce5dc90b97b9c6c3c28ffb609ff84e2b0`
+
+- `exp/analysis/solar/analyse.py` — SHA-256 `2a9fc4c324a9d0b352cee88de15f5738e33e8f3e0a90450d10064a13ff576892`
+
+- `exp/analysis/golf.py` — SHA-256 `32cebe5b97c329b25dc60be8e37b27515d0bbe477754f89dc5d972625dafcf6e`
+
+- `exp/analysis/diagnostics.py` — SHA-256 `8709796f789a6f297eec501a533dd4e73c971af3420a97a8921c012cdef56cee`
+
+- `exp/analysis/hipoteses/common.py` — SHA-256 `3d49e41979775e771a4558d6d6d5699bf9975d1dd526ed710eecbfa36ed4782f`
+
+- `exp/analysis/hipoteses/metrics.py` — SHA-256 `22a8f5a1f6606491ac3155a01f73de47cfcec8f59a5f796b2dbc535f075b7f90`
+
+- `exp/runs/solar-20261218/f107.csv` — SHA-256 `33dd71c702df7a4a9082f59d02bb4bd9e9fb428faf733e97b3e8d0edac1e70b3`
+
+- `exp/runs/solar-20261218/bison.csv` — SHA-256 `8785fa6cba2bc0727ac3fb3f9f5ec55751d12db4f6ff822c6579538da3aa5aa1`
+
+- `exp/runs/solar-20261218/pilot/epochs.csv` — SHA-256 `4f5b2c542df1a6143ed6bc8453925eeef1ba3deadd80a42116f9564bd73e3ed4`
+
+- `exp/runs/solar-20261218/pilot/fits.csv` — SHA-256 `9590cc5f89c357215ebd06dee5b6373909326a66956c070715f72cc6f4416784`
+
+- `exp/runs/solar-20261218/pilot/models.csv` — SHA-256 `9c5ab87ca34c76a1332f883ec74073a4daf890143e8bb333bdffbb15283298e3`
+
+- `exp/runs/solar-20261218/pilot/modes.csv` — SHA-256 `6c912974465ffa5bacd579b262367b6237d18d0cf77af7c6e23d44ca16d0caa1`
+
+- `exp/runs/solar-20261218/pilot/paired_mc.csv` — SHA-256 `8e26019098a08b8cf2284661eb3d352bd771477d8110e330432269691f1c2b11`
+
+- `exp/runs/solar-20261218/pilot/profiles.csv` — SHA-256 `961af9915de8c16bd4625ad0ceffd9e34843cdbe29add9007973480d5cf4ce9b`
+
+- `exp/runs/solar-20261218/pilot/shifts.csv` — SHA-256 `8961de538c9ccd15ccf6baefe29b61c58ef835070abc4641a362df39edc21f18`
+
+- `exp/runs/solar-20261218/pilot/spread.csv` — SHA-256 `00a78833c569158594b4c7a61df29e7ee6aca3b066b0eb30ef70d1dd4445fb4c`
+
+- `exp/runs/solar-20261218/windows/window_differences.csv` — SHA-256 `0cf182cdada52a842e9ad4198d4735537adf84e387473b245afbfa13ca38e7fb`
+
+- `exp/runs/solar-20261218/windows/window_modes.csv` — SHA-256 `12aa9fd0baa73b9d774d865ed228638d6959d9dc926757ca9b1dba95dc70f2ac`
+
+- `exp/runs/solar-20261218/windows/windows.csv` — SHA-256 `8e949a12a7fd2c0ec82f5ce9e4fb3af3b3a13dfd0be77f548b5cbe70e13c675e`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/base/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.profile` — SHA-256 `e70aa5cbc0c04b7953f7213157b55510ba886c4bb3bd47c647fff0614c4256ad`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.profile` — SHA-256 `8ebb8753d47a1f5d4aa1fdd1849a211f150f9477294a485d0883cde36df3407e`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.profile` — SHA-256 `b4910bdf75e50a04bf234dae506c54c38ce571d33097fd0ff28fba8609823dcb`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.profile` — SHA-256 `708af53db78faabfd55e8ec29f02d75660bb73d001a1ca3e81e6da9e52a28fdd`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+- `exp/runs/verificacao-20261217/base/M3/LOGS/history.data` — SHA-256 `9791de6a65273a61fb9965d188b36de8ff3b329d981563a38e3aa0670d32ea55`
+
+- `exp/runs/verificacao-20261217/base/M4/LOGS/history.data` — SHA-256 `94dd79d7aa6625b125f8a7209f0268fd1d83577692530ce62e7595c6df843e3e`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/M3/inlist` — SHA-256 `684327ebdc25a0b0f0dbb0b6ad72a0b58cbb19ab301f9d529b64375f2b205b64`
+
+- `exp/runs/verificacao-20261217/base/M4/inlist` — SHA-256 `f480b8238afceb54a32e86b37d3120e04db8444644ec9a2eac44d2f2ab282791`
+
+- `exp/runs/verificacao-20261217/malha/M1/freqs_summary.txt` — SHA-256 `bed425918007ddc76b6e6baf6694febb0dfdc578cbbef32da574403aa6937891`
+
+- `exp/runs/verificacao-20261217/malha/M2/freqs_summary.txt` — SHA-256 `c9b657526c3fd2af69de4a8a1437164ca2f17f03aba88e0d241a89367dfcb0da`
+
+- `exp/runs/verificacao-20261217/malha/M3/freqs_summary.txt` — SHA-256 `72b4955355b8e7f49d99713ac5ca7134d08225f6ce73209d12cb339eaae8cd1d`
+
+- `exp/runs/verificacao-20261217/malha/M4/freqs_summary.txt` — SHA-256 `7d61a0e881a0171dcec140131d3f944b7156545b195473b1c06f86dbec45ce6f`
+
+- `exp/runs/verificacao-20261217/malha/M1/solar.profile` — SHA-256 `b4b454a55d366cac39679c1a494bf831c53f1f84efc24664929e55f50fdad182`
+
+- `exp/runs/verificacao-20261217/malha/M2/solar.profile` — SHA-256 `07c7340a97caffbac7a043184ace141e385fbb1f491c163dcae2c8717a529c60`
+
+- `exp/runs/verificacao-20261217/malha/M3/solar.profile` — SHA-256 `06dfd22047ef951dd1067ffe56c6eb04e27ac9815281b0c8b2e767d3a49e3ac6`
+
+- `exp/runs/verificacao-20261217/malha/M4/solar.profile` — SHA-256 `eef0c2f79172fa79d3329553b2e7530c1c68f909e01769b74a13bc43dcaa7191`
+
+- `exp/runs/verificacao-20261217/malha/M1/LOGS/history.data` — SHA-256 `7ab85c91255ad67f8fbe0ae169bfd218148e1953adc6919f78e4fde1e98f797b`
+
+- `exp/runs/verificacao-20261217/malha/M2/LOGS/history.data` — SHA-256 `18eded3c7247d09dc3caa27744ac43bf30284b661a1050f4a887db8674bbf855`
+
+- `exp/runs/verificacao-20261217/malha/M3/LOGS/history.data` — SHA-256 `604d2a39fc4c1f9898fb0737292d7ab5f37e8045fa772f38351a482e03d12355`
+
+- `exp/runs/verificacao-20261217/malha/M4/LOGS/history.data` — SHA-256 `337d74a2850f1c81fa8b42d5065846e86e0678d799edf858ec06036ebc1599da`
+
+- `exp/runs/verificacao-20261217/malha/M1/inlist` — SHA-256 `717d74abeb2706b35f12c557c7908bde90dfa4518979874271b3879eedcccdbf`
+
+- `exp/runs/verificacao-20261217/malha/M2/inlist` — SHA-256 `c1e3884e81305dd558cf2c75043bee2054fbf30436cdeee66e6e4abdac7f68e2`
+
+- `exp/runs/verificacao-20261217/malha/M3/inlist` — SHA-256 `5809787bab407a4ffa5f5fd522e43fc980e8644f75bc8aee391b0f1d10fdadd4`
+
+- `exp/runs/verificacao-20261217/malha/M4/inlist` — SHA-256 `90474891c0eded3cfea57160474983d523c6f5ac11b4f6cfb3e5ceb36a5f0237`
+
+- `exp/runs/verificacao-20261217/tempo/M1/freqs_summary.txt` — SHA-256 `7ad624cffd38d7a652daeee520c8f406d7f6307ebf9f6f36855630b82493afae`
+
+- `exp/runs/verificacao-20261217/tempo/M2/freqs_summary.txt` — SHA-256 `3bb5e877b28ee8ace26934e13ff5e0c9a2b5f1312f733da2d1fdcd7f5173d891`
+
+- `exp/runs/verificacao-20261217/tempo/M3/freqs_summary.txt` — SHA-256 `245cf397feac253b81b15765e0b704279fce3fdfe8f0f861de643774f9fbbdc7`
+
+- `exp/runs/verificacao-20261217/tempo/M4/freqs_summary.txt` — SHA-256 `5697b8739f84a6bf98fafaa04fbedbba92d3f140957d732675dd954d18ba263e`
+
+- `exp/runs/verificacao-20261217/tempo/M1/solar.profile` — SHA-256 `dfe7623ee49cac93617037bc32475fabbf80ff2b5537023107a23541648877ce`
+
+- `exp/runs/verificacao-20261217/tempo/M2/solar.profile` — SHA-256 `2fc892cb3143f907309a65d87c04d376e23bd46895a5dee2e194f3c1a04cdef7`
+
+- `exp/runs/verificacao-20261217/tempo/M3/solar.profile` — SHA-256 `5ca93979710e78d4e248efe9596d94f8332abf2a3d7109cbfa964b1c6a0b627f`
+
+- `exp/runs/verificacao-20261217/tempo/M4/solar.profile` — SHA-256 `a9180ba28732825a62ab9bf65409d7be3c15fb0ae0b9ac0e51b7f8924f086714`
+
+- `exp/runs/verificacao-20261217/tempo/M1/LOGS/history.data` — SHA-256 `a6d310cc84abedc733c65b5f6cdeb8d88dbcfaf385c6c512e80101f0e7f3ad5a`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+- `exp/runs/verificacao-20261217/tempo/M3/LOGS/history.data` — SHA-256 `bb8f4a89fa52ccea94b55e04d8c221b7f881089c5dd54cbfe4dcd5ea62644968`
+
+- `exp/runs/verificacao-20261217/tempo/M4/LOGS/history.data` — SHA-256 `cf43221a786b585b5a09be386aec248da2f2406b9eecebf1622c73a1d29d9619`
+
+- `exp/runs/verificacao-20261217/tempo/M1/inlist` — SHA-256 `94a777257a61a52769ee247cc9709f3f2ad83cc52ec5bfbc2e62ca93a27faefd`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/tempo/M3/inlist` — SHA-256 `c1f49b7bb06d4969eae8dd425b2e622a570f0678bdafdaaca043a846c4c14687`
+
+- `exp/runs/verificacao-20261217/tempo/M4/inlist` — SHA-256 `e41ccdc1439872edfdd64b760792b2b26bbdb55c60eb3cab83d967bf38c6b6fc`
+
+- `exp/runs/golf-t2yv3pt9/obs/parameters.npz` — SHA-256 `787ea8fcc050cdddc1e807af7977cba1b1402e1b438bdb7237b572b861e0fe54`
+
+- `exp/runs/golf-t2yv3pt9/obs/mc_centres.npy` — SHA-256 `5c11e01cc576ec45c70cabb9f4630be33d167274c9d191060472c19443965d7e`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib1_pm1_960411_961010.dat` — SHA-256 `158e6f05bf3802d4d557a38132d11372617cd89e6a5e384d3357192879b1a3e2`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib1_pm2_960411_961010.dat` — SHA-256 `9299fe4f4c8a807c4df46f5d53f48134e994f04deff1b0564d28ea76496e2d1a`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib2_pm1_960411_961010.dat` — SHA-256 `25e50587a05841be14cc08cdb9f030dbb560f16eb59bfa94be42444f9065e58a`
+
+- `meta/student_project-package_26-27/DataSeries/data2_calib2_pm2_960411_961010.dat` — SHA-256 `77a488feafd10178a92bfb25c13af009dd4ce402828210be173cb0e627c75ec6`
+
+- `meta/student_project-package_26-27/SoundSpeed/basu_09.txt` — SHA-256 `accb9f0df84adf868b139f4a2f746e10bd02cd56290f42b60fec7e270c30cb78`
+
+## AST-20261218T111655-70aa18 — Ensaios de composição da tabela de sensibilidade
+
+**Registo:** 2026-12-18T11:16:55+00:00 · **Tipo:** execution · **Estado:** failed
+
+**Motivo:** Testar a inserção de linhas geradas pelo Python na revisão.
+
+**Método e parâmetros:** Tectonic em cache local, no rascunho com os ensaios disponíveis.
+
+**Resultado e limitações:** Falharam a expansão de input no alinhamento e a fonte mono. Uma macro de leitura e os prefixos em itálico permitiram compilar 12 páginas.
+
+**Impacto no artigo:** O primeiro PDF é preliminar. A tabela final aguarda as seis calibrações.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/test/first.log` — SHA-256 `91b258babf0af8785f85d764bca8c9fa57d087105fb3644896b1ca096dd14d89`
+
+- `exp/runs/solar-20261218/test/second.log` — SHA-256 `b441e4af71623d6135fa24ed03aa357f49a3b230a96913ab14d42a5ffbaea7d4`
+
+- `exp/runs/solar-20261218/test/third.log` — SHA-256 `2496aeab2f331c885603271e19b5e8c50ecbd4294ac0e4cb912102fe1c47608c`
+
+## AST-20261218T111656-832ca9 — Nós comuns OP e OPAL e sensibilidade das razões à atividade
+
+**Registo:** 2026-12-18T11:16:56+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Distinguir a diferença das tabelas à mesma composição da resposta de uma evolução inteira e avaliar a estabilidade de r02.
+
+**Método e parâmetros:** Nós de log T e log R próximos de 0,1, 0,4 e 0,7 raios solares, nas duas misturas, Z de 0,01 e 0,02. Contrastes dos catálogos BiSON sobre sete razões.
+
+**Resultado e limitações:** A 0,4 R o nó com X=0,7 e Z=0,02 dá +2,09% de OP para OPAL nas duas misturas. A 0,7 R os módulos não excedem 0,47%. De 64 sfu à referência de 1996 o RMS da alteração em r02 é 0,000040.
+
+**Impacto no artigo:** Os nós de tabela não são valores interpolados pelo MESA. Separar estes contrastes da evolução e explicitar a pequena dependência das razões com a atividade.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/opacity.py` — SHA-256 `84771aa3e5836771fd3df87cd04e99e2b8cfa3ba4aa46e2de7314f69fbdec7fc`
+
+- `exp/analysis/solar/contrast.py` — SHA-256 `9f84689199a086813c143561d6590d649881ebe96ecef441fe985ef9982bd758`
+
+- `exp/runs/solar-20261218/opacity_nodes.csv` — SHA-256 `b4f7ac4362582901ed26ac3a9c2021f76abc927a0b30cb7a5f56675b002f351e`
+
+- `exp/runs/solar-20261218/kap.sha256` — SHA-256 `58c376ff07f0d6afbce08f563e180042b0b520bb863a902a97de8db0a4791069`
+
+- `exp/runs/solar-20261218/pilot/shifts.csv` — SHA-256 `8961de538c9ccd15ccf6baefe29b61c58ef835070abc4641a362df39edc21f18`
+
+- `exp/runs/solar-20261218/pilot/contrasts.csv` — SHA-256 `5cb7b9a2a77072fdb9d942c986152f3491fd0e894531face23082809040e2e8c`
+
+- `exp/runs/solar-20261218/pilot/epoch_ratios.csv` — SHA-256 `4eab6aade108129ad06edfde4800bb38e2349ba200b51f94e2436ddf31fb2492`
+
+- `exp/runs/solar-20261218/pilot/changes.csv` — SHA-256 `6229228aa354c3c0bc22112c2e11465c127431720974dc185d620b0d1df07ce3`
+
+- `exp/runs/verificacao-20261217/base/M1/solar.profile` — SHA-256 `e70aa5cbc0c04b7953f7213157b55510ba886c4bb3bd47c647fff0614c4256ad`
+
+- `exp/runs/verificacao-20261217/base/M2/solar.profile` — SHA-256 `8ebb8753d47a1f5d4aa1fdd1849a211f150f9477294a485d0883cde36df3407e`
+
+- `exp/runs/verificacao-20261217/base/M3/solar.profile` — SHA-256 `b4910bdf75e50a04bf234dae506c54c38ce571d33097fd0ff28fba8609823dcb`
+
+- `exp/runs/verificacao-20261217/base/M4/solar.profile` — SHA-256 `708af53db78faabfd55e8ec29f02d75660bb73d001a1ca3e81e6da9e52a28fdd`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/verificacao-20261217/base/M2/freqs_summary.txt` — SHA-256 `444d060885e726390c976f31d98ba065b5fa7675d5870bb28128c01b461e4f34`
+
+- `exp/runs/verificacao-20261217/base/M3/freqs_summary.txt` — SHA-256 `db8db411fa8ef1eae4e88de63c7d1aba8a0fb0ecc0ff272ba83516c70c2db465`
+
+- `exp/runs/verificacao-20261217/base/M4/freqs_summary.txt` — SHA-256 `26009e797221730f9a6c41006c0aae4cde3b15f1536d2aab81697830770c32d1`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/gs98_z0.01_x0.5.data` — SHA-256 `79af00123456c4940e934b79681db673264848689f1899dfb78d1c2655bb97d6`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/gs98_z0.01_x0.7.data` — SHA-256 `de2f55919ce969b0941b8ca6c663d7d672dfbb974acbd6cd3bf978c213876b2c`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/gs98_z0.02_x0.5.data` — SHA-256 `dc41da106d11d494af1382267812697a556f983f08ce6eaa0703fb50c0879d9c`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/gs98_z0.02_x0.7.data` — SHA-256 `de88cf4d402b99190ea395530152d03041cbcc95e0be8e169a1ff320b3b3cdbe`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/a09_z0.01_x0.5.data` — SHA-256 `e88c73644541358c0096ea10e8d3ae5e1eaa95c9f2ac9929602a79ab63d75edc`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/a09_z0.01_x0.7.data` — SHA-256 `4c31a95baab7cbb852224462f75b9061db34a453c724d8d85352630401f5b0eb`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/a09_z0.02_x0.5.data` — SHA-256 `caef92e7ac2e22b412723b9243b143ab3c05ff36307264fff62a57a93332d841`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/a09_z0.02_x0.7.data` — SHA-256 `a56d6d5e7d2b34d153b30d2ba493b42e7c31ffb124d383503a3861b125f5206e`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_gs98_z0.01_x0.5.data` — SHA-256 `4db2be9eea778748099161808bf6f2c26273ce6ea807a11c34e87f21471d1a5a`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_gs98_z0.01_x0.7.data` — SHA-256 `3588b68395f468707c7eefffb2835dcef67572c1f4949fe36899c65534de747f`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_gs98_z0.02_x0.5.data` — SHA-256 `a5c6005a8888b74bc32928db1537368d5b4d6bc18a7e430f20ab5e0a464feb57`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_gs98_z0.02_x0.7.data` — SHA-256 `56187f8609ca56718b278783c0ac4c23f8d157a15c13169dd4aea23d69885fcc`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_a09_nans_removed_by_hand_z0.01_x0.5.data` — SHA-256 `1a396f49fbc331f6cb0bd454d187943ad831505fe34706a1ea3cd8ef5163bcaf`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_a09_nans_removed_by_hand_z0.01_x0.7.data` — SHA-256 `0d305e5159130c90e2b1bf126111c20913720f68f138c491965d4474518aa6d8`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_a09_nans_removed_by_hand_z0.02_x0.5.data` — SHA-256 `5521257e23bfb0acccbc17cc8e35fd119ca65176610a34499f58459d4720ca34`
+
+- `exp/.local/mesa-24.08.1/data/kap_data/OP_a09_nans_removed_by_hand_z0.02_x0.7.data` — SHA-256 `83caf7a8b5153f44bf1cd8d105ef7d1c76634dd8969fc54de2f4edb5d5ecb3ac`
+
+## AST-20261218T111816-4e2058 — Estrutura do artigo e separação entre erro sistemático e ruído
+
+**Registo:** 2026-12-18T11:18:16+00:00 · **Tipo:** editorial · **Estado:** completed
+
+**Motivo:** Responder à pergunta sobre a composição a partir da velocidade do som, das razões e de frequências reservadas.
+
+**Método e parâmetros:** Reorganização das secções 8 a 12, figura de atividade, tabela gerada, instruções e preparação da inclusão de dados no ZIP. Ensaios de paginação a duas colunas no rascunho.
+
+**Resultado e limitações:** Rascunho de 12 páginas em cache local. Secção 10 e conclusão provisórias até terminar as calibrações. Redução do controlo rotacional a uma secção e deslocação da análise de cortes para a observação.
+
+**Impacto no artigo:** A versão de trabalho conserva os ensaios externos ao texto no arquivo de desenvolvimento. O artigo final só deve usar dados verificados.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/draft/alcance.tex` — SHA-256 `f76ce91c81ebe82589a59db726e40dcab12231b429e7beaebe7c46cf149673ff`
+
+- `exp/runs/solar-20261218/draft/analise.tex` — SHA-256 `d814f55a8d4b30561b39683be647f55e7f210a6b52e15b242de6d06c18175027`
+
+- `exp/runs/solar-20261218/draft/atividade.tex` — SHA-256 `74394358b064d4393db9e8753889965fb45ab21246b8be6bcb96605461b2d388`
+
+- `exp/runs/solar-20261218/draft/calibracao.tex` — SHA-256 `1973877ab0b0a917cf6a83fccf374104d92951e6519c35aa5d1a8a0843ab781a`
+
+- `exp/runs/solar-20261218/draft/conclusao.tex` — SHA-256 `fc7e19141c3c7f022c1610ac9ac9bb0af7faff93c4975ce37606e0fb712036a5`
+
+- `exp/runs/solar-20261218/draft/controlos.tex` — SHA-256 `a5f8ca0fb4a9d6814341ff543c3049f6af4c79e4882c87a99dbff65f1754f435`
+
+- `exp/runs/solar-20261218/draft/interior.tex` — SHA-256 `b4f08d74fc7847bfabc1d34b4df21a7552addf606b1fb95955b05f4bb90281be`
+
+- `exp/runs/solar-20261218/draft/main.tex` — SHA-256 `fc606e4c213f2b35d497676ffad353a784c3b14500bf27e2b79ba305a35e34f3`
+
+- `exp/runs/solar-20261218/draft/modos.tex` — SHA-256 `b3f63928c194d125590a092f7d9c677565fe1d1b06d5bf45f0a8a4c10ab47351`
+
+- `exp/runs/solar-20261218/draft/observacao.tex` — SHA-256 `a57300e4c83315f3dd9341831a4f305f7c1c00141e271cbc2c1d3837f13eed54`
+
+- `exp/runs/solar-20261218/draft/opacidade.tex` — SHA-256 `593b28700b1e796a2f97361ea8c5667c7058d89127f06376c0fd32d88798d26b`
+
+- `exp/runs/solar-20261218/draft/pares.tex` — SHA-256 `511b2dba92cf68cc964903d47bcd7de626bb0004c93710d1d3187289e1233d7d`
+
+- `exp/runs/solar-20261218/draft/resolucao.tex` — SHA-256 `3d5c8c574001205ef2aef8fae67130bcbe67358c6e231dd9570575d46c92ae21`
+
+- `exp/runs/solar-20261218/draft/rotacao.tex` — SHA-256 `91f2aa594412d9bee81fbb1efa7988759ee59972a6323948f8e4359dad7e2e9f`
+
+- `exp/runs/solar-20261218/draft/README.md` — SHA-256 `2227c6f95013cb4d01a905e2c7336bcf5e16dc7919d750e37af2873117165f08`
+
+- `exp/runs/solar-20261218/draft/references.bib.add` — SHA-256 `df77c70ed7a4780b61af8b743f0a1af64797e1bbeccd72b6ee98fe9bcc882a96`
+
+- `exp/runs/solar-20261218/draft/package_source.py` — SHA-256 `b6e375559a9d083c1cf9960005acb9599c2377affc3e543e6f0f59945ab5d428`
+
+- `exp/runs/solar-20261218/draft/figuras/atividade.pdf` — SHA-256 `30d286a154e9657c78d0ab10328f030b406a547addbddc04a05bc86178ff8627`
+
+- `exp/runs/solar-20261218/previous/report/main.tex` — SHA-256 `cc95e7802386e4355e4096737419f655efe2420672dbf4b60527b009b95a37e2`
+
+- `exp/analysis/solar/README.md` — SHA-256 `f09283abe6671ac87236f5ac3f0dabe05ac1c8c64a971ac9faf247b0f1a841f7`
+
+- `exp/analysis/solar/table.py` — SHA-256 `79dd34b6a4f08d92414ef14fa075a0ae31b64c045e7742acf983f8afdf251b90`
+
+- `exp/analysis/solar/figure.py` — SHA-256 `b26abc68fbb0c3c644baab0cdf9a259bcb5cbf6eef666d2fc2c0fbc7a5107e1c`
+
+- `exp/runs/solar-20261218/test/fourth.log` — SHA-256 `0aed6f431a1a83cf8473d267e5d89230f5d1be0398eeaeb91e5e4dbdf46d24f6`
+
+## AST-20261218T113139-5b06db — opal M1 · calibração 0
+
+**Registo:** 2026-12-18T11:31:39+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0231, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [-0.01323960855752106, -0.004782211994606574, 0.0016316818052240967]. GYRE com 75 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/solar-20261218/opal/M1/0/freqs_summary.txt` — SHA-256 `9f93ea3e82667cd4dea0be104601291502a6283abc46645a27f76cca3da23b1e`
+
+- `exp/runs/solar-20261218/opal/M1/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/opal/M1/0/gyre.log` — SHA-256 `c7a0585ee12f76d3dca270175d92f2e0007e92e8b942138146f2bd422dde094f`
+
+- `exp/runs/solar-20261218/opal/M1/0/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/opal/M1/0/inlist` — SHA-256 `36489f522a44ad59d9c641896bde4df89c7dced9d8f70663c53d06fbce195a0e`
+
+- `exp/runs/solar-20261218/opal/M1/0/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/opal/M1/0/result.json` — SHA-256 `8785971544a34fc2623d254e688aa683d9e048476de5fd9d5432d0ea613d57bf`
+
+- `exp/runs/solar-20261218/opal/M1/0/run.log` — SHA-256 `23d994983766439e952e8d22d0e1da183e86893748c05d0652b1fc566bfe270c`
+
+- `exp/runs/solar-20261218/opal/M1/0/solar.mesa` — SHA-256 `56a359cbd684dd01f74e977707071b6be07f74ff5efbbdacb5be85c1ae62f643`
+
+- `exp/runs/solar-20261218/opal/M1/0/solar.mod` — SHA-256 `1de64fa6e91e037cf9583c04de2465c751c8762c22e1724e7de21483b681aed9`
+
+- `exp/runs/solar-20261218/opal/M1/0/solar.profile` — SHA-256 `9c2f80771364726322fd19d90b52cb2d01edaa72d153e790c0418a7244af2b5c`
+
+- `exp/runs/solar-20261218/opal/M1/0/LOGS/history.data` — SHA-256 `fb10199d2186197b47356d6ef8e4fed5fe8e53398095ddfe47c6eecb6e170b75`
+
+## AST-20261218T113200-59fe13 — opal M2 · calibração 0
+
+**Registo:** 2026-12-18T11:32:00+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0181, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [-0.002308555278389643, -0.0007936188756380156, 0.001137720086739396]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+- `exp/runs/solar-20261218/opal/M2/0/freqs_summary.txt` — SHA-256 `18cd09701a95120575daf4eb1f29ef7a617cb23a415ce2e70cd9e9ebeacb4208`
+
+- `exp/runs/solar-20261218/opal/M2/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/opal/M2/0/gyre.log` — SHA-256 `73d1b2a20bcca44ca7b396bf3b8496742f93697cbc1dd2ce72fe49fdce70910f`
+
+- `exp/runs/solar-20261218/opal/M2/0/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/opal/M2/0/inlist` — SHA-256 `8c76e7d11e0fb4da1c799837dafd602e5192cff8f07a87a9f35559d99929e3f3`
+
+- `exp/runs/solar-20261218/opal/M2/0/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/opal/M2/0/result.json` — SHA-256 `1f508c292670b24eb5f2b20c963882a319bae0e274493040e3dc12d1c175cbbe`
+
+- `exp/runs/solar-20261218/opal/M2/0/run.log` — SHA-256 `8714656b1dd32f04f648e4512cef310bb40676f7fbb55a3ee5851058907e40c0`
+
+- `exp/runs/solar-20261218/opal/M2/0/solar.mesa` — SHA-256 `bc15a01de36d9cf4d23ab1870b6732262cc2e421cc8af2dc8effcfbaddc0ab70`
+
+- `exp/runs/solar-20261218/opal/M2/0/solar.mod` — SHA-256 `7a10799d508efef960b4b5584bc95961d71d6e9640dcf67a6e14d49cdbb9a1aa`
+
+- `exp/runs/solar-20261218/opal/M2/0/solar.profile` — SHA-256 `6d8aabaf02606d42a89bfdf1e63fbe2441eda9510df8fc8e86e1c96ea1dd5d83`
+
+- `exp/runs/solar-20261218/opal/M2/0/LOGS/history.data` — SHA-256 `4b0f6ff67d49d076d772d9b2f369eb2b13c71b6e2dda35f79bb23afc2208f909`
+
+## AST-20261218T113353-5ec280 — tempo M2 · calibração 0
+
+**Registo:** 2026-12-18T11:33:53+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0181, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [1.1361420336389593e-05, -1.1526123207288306e-05, -0.00015055012332008272].
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+- `exp/runs/solar-20261218/tempo/M2/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/tempo/M2/0/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/tempo/M2/0/inlist` — SHA-256 `5dd8c1bb0053902095e270cab65617a89acacc2f47ff7e508b787a009ff76820`
+
+- `exp/runs/solar-20261218/tempo/M2/0/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/tempo/M2/0/result.json` — SHA-256 `07b5985d314d780dd99221709e3dc2a52902b6d90578d5a41609c21240ea3e05`
+
+- `exp/runs/solar-20261218/tempo/M2/0/run.log` — SHA-256 `0c160d172ce1461224fad9c14cb4fc18773217d7db4d4f09a1e4e084ae8a883c`
+
+- `exp/runs/solar-20261218/tempo/M2/0/solar.mesa` — SHA-256 `9010253cd0a2586adc7a2a58aa71c09fe4eaef70337c77cf1f5ec6f0c85c34a0`
+
+- `exp/runs/solar-20261218/tempo/M2/0/solar.mod` — SHA-256 `59beac9b713e59eeece56ffbaa0a2af4464032953c2fca43ea061c13cab45f9c`
+
+- `exp/runs/solar-20261218/tempo/M2/0/solar.profile` — SHA-256 `abb0b234960a1f4bb406a0191a877c2feb70b93de5f669e214833053b6cd2ee1`
+
+- `exp/runs/solar-20261218/tempo/M2/0/LOGS/history.data` — SHA-256 `e4b56bd0123d9d909e2a2a372d93320c064043d00c593e20c2f7d63a326035fd`
+
+## AST-20261218T113445-28a211 — tempo M1 · calibração 0
+
+**Registo:** 2026-12-18T11:34:45+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0231, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [1.1862530921177997e-05, 1.314684457904616e-05, -3.3578747077656976e-05]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/tempo/M1/inlist` — SHA-256 `94a777257a61a52769ee247cc9709f3f2ad83cc52ec5bfbc2e62ca93a27faefd`
+
+- `exp/runs/verificacao-20261217/tempo/M1/LOGS/history.data` — SHA-256 `a6d310cc84abedc733c65b5f6cdeb8d88dbcfaf385c6c512e80101f0e7f3ad5a`
+
+- `exp/runs/solar-20261218/tempo/M1/0/freqs_summary.txt` — SHA-256 `2fc3c21efa4bd01dd133988aca60f1e36d559979376e74101ff6d703cbc8f9ac`
+
+- `exp/runs/solar-20261218/tempo/M1/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/tempo/M1/0/gyre.log` — SHA-256 `37b9af98e27d35cef9675fa4b334da7b74658cf2c956d56d3c28941fe8c9843e`
+
+- `exp/runs/solar-20261218/tempo/M1/0/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/tempo/M1/0/inlist` — SHA-256 `1e554f11b7f1e8a45ba953de6f0765f44b5cc5340fbdf6c329f8c7774cc3572c`
+
+- `exp/runs/solar-20261218/tempo/M1/0/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/tempo/M1/0/result.json` — SHA-256 `32285144a9e595e11a897e13d2cf591f74ea9f7bebb941c943b08ef6b9bf4f96`
+
+- `exp/runs/solar-20261218/tempo/M1/0/run.log` — SHA-256 `56396354f473176e4acd6d085b980f45e29279d8b26c663b72ca339615a762a3`
+
+- `exp/runs/solar-20261218/tempo/M1/0/solar.mesa` — SHA-256 `0bd870c1fbd5f7a4f6976cd1a85b166c5b16eeff07b2aa6750d1b89519569c3c`
+
+- `exp/runs/solar-20261218/tempo/M1/0/solar.mod` — SHA-256 `f892bd1afa714bd8a78b3d98cd82eaa7241b47a1f9c81c4ffdf45c9772c3b4e0`
+
+- `exp/runs/solar-20261218/tempo/M1/0/solar.profile` — SHA-256 `f0a656e74158f68bff629f6cec550c64f4c44cc5caf8f6c9abfc55a4c6ec62c3`
+
+- `exp/runs/solar-20261218/tempo/M1/0/LOGS/history.data` — SHA-256 `3860dbdf894e8befdbe59b7d26077e971b7fb7606fa4427481428cde1eb35368`
+
+## AST-20261218T113906-60ba06 — malha M1 · calibração 0
+
+**Registo:** 2026-12-18T11:39:06+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0231, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [-4.207079632938045e-06, 7.467422865263745e-07, -5.853300295562285e-05]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/malha/M1/inlist` — SHA-256 `717d74abeb2706b35f12c557c7908bde90dfa4518979874271b3879eedcccdbf`
+
+- `exp/runs/verificacao-20261217/malha/M1/LOGS/history.data` — SHA-256 `7ab85c91255ad67f8fbe0ae169bfd218148e1953adc6919f78e4fde1e98f797b`
+
+- `exp/runs/solar-20261218/malha/M1/0/freqs_summary.txt` — SHA-256 `14a9db4f97eab009624f7f0c1a16d8ff350e090f7a04e949b9073204550a5db7`
+
+- `exp/runs/solar-20261218/malha/M1/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/malha/M1/0/gyre.log` — SHA-256 `39c6c599df31bf0478f53c92adadd7fad4f780ff632c6542ca266eb12f118ed5`
+
+- `exp/runs/solar-20261218/malha/M1/0/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/malha/M1/0/inlist` — SHA-256 `12736765ced8f28a2d2d9735313751aaf3da05a96c8f70bdd8014a90fbc278c2`
+
+- `exp/runs/solar-20261218/malha/M1/0/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/malha/M1/0/result.json` — SHA-256 `61bbb17868d3fcb4c9dae1c3dec7f57f5c95da4393964076ea5cdcca7d776a5e`
+
+- `exp/runs/solar-20261218/malha/M1/0/run.log` — SHA-256 `8012b1cf84f82f1820d9a8101baf693ca6a82d96f329b41112e3f352f9c0b917`
+
+- `exp/runs/solar-20261218/malha/M1/0/solar.mesa` — SHA-256 `63c8afa3620ec86317d94242efa06e745f25d0d560dfb5deba523010b98d4299`
+
+- `exp/runs/solar-20261218/malha/M1/0/solar.mod` — SHA-256 `2bddf2bd670afaa5049c8c9b9c5077aa785e2755755dfb628c0228297dab14d0`
+
+- `exp/runs/solar-20261218/malha/M1/0/solar.profile` — SHA-256 `d0edf2cbc3d5c48ecd2529b0876541c0ed34c31c4440b549dcade5fbcfb0d609`
+
+- `exp/runs/solar-20261218/malha/M1/0/LOGS/history.data` — SHA-256 `e75623b5f57ef230ca21816d8ded5a5fa78c9519657551dfdb11991c884e01e3`
+
+## AST-20261218T113938-0a36bf — malha M2 · calibração 0
+
+**Registo:** 2026-12-18T11:39:38+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0181, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [-6.340881181994218e-05, -2.80144339558705e-05, 4.019339082387231e-05]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/malha/M2/inlist` — SHA-256 `c1e3884e81305dd558cf2c75043bee2054fbf30436cdeee66e6e4abdac7f68e2`
+
+- `exp/runs/verificacao-20261217/malha/M2/LOGS/history.data` — SHA-256 `18eded3c7247d09dc3caa27744ac43bf30284b661a1050f4a887db8674bbf855`
+
+- `exp/runs/solar-20261218/malha/M2/0/freqs_summary.txt` — SHA-256 `9c81c32fd388f2310bc0b9d6b2174ecaad1008ec2411db31ae21089485a82f19`
+
+- `exp/runs/solar-20261218/malha/M2/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/malha/M2/0/gyre.log` — SHA-256 `f3816a911dd54de6ca7bf2d0bcd1938877fd610a5eaf7b189364b19a6ede92fe`
+
+- `exp/runs/solar-20261218/malha/M2/0/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/malha/M2/0/inlist` — SHA-256 `fe934ce987686314c0965f46b678c6003bb151a884662ca0e60c82daf7bcd4be`
+
+- `exp/runs/solar-20261218/malha/M2/0/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/malha/M2/0/result.json` — SHA-256 `981e23bf9da3b293e0a2e5ffd840720ea5c5a5e3571261d032948408f0850dcf`
+
+- `exp/runs/solar-20261218/malha/M2/0/run.log` — SHA-256 `cde0e451b3f71bf411e1330fa6f40ca471cb8848aef2bdbecfceaaea48c79308`
+
+- `exp/runs/solar-20261218/malha/M2/0/solar.mesa` — SHA-256 `8a5b0d4aed523b702f73bfc2448e7243507d7c50465b630b77c9581328b2c778`
+
+- `exp/runs/solar-20261218/malha/M2/0/solar.mod` — SHA-256 `e10a004627e09057f9663a21022f43461407db8d3c3329c6b0a1ede3554260f4`
+
+- `exp/runs/solar-20261218/malha/M2/0/solar.profile` — SHA-256 `31d1b81296674103cc9f89be5a628e543ad0d10234663742834cd3e0fd07e252`
+
+- `exp/runs/solar-20261218/malha/M2/0/LOGS/history.data` — SHA-256 `3b1ea77b59007c6639e24192214fae211be567750f4939789b81bd02f97c2816`
+
+## AST-20261218T115212-71fb41 — opal M1 · calibração 1
+
+**Registo:** 2026-12-18T11:52:12+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0231, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [-0.000155914945166198, -0.0002176759148551475, -7.046992933353622e-05].
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/solar-20261218/opal/M1/1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/opal/M1/1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/opal/M1/1/inlist` — SHA-256 `620e2b09149ec584e0a33ffae98672b3ffb884b6cab9a99dd7501a8c53aa30ad`
+
+- `exp/runs/solar-20261218/opal/M1/1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/opal/M1/1/result.json` — SHA-256 `66ccdc663e8cb87700c208fb067faa2c3b83aeccf535ac039afc86d853167624`
+
+- `exp/runs/solar-20261218/opal/M1/1/run.log` — SHA-256 `b5eb8eea32c6da442cfe31ff98af000abaf38428ee2ed169959de8ea3e67b7b4`
+
+- `exp/runs/solar-20261218/opal/M1/1/solar.mesa` — SHA-256 `a92f9b2ef51f698fe8ba2e737f63186b1740db011078bdd59928493af7fd20c5`
+
+- `exp/runs/solar-20261218/opal/M1/1/solar.mod` — SHA-256 `5b947d44054e6867bd19b29470ca8feeaa874b130f2b7160519a1f45c29127f4`
+
+- `exp/runs/solar-20261218/opal/M1/1/solar.profile` — SHA-256 `ee9df41f86de7be58b769d073092aac530ce8a7dd3942c40ca388962f4b0bec8`
+
+- `exp/runs/solar-20261218/opal/M1/1/LOGS/history.data` — SHA-256 `b912e4fac7cd90756d16e8abad36a863282569fcf351c81f2d072947cfae30fd`
+
+## AST-20261218T115258-a8ba47 — opal M2 · calibração 1
+
+**Registo:** 2026-12-18T11:52:58+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0181, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [2.671812826482905e-05, -2.959106740738244e-05, -2.878045315724153e-05]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M2/inlist` — SHA-256 `6158954b681664277095ee3880db3ca659582c19cd02e66c12585ffc4a5d7ed0`
+
+- `exp/runs/verificacao-20261217/base/M2/LOGS/history.data` — SHA-256 `a1771f2dbd9a66f74252c44a05bed0cdb3144e63d729b3b114ae72fc09a2b8de`
+
+- `exp/runs/solar-20261218/opal/M2/1/freqs_summary.txt` — SHA-256 `392b4fc39af356568ec1424e6fba518a9e63724b279caec23af4165d6eb38dfa`
+
+- `exp/runs/solar-20261218/opal/M2/1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/opal/M2/1/gyre.log` — SHA-256 `028b6e394288d10c7d3b0cf8d238b4166d9b9e06bfff0a54ee5a5dbdf8eda224`
+
+- `exp/runs/solar-20261218/opal/M2/1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/opal/M2/1/inlist` — SHA-256 `848bbd4720347f3e9ab7d1be06b332b4a9008495324ae9c32bbba16e56f86a8a`
+
+- `exp/runs/solar-20261218/opal/M2/1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/opal/M2/1/result.json` — SHA-256 `ad87fa5f4de63b4f7ae6b961194484b387672b58c22b16803f377b43104f77fe`
+
+- `exp/runs/solar-20261218/opal/M2/1/run.log` — SHA-256 `5605be8db9e1860befbca570bd388589eea3258ff5982e8668d3098819d25c2c`
+
+- `exp/runs/solar-20261218/opal/M2/1/solar.mesa` — SHA-256 `dc35ba7811a0b6413d6357e2f6610e4b387a7f506f28f7887d342c03d7280ea1`
+
+- `exp/runs/solar-20261218/opal/M2/1/solar.mod` — SHA-256 `3ab4779c7f10c0720264d1987a2212615246f0d77371013fcb1208b47cfd11c4`
+
+- `exp/runs/solar-20261218/opal/M2/1/solar.profile` — SHA-256 `513311ce81d40f13b1364a4e23804e67e74d08b8389fc7b0102c63ffae54d985`
+
+- `exp/runs/solar-20261218/opal/M2/1/LOGS/history.data` — SHA-256 `8f9dd635c7a385ca19fe3cc58caddc8ab93a0e722b316490c44a69c12e70bd98`
+
+## AST-20261218T115548-eda5e3 — tempo M2 · calibração 1
+
+**Registo:** 2026-12-18T11:55:48+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0181, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [-2.9619017475800266e-06, -7.136360438825966e-06, -5.785174936453866e-05]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/tempo/M2/inlist` — SHA-256 `14688b7b39edaeb3440e6f5034f1d6f3775b54bfb83d8bbf44eaf4523fbfebea`
+
+- `exp/runs/verificacao-20261217/tempo/M2/LOGS/history.data` — SHA-256 `5bae7b0fa8e885884a2c7cc12b920919cca7e2884d0ca47c61036d8faf6f95fe`
+
+- `exp/runs/solar-20261218/tempo/M2/1/freqs_summary.txt` — SHA-256 `2a30a4dfa6afff9651493a3b39b5f0d291864a8d0a3a0431f7bbbfb9664e70a3`
+
+- `exp/runs/solar-20261218/tempo/M2/1/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/tempo/M2/1/gyre.log` — SHA-256 `c990090254cdf84d349706b89cbbc2aef2849fa99a1068c3c9409d3d300bac94`
+
+- `exp/runs/solar-20261218/tempo/M2/1/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/tempo/M2/1/inlist` — SHA-256 `eb817d5e8ed4142568a995ef732e3e29a764cdae8f9c93421752357a56c8c865`
+
+- `exp/runs/solar-20261218/tempo/M2/1/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/tempo/M2/1/result.json` — SHA-256 `e387d10835e0e1e70d8db8cee7c14580d44b93f9d265c5a4e2500bf5c157ec80`
+
+- `exp/runs/solar-20261218/tempo/M2/1/run.log` — SHA-256 `c2ce8b42e0000e34c453efca181e3c04f5236402522258333c977bf5fbe8f491`
+
+- `exp/runs/solar-20261218/tempo/M2/1/solar.mesa` — SHA-256 `e38dc5549feaff375638292c49cf708a47a63e41a6607b0bb76a9d6f3d68006f`
+
+- `exp/runs/solar-20261218/tempo/M2/1/solar.mod` — SHA-256 `785debba26dafaf12df30770ed9ed0d382c6d0df64cda8fa3aa6cab7a73bb664`
+
+- `exp/runs/solar-20261218/tempo/M2/1/solar.profile` — SHA-256 `8e1919e422f1ae7a2f0c119497948bffbd7715d1f13bd5291ef96652b7938c81`
+
+- `exp/runs/solar-20261218/tempo/M2/1/LOGS/history.data` — SHA-256 `3ee0c49eed69e0a1b0116b6b8fcf0d508738c7955cce826ed2caf37032ea6840`
+
+## AST-20261218T120236-98b686 — Opacidades OPAL, atividade e razões de separações
+
+**Registo:** 2026-12-18T12:02:36+00:00 · **Tipo:** bibliography · **Estado:** completed
+
+**Motivo:** Identificar as fontes das comparações novas.
+
+**Método e parâmetros:** Acrescentar Iglesias e Rogers (1996), Bétrisey et al. (2025) e o arquivo F10.7 de Natural Resources Canada ao catálogo e ao índice.
+
+**Resultado e limitações:** 56 referências. A comparação de ciclos de Bétrisey et al. contextualiza as razões calculadas e não é uma medição nossa.
+
+**Impacto no artigo:** Secções 8 a 10 e referências da secção 12. Três fontes adicionais com acesso em linha.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/previous/referencias.bib` — SHA-256 `a9d0e6d68ab6608bca227d0add9a02347a88e8a4f0dc97f59706a910d73c8016`
+
+- `exp/runs/solar-20261218/previous/sun-readme.md` — SHA-256 `f654a9030d38204635cb23249fa716317b754003ed054544a7bb0b57ec3b10d5`
+
+- `meta/baseres/sun/README.md` — SHA-256 `05a4713d7a71a56c3a80e98e772cf33783f015068d473db609c706f9e12c1923`
+
+- `meta/baseres/sun/referencias.bib` — SHA-256 `b4f40a5ac06afd8a1fb0fafdd0d76c772f9c5707bc7390e40864c3b0c8baa101`
+
+- `exp/runs/solar-20261218/draft/references.bib.add` — SHA-256 `df77c70ed7a4780b61af8b743f0a1af64797e1bbeccd72b6ee98fe9bcc882a96`
+
+- `exp/runs/solar-20261218/draft/conclusao.tex` — SHA-256 `fc7e19141c3c7f022c1610ac9ac9bb0af7faff93c4975ce37606e0fb712036a5`
+
+## AST-20261218T120406-645c92 — Validação dos modos comuns e do erro de previsão
+
+**Registo:** 2026-12-18T12:04:06+00:00 · **Tipo:** method · **Estado:** completed
+
+**Motivo:** Verificar os mesmos índices físicos sem confundir a fronteira de pesquisa com perda de modos.
+
+**Método e parâmetros:** Comparar pares de ordem e grau, validar a banda de 1550 a 4100 microHz e preparar novo ajuste explícito com um modo de fora.
+
+**Resultado e limitações:** O controlo M1 OPAL a parâmetros fixos contém ainda o radial n=10 a 1559,313 microHz. A verificação requer o conjunto de referência e identifica esse modo adicional fora dos testes.
+
+**Impacto no artigo:** O número de modos na banda varia com a estrutura. Mantêm-se idênticos os modos selecionados na tabela 11.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/previous/verify.py` — SHA-256 `33c83fb94c232167325af95430d8943e9e73b1039068e8daafe81ecc6a8ffa44`
+
+- `exp/analysis/solar/verify.py` — SHA-256 `9979ff1c655019afb933be579348c4a6827b633e20bf02832fb65d82c8bb7bc3`
+
+- `exp/runs/verificacao-20261217/base/M1/freqs_summary.txt` — SHA-256 `801520a319e0931499d1fc04a4051ee6e9e70ba49b3f5c65291f9e9c0b0d5597`
+
+- `exp/runs/solar-20261218/opal/M1/0/freqs_summary.txt` — SHA-256 `9f93ea3e82667cd4dea0be104601291502a6283abc46645a27f76cca3da23b1e`
+
+- `exp/runs/solar-20261218/opal/M1/0/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+## AST-20261218T120722-b4def0 — opal M1 · calibração 2
+
+**Registo:** 2026-12-18T12:07:22+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0231, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [8.74070478999403e-06, 3.273791679247657e-05, 0.00021086578156321185].
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/solar-20261218/opal/M1/2/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/opal/M1/2/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/opal/M1/2/inlist` — SHA-256 `915b1bfcb39e0ad19f0863b369aed9be7883f5a72185847f8f6d2087cf2e9b61`
+
+- `exp/runs/solar-20261218/opal/M1/2/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/opal/M1/2/result.json` — SHA-256 `fc6b95fd0c22180c035c586afd6a1a12c146e1b3eb7ca8553344ed4ab5321f7e`
+
+- `exp/runs/solar-20261218/opal/M1/2/run.log` — SHA-256 `13c0fad2afd20fc13654c8f99bb8ee5afe7a11e0d13c362282821e898aac4249`
+
+- `exp/runs/solar-20261218/opal/M1/2/solar.mesa` — SHA-256 `fbfe2bf299a3f0f515a892e2cf919d0bf5c95866f8a802fed87f97f2a2a90830`
+
+- `exp/runs/solar-20261218/opal/M1/2/solar.mod` — SHA-256 `1ad5958a6e150e42fe9ddcfbc81973fc8e5f40457cb6329935d3796cc49cc062`
+
+- `exp/runs/solar-20261218/opal/M1/2/solar.profile` — SHA-256 `9b1d49501c203343514e0c3fdbb53370802337b45d8cfda973fbca553f57804e`
+
+- `exp/runs/solar-20261218/opal/M1/2/LOGS/history.data` — SHA-256 `a38b02fb63cdc258e29fc981295941bc1c52eab94179069b998122debab29c6c`
+
+## AST-20261218T134703-fcfd08 — Interrupção da quarta evolução OPAL de M1
+
+**Registo:** 2026-12-18T13:47:03+00:00 · **Tipo:** execution · **Estado:** failed
+
+**Motivo:** Restabelecer a última calibração após perda de ligação ao executor.
+
+**Método e parâmetros:** Verificação do registo e dos ficheiros de saída. A primeira tentativa parou no passo 240 da preparação do modelo pré-sequência principal.
+
+**Resultado e limitações:** Faltam história final e espectro. Conservar a tentativa original, sem usar o seu resultado na comparação.
+
+**Impacto no artigo:** Uma interrupção técnica não conta como um ensaio físico nem justifica relaxar tolerâncias.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/opal/M1/3/inlist` — SHA-256 `e0960946397aa30c549ee4171bbb5f5d218707ed9a83e773753b1e8fd4bdda49`
+
+- `exp/runs/solar-20261218/opal/M1/3/run.log` — SHA-256 `5c6713bb773433c83acd7410149508ed7b50626ffd1c2186246f951b9b6e1f2f`
+
+- `exp/runs/solar-20261218/campaign.log` — SHA-256 `2116f0a561dafb3e46d475c3049f3b0029d0e0acc9edb75466c36deec3b84cc1`
+
+- `exp/runs/solar-20261218/previous/calibrate.py` — SHA-256 `607db9d12fd6d4f314ccd8ff61e035a8f48356fb4643c11bc64a31921533fc4b`
+
+## AST-20261218T134703-ff3ec6 — Retoma isolada da calibração por reprodução dos resíduos anteriores
+
+**Registo:** 2026-12-18T13:47:03+00:00 · **Tipo:** software · **Estado:** completed
+
+**Motivo:** Evitar repetir as evoluções válidas e preservar a tentativa interrompida.
+
+**Método e parâmetros:** Opção --resume. Conferir os parâmetros e recalcular os resíduos das três evoluções anteriores a partir dos históricos. Reproduzir a sequência de Broyden até obter o mesmo inlist byte a byte e usar um novo diretório.
+
+**Resultado e limitações:** A tentativa 3 de M1 com OPAL foi iniciada na pasta recovery. Uma thread e limite logarítmico de 0,00015.
+
+**Impacto no artigo:** Mantêm-se as condições iniciais, o critério e o limite de iterações da secção 10.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `1c3ccabf347afa6a40fbd684948f4333bac0c8c13f8e48dd751612a99afbdd07`
+
+- `exp/runs/solar-20261218/opal/M1/0/result.json` — SHA-256 `8785971544a34fc2623d254e688aa683d9e048476de5fd9d5432d0ea613d57bf`
+
+- `exp/runs/solar-20261218/opal/M1/0/LOGS/history.data` — SHA-256 `fb10199d2186197b47356d6ef8e4fed5fe8e53398095ddfe47c6eecb6e170b75`
+
+- `exp/runs/solar-20261218/opal/M1/1/result.json` — SHA-256 `66ccdc663e8cb87700c208fb067faa2c3b83aeccf535ac039afc86d853167624`
+
+- `exp/runs/solar-20261218/opal/M1/1/LOGS/history.data` — SHA-256 `b912e4fac7cd90756d16e8abad36a863282569fcf351c81f2d072947cfae30fd`
+
+- `exp/runs/solar-20261218/opal/M1/2/result.json` — SHA-256 `fc6b95fd0c22180c035c586afd6a1a12c146e1b3eb7ca8553344ed4ab5321f7e`
+
+- `exp/runs/solar-20261218/opal/M1/2/LOGS/history.data` — SHA-256 `a38b02fb63cdc258e29fc981295941bc1c52eab94179069b998122debab29c6c`
+
+- `exp/runs/solar-20261218/opal/M1/3/inlist` — SHA-256 `e0960946397aa30c549ee4171bbb5f5d218707ed9a83e773753b1e8fd4bdda49`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/inlist` — SHA-256 `e0960946397aa30c549ee4171bbb5f5d218707ed9a83e773753b1e8fd4bdda49`
+
+## AST-20261218T140252-da7471 — opal M1 · calibração 3
+
+**Registo:** 2026-12-18T14:02:52+00:00 · **Tipo:** execution · **Estado:** completed
+
+**Motivo:** Separar os efeitos da resolução, das opacidades e do reajuste solar.
+
+**Método e parâmetros:** Broyden, uma thread, idade 4,57 Gyr, alvos 1, 1, 0.0231, módulo do logaritmo inferior a 0,00015. Sem dados sísmicos no ajuste.
+
+**Resultado e limitações:** Resíduos logarítmicos L, R, Z/X [9.636860818837231e-06, 7.879896524431228e-06, 9.140596726055444e-06]. GYRE com 74 modos.
+
+**Impacto no artigo:** Apenas soluções dentro das três tolerâncias entram no contraste recalibrado. Os ensaios OPAL iniciais medem o efeito a parâmetros fixos.
+
+**Ficheiros no momento do registo:**
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `1c3ccabf347afa6a40fbd684948f4333bac0c8c13f8e48dd751612a99afbdd07`
+
+- `exp/runs/verificacao-20261217/base/structure/star` — SHA-256 `582b0caabdc5d50b2edc5f5b1b795ad903cfbf4c87789b7ac43927cad2587e70`
+
+- `exp/.local/mesa-24.08.1/gyre/gyre/bin/gyre` — SHA-256 `57f20660a9bec513fac776553138556b2968fe499d9a82894ab732aff7323d46`
+
+- `exp/engine/D_jacobian.json` — SHA-256 `8118cf459929df759880e7fc079a607ac0e1895ba9d4088a802dfde440a9562d`
+
+- `exp/runs/verificacao-20261217/base/M1/inlist` — SHA-256 `992ec984ce78e7e32a7ca84120d728dd44f6e11ab7d8bf22706efa603f7207ad`
+
+- `exp/runs/verificacao-20261217/base/M1/LOGS/history.data` — SHA-256 `0786693e0454ab3be60ee0345f6614b34285d63fe1bbb1ef792edd9d91ebe489`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/freqs_summary.txt` — SHA-256 `26e247b98b9576efb30c91a6cc5a0cc373dcf649e2e1e7c0c9ea7a9cd8695d52`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/gyre.log` — SHA-256 `bf39cbf61ed2ee09bba5d8fda637195d2595a46e198172a47c6a0007c7f5f54e`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/history_columns.list` — SHA-256 `3e81395644574d914598bf51085787c124fbb30f777db5bc5abf9710f5010b23`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/inlist` — SHA-256 `e0960946397aa30c549ee4171bbb5f5d218707ed9a83e773753b1e8fd4bdda49`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/profile_columns.list` — SHA-256 `22c4157bfe983357ef9c3bd2b24b07189efcbde471779648e1cd215b29ee0287`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/result.json` — SHA-256 `fa69f5b867c4b53d04bc684d8efa5f0e5b9947cb03c68fc780d3057f3b65542d`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/run.log` — SHA-256 `8aa81f81ce1648c724a3d65e82e5517a42a34f63c8c1265f837ca48e2e34c6ef`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/solar.mesa` — SHA-256 `548a8a334a1942e0682e10f56cac6aac10b3806f9602e6d4db75e935069e60c7`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/solar.mod` — SHA-256 `c557366317f350e05a065aa698e0c194609466707a5ff609e5cba369cb8087c7`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/solar.profile` — SHA-256 `2e751876b72d8c125982d07b937351c3a81a304cfba766e60b1e6c354bc7fc8b`
+
+- `exp/runs/solar-20261218/recovery/opal/M1/3/LOGS/history.data` — SHA-256 `c9e9abf308d74a19ccacf8d118ec4ff0a084a834ddab04e1557cf51f5fec818c`
+
+## AST-20261218T140340-f2a880 — M1 OPAL e comparação final das 14 estruturas
+
+**Registo:** 2026-12-18T14:03:40+00:00 · **Tipo:** analysis · **Estado:** completed
+
+**Motivo:** Fechar o último par com os mesmos alvos, identificar a sensibilidade a opacidades e verificar o efeito de recalibrar.
+
+**Método e parâmetros:** Retoma isolada, ensaio interrompido guardado em previous. Integração da quarta evolução OPAL de M1 no diretório da campanha. 504 ajustes e validação por reajuste explícito de 1008 previsões em Sol calmo. As 14 estruturas partilham 74 modos.
+
+**Resultado e limitações:** M1 OPAL atingiu 4,57 Gyr e um resíduo logarítmico máximo de 9,64e-6. Em M1 e M2 com OPAL o erro do som foi 0,268% e 0,529%. RMS de 2,305 e 1,968 microHz antes da correção, 0,259 e 0,640 depois. Os 84 ajustes de Sol calmo foram verificados até 1e-9 microHz.
+
+**Impacto no artigo:** A aparente preferência por M2 após correção a parâmetros fixos inverte-se quando os alvos são recuperados. Uma tabela por mistura e um refinamento por dimensão apenas permitem uma comparação relativa.
+
+**Ficheiros no momento do registo:**
+
+- `exp/runs/solar-20261218/campaign.log` — SHA-256 `2116f0a561dafb3e46d475c3049f3b0029d0e0acc9edb75466c36deec3b84cc1`
+
+- `exp/runs/solar-20261218/recovery/campaign.log` — SHA-256 `a3b329c2f19b92589a60b425c73f984c87bd6180211c2d20c0e56ca766496653`
+
+- `exp/runs/solar-20261218/previous/interrupted-M1-opal-3/run.log` — SHA-256 `5c6713bb773433c83acd7410149508ed7b50626ffd1c2186246f951b9b6e1f2f`
+
+- `exp/runs/solar-20261218/pares.tex` — SHA-256 `0d50b4524cf060e7b79b08267f38c702a4641ec11e7c7ef9830b626b419fc0c6`
+
+- `exp/analysis/solar/calibrate.py` — SHA-256 `1c3ccabf347afa6a40fbd684948f4333bac0c8c13f8e48dd751612a99afbdd07`
+
+- `exp/analysis/solar/analyse.py` — SHA-256 `2a9fc4c324a9d0b352cee88de15f5738e33e8f3e0a90450d10064a13ff576892`
+
+- `exp/analysis/solar/contrast.py` — SHA-256 `9f84689199a086813c143561d6590d649881ebe96ecef441fe985ef9982bd758`
+
+- `exp/analysis/solar/table.py` — SHA-256 `79dd34b6a4f08d92414ef14fa075a0ae31b64c045e7742acf983f8afdf251b90`
+
+- `exp/analysis/solar/verify.py` — SHA-256 `9979ff1c655019afb933be579348c4a6827b633e20bf02832fb65d82c8bb7bc3`
+
+- `exp/runs/solar-20261218/opal/M1/3/inlist` — SHA-256 `e0960946397aa30c549ee4171bbb5f5d218707ed9a83e773753b1e8fd4bdda49`
+
+- `exp/runs/solar-20261218/opal/M1/3/run.log` — SHA-256 `8aa81f81ce1648c724a3d65e82e5517a42a34f63c8c1265f837ca48e2e34c6ef`
+
+- `exp/runs/solar-20261218/opal/M1/3/LOGS/history.data` — SHA-256 `c9e9abf308d74a19ccacf8d118ec4ff0a084a834ddab04e1557cf51f5fec818c`
+
+- `exp/runs/solar-20261218/opal/M1/3/solar.profile` — SHA-256 `2e751876b72d8c125982d07b937351c3a81a304cfba766e60b1e6c354bc7fc8b`
+
+- `exp/runs/solar-20261218/opal/M1/3/solar.mesa` — SHA-256 `548a8a334a1942e0682e10f56cac6aac10b3806f9602e6d4db75e935069e60c7`
+
+- `exp/runs/solar-20261218/opal/M1/3/gyre.in` — SHA-256 `439a47bd871dea060701d5e7ffe3fe264fe38bf2e6d760e2f954e212f006391e`
+
+- `exp/runs/solar-20261218/opal/M1/3/gyre.log` — SHA-256 `bf39cbf61ed2ee09bba5d8fda637195d2595a46e198172a47c6a0007c7f5f54e`
+
+- `exp/runs/solar-20261218/opal/M1/3/freqs_summary.txt` — SHA-256 `26e247b98b9576efb30c91a6cc5a0cc373dcf649e2e1e7c0c9ea7a9cd8695d52`
+
+- `exp/runs/solar-20261218/opal/M1/3/result.json` — SHA-256 `fa69f5b867c4b53d04bc684d8efa5f0e5b9947cb03c68fc780d3057f3b65542d`
+
+- `exp/runs/solar-20261218/malha/M1/accepted.txt` — SHA-256 `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9`
+
+- `exp/runs/solar-20261218/malha/M2/accepted.txt` — SHA-256 `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9`
+
+- `exp/runs/solar-20261218/opal/M1/accepted.txt` — SHA-256 `4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce`
+
+- `exp/runs/solar-20261218/opal/M2/accepted.txt` — SHA-256 `6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b`
+
+- `exp/runs/solar-20261218/tempo/M1/accepted.txt` — SHA-256 `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9`
+
+- `exp/runs/solar-20261218/tempo/M2/accepted.txt` — SHA-256 `6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b`
+
+- `exp/runs/solar-20261218/results/changes.csv` — SHA-256 `f3b82cde77199757a498a775654defd7da5b6f9d161cb36adcac5a872b1d65d4`
+
+- `exp/runs/solar-20261218/results/contrasts.csv` — SHA-256 `e2e6470299484147eba74e4926339230b9251362d40d7930c72f1de54d90c754`
+
+- `exp/runs/solar-20261218/results/epoch_ratios.csv` — SHA-256 `4eab6aade108129ad06edfde4800bb38e2349ba200b51f94e2436ddf31fb2492`
+
+- `exp/runs/solar-20261218/results/epochs.csv` — SHA-256 `4f5b2c542df1a6143ed6bc8453925eeef1ba3deadd80a42116f9564bd73e3ed4`
+
+- `exp/runs/solar-20261218/results/fits.csv` — SHA-256 `7e0a96cac37309240c7caa56d1f813008ae915b26696c562fcba3a122de08ddc`
+
+- `exp/runs/solar-20261218/results/models.csv` — SHA-256 `515cc8bb6926ea64704aed077def36d8fecea2fa75d9b5299fd8897305765476`
+
+- `exp/runs/solar-20261218/results/modes.csv` — SHA-256 `21d5e80044298a0119ef2a30a3878ad451fab713d179a43d2c2b8666ab4ecde7`
+
+- `exp/runs/solar-20261218/results/paired_mc.csv` — SHA-256 `427a3cbdee6fce8dc854884a2a701903a7e17cdb7af8e271f68ecc7926441f50`
+
+- `exp/runs/solar-20261218/results/profiles.csv` — SHA-256 `291b5aea61a9816639ef455f04964351c119252b692ee0389b37e436279c4e4b`
+
+- `exp/runs/solar-20261218/results/shifts.csv` — SHA-256 `8961de538c9ccd15ccf6baefe29b61c58ef835070abc4641a362df39edc21f18`
+
+- `exp/runs/solar-20261218/results/spread.csv` — SHA-256 `ae2024feb4c50b3df349749f301f5877ad90da5568b6a0646fdbf5a9baa2e8a7`
+
+## AST-20261218T140425-1fbc5f — Integração dos seis controlos calibrados no artigo
+
+**Registo:** 2026-12-18T14:04:25+00:00 · **Tipo:** editorial · **Estado:** completed
+
+**Motivo:** Explicar a preferência pelas misturas em função da recalibração e das correções.
+
+**Método e parâmetros:** Revisão do resumo, secções 6 a 12, figura 7 e tabela 11 gerada dos CSV. Fontes, índice e pacote com históricos, perfis, frequências e hashes.
+
+**Resultado e limitações:** Comparação completa dos dois modelos nas quatro configurações calibradas. A atividade foi interpolada e as duas janelas temporais têm pouco contraste. A estrutura original e o ensaio interrompido foram preservados.
+
+**Impacto no artigo:** Distinção entre sensibilidade sistemática, variabilidade observacional e o efeito do raio a parâmetros fixos. A interpretação sobre rotação é separada da composição.
+
+**Ficheiros no momento do registo:**
+
+- `meta/README.md` — SHA-256 `bdaba1eeca4aad1373f691f51cbf4b7c2dd80db9ba3afb48ee02e194c375d803`
+
+- `meta/report/alcance.tex` — SHA-256 `31708e002d40d0a7067002a5cd8fe229fcfbef811786f5dc382327d4bc7b1b36`
+
+- `meta/report/analise.tex` — SHA-256 `011068104be7a0efa25513c936e0b330b11e286c48db5b47329f464f6dabd70f`
+
+- `meta/report/atividade.tex` — SHA-256 `9f9d68f0aa988f6ac4d004d8f2899d1f7f4c49d84f3c126d6a852d011eff17e2`
+
+- `meta/report/calibracao.tex` — SHA-256 `1973877ab0b0a917cf6a83fccf374104d92951e6519c35aa5d1a8a0843ab781a`
+
+- `meta/report/conclusao.tex` — SHA-256 `fc7e19141c3c7f022c1610ac9ac9bb0af7faff93c4975ce37606e0fb712036a5`
+
+- `meta/report/controlos.tex` — SHA-256 `97d10cecf2798974dfadadb7025682226eec47f0969610b3cd55aa159bb1d52d`
+
+- `meta/report/interior.tex` — SHA-256 `b4f08d74fc7847bfabc1d34b4df21a7552addf606b1fb95955b05f4bb90281be`
+
+- `meta/report/main.tex` — SHA-256 `bb56e78b51662554f8b663d36b62116313f99d39c863e50e64af1adf93dfb066`
+
+- `meta/report/modos.tex` — SHA-256 `b3f63928c194d125590a092f7d9c677565fe1d1b06d5bf45f0a8a4c10ab47351`
+
+- `meta/report/observacao.tex` — SHA-256 `a57300e4c83315f3dd9341831a4f305f7c1c00141e271cbc2c1d3837f13eed54`
+
+- `meta/report/opacidade.tex` — SHA-256 `63e283dea15800bf0164796aeea0f5f4471a94c709fc03b3af573f1ca34dd558`
+
+- `meta/report/pares.tex` — SHA-256 `0d50b4524cf060e7b79b08267f38c702a4641ec11e7c7ef9830b626b419fc0c6`
+
+- `meta/report/resolucao.tex` — SHA-256 `fbe40dfd3f19416e0bf1b9f6cdf2c87fdeccedf157362d95e43c5d2788ddb095`
+
+- `meta/report/rotacao.tex` — SHA-256 `91f2aa594412d9bee81fbb1efa7988759ee59972a6323948f8e4359dad7e2e9f`
+
+- `meta/report/README.md` — SHA-256 `702f1e40277f7f18e87829ee666e1a02082201663d27fe720bd08850cf118e33`
+
+- `meta/report/package_source.py` — SHA-256 `d9ec037ae62776b02457aa6eb65e2ac162804986af4e7d8eaa9ab0dcfd67629b`
+
+- `meta/report/figuras/atividade.pdf` — SHA-256 `30d286a154e9657c78d0ab10328f030b406a547addbddc04a05bc86178ff8627`
+
+- `exp/analysis/solar/README.md` — SHA-256 `8f70318debec2c671ce383b1005cc37d17856f24de88476f55d5dc7765dbe131`
+
+- `exp/runs/solar-20261218/results/models.csv` — SHA-256 `515cc8bb6926ea64704aed077def36d8fecea2fa75d9b5299fd8897305765476`
+
+- `exp/runs/solar-20261218/previous/report/main.pdf` — SHA-256 `9ba97c3e803d68a1501a7885cc6456bc5d4e187a3ed865d05300af116b6be5d3`
+
+- `exp/runs/solar-20261218/previous/report/report-source.zip` — SHA-256 `4f131058b6addf822b96c7189f809bd88bb65d2bb2d65609654389b1fc52f45d`

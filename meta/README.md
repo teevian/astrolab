@@ -1,4 +1,4 @@
-# Astrolab · O interior do Sol visto pelos modos acústicos
+# Astrolab · A composição do Sol vista pelos modos acústicos
 
 **[Artigo em PDF](report/main.pdf)** · [Fonte LaTeX](report/main.tex) · [Pacote para compilação](report/report-source.zip) · [Resultados dos quatro modelos](../exp/study/models.csv) · [Reprodução](../exp/README.md)
 
@@ -23,15 +23,14 @@ Todas as estruturas têm uma massa solar e 4,57 mil milhões de anos. M3 e M4 us
 | 4–5 | Que frequências se observam? | [36 centros ajustados](../exp/observations/catalog.csv). Em C1–PM2, com máscara, a média radial é 134,305 ± 0,015 µHz. A dispersão é condicional ao ajuste. |
 | 6 | Basta acertar na média? | [Controlo circular](../exp/study/circular.csv). Um desvio de 0,009 µHz coexiste com erros de 12,595 µHz RMS nos nove centros. |
 | 7–8 | Por que M2 se aproxima mais dos centros brutos? | [Diagnósticos comuns](../exp/study/diagnostics_bands.csv). Nos 27 modos reservados, o RMS passa de 2,735 para 0,212 µHz em M1 e de 2,066 para 0,662 em M2 após correção treinada em dipolos BiSON. A correção também pode absorver erros interiores. |
-| 9 | Que transporte descreve os multipletos? | [16 variantes do ajuste](../exp/study/rotation.csv). M4 é preferido a M3. O controlo constante de 397 nHz ajusta ainda melhor. O teste não identifica um dínamo. |
-| 10 | O que resiste aos controlos? | [Difusão e malha](../exp/study/transport/structure.csv), [43 cortes GOLF](../exp/observations/cuts.csv) e [sensibilidade dos modos p e g](../exp/study/transport/sensitivity.csv). O último é um teste teórico. |
-| 11 | O que permanece em aberto? | A previsão direta de M1 excede a grande separação observada em 0,704 µHz. A composição e o transporte são conclusões relativas aos pares calculados. |
+| 9 | Qual é a sensibilidade à lei de superfície e à atividade? | [Três leis](../exp/runs/solar-20261218/results/fits.csv) e [referências de atividade](../exp/runs/solar-20261218/results/epochs.csv). A lei de dois termos apresenta o menor erro nos dipolos omitidos e nos 27 centros reservados. |
+| 10 | O que muda com a resolução e a opacidade? | [14 estruturas](../exp/runs/solar-20261218/results/models.csv). Com OPAL recalibrado, os RMS de M1 e M2 nos centros corrigidos são 0,259 e 0,640 µHz. [Reprodução e unidades](../exp/analysis/solar/README.md). |
+| 11 | Que transporte descreve os multipletos? | [16 variantes do ajuste](../exp/study/rotation.csv). M4 é preferido a M3. O controlo constante de 397 nHz ajusta ainda melhor. O teste não identifica um dínamo. |
+| 12 | Que conclusão resiste aos controlos? | A velocidade do som, as razões e as frequências corrigidas favorecem M1 nos quatro pares calibrados. A base da zona convectiva continua demasiado próxima da superfície. |
 
 ## O que falta demonstrar
 
-1. Repetir M1 e M2 com o mesmo refinamento espacial e variar separadamente o passo temporal. Verificar se se mantêm o contraste no som e a ordenação das razões. O refinamento de M1 isolado ainda não demonstra convergência.
-2. Propagar a covariância dos centros e a incerteza dos coeficientes de superfície. A concordância de razões que partilham picos não vale como vários testes independentes.
-3. Repetir M3 e M4 em resolução superior e testar a identificação do transporte em espectros sintéticos de cada modelo. As simulações contra desdobramento nulo respondem a outra pergunta.
+Um refinamento por dimensão testa a estabilidade da ordenação. Estimar a ordem de convergência exigiria mais resoluções. As duas janelas de 1996 têm atividade semelhante. Para distinguir efeitos do ciclo e dos instrumentos precisamos de épocas simultâneas com diferentes níveis de atividade. Nos ensaios de transporte, o teste contra desdobramento nulo deixa em aberto a identificação do mecanismo físico.
 
 ## Dados e rastreabilidade
 

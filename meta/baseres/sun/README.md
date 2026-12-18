@@ -1,6 +1,6 @@
 # Heliossismologia solar
 
-53 referências selecionadas para o projeto MESA–GYRE–GOLF. As ligações PDF abrem cópias locais. O DOI identifica a publicação a citar, incluindo quando a cópia local é o manuscrito dos autores. As doze referências adicionais da secção final estão identificadas por DOI e, quando disponível, por arXiv; não foram guardadas cópias PDF locais.
+56 referências selecionadas para o projeto MESA–GYRE–GOLF. As ligações PDF abrem cópias locais. O DOI identifica a publicação a citar, incluindo quando a cópia local é o manuscrito dos autores. As doze referências adicionais da secção final estão identificadas por DOI e, quando disponível, por arXiv; não foram guardadas cópias PDF locais.
 
 [Dados, unidades e proveniência](dados/README.md) · [Bibliografia BibTeX](referencias.bib)
 
@@ -102,3 +102,6 @@ As quatro referências adicionais de Paxton e o segundo artigo de Townsend segue
 | Metcalfe, Townsend & Ball (2023), AMP v2.0 | Precedente de modelação MESA–GYRE aplicada ao Sol; nota de investigação, não benchmark já executado no Astrolab. | [DOI](https://doi.org/10.3847/2515-5172/acebef) |
 | Prša et al. (2016) | Constantes nominais de conversão da IAU (resolução B3 de 2015). | [DOI](https://doi.org/10.3847/0004-6256/152/2/41) |
 | Breton et al. (2022), *apollinaire* | Implementação de peakbagging testada com dados sintéticos e séries GOLF. Referência para validação independente dos ajustes. | [DOI](https://doi.org/10.1051/0004-6361/202243330) · [Documentação](https://apollinaire.readthedocs.io/en/stable/) |
+| Iglesias e Rogers (1996) | Tabelas OPAL de alta temperatura usadas no teste de opacidade. | [DOI](https://doi.org/10.1086/177381) |
+| Bétrisey et al. (2025) | Sensibilidade das razões de separações à atividade magnética em séries longas BiSON e GOLF, tabela B.1. | [DOI](https://doi.org/10.1051/0004-6361/202555930) |
+| Natural Resources Canada | Fluxo solar diário a 10,7 cm, observado e ajustado para 1 UA, amostras das 20 UTC. | [Arquivo de 1996 a 2007](https://www.spaceweather.gc.ca/solar_flux_data/daily_flux_values/F107_1996_2007.txt) |
